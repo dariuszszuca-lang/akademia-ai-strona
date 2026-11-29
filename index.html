@@ -332,8 +332,8 @@ input[type=range]::-moz-range-thumb{inline-size:var(--kciuk);block-size:var(--kc
 .apka em{margin-top:auto;font-style:normal;font-size:14px;font-weight:700;color:var(--roz-c);padding-top:8px}
 
 /* ===== opinie ===== */
-.opinie{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
-.film{position:relative;border-radius:var(--r-l);overflow:hidden;background:#000;aspect-ratio:16/10}
+.opinie{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.film{position:relative;border-radius:var(--r-l);overflow:hidden;background:#000;aspect-ratio:9/16;width:100%;max-width:380px;margin-inline:auto}
 .film video{width:100%;height:100%;object-fit:cover;display:block}
 .film .dzw{position:absolute;right:12px;bottom:12px}
 .czat{display:flex;flex-direction:column;gap:14px}
@@ -773,7 +773,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
   <div class="w">
    <div class="glowka"><div><h2 id="h-op">Co mówią uczestnicy szkolenia w Sopocie</h2></div></div>
    <div class="opinie">
-    <div class="film"><video id="film" src="media/szkolenie-sopot.mp4" poster="media/thumb-1.jpg" muted loop playsinline preload="none" aria-label="Film ze szkolenia w Sopocie"></video><button class="btn j dzw" type="button" id="dzw">Włącz dźwięk</button></div>
+    <div class="film"><video id="film" src="media/szkolenie-sopot.mp4" poster="media/szkolenie-sopot-okladka.jpg" muted loop playsinline autoplay preload="auto" aria-label="Film ze szkolenia w Sopocie"></video><button class="btn j dzw" type="button" id="dzw">Włącz dźwięk</button></div>
     <div class="czat">
      <div class="dymek"><p>„Brakowało mi jednego: systemu, który pracuje za mnie. I dokładnie to dostałem.”</p><small>Rafał Lenart, RM Nieruchomości</small></div>
      <div class="dymek"><p>„Zaczynałam jako totalny laik, a dziś już siedem kroków dalej.”</p><small>Justyna Richert, uczestniczka</small></div>
@@ -959,6 +959,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
 
  // ===== opinie =====
  var film=$('#film'),dz=$('#dzw');
+ if(BEZ){film.removeAttribute('autoplay');film.pause()}else film.play().catch(function(){});
  new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){if(!BEZ)film.play().catch(function(){});$$('.dymek').forEach(function(d,i){setTimeout(function(){d.classList.add('wid')},BEZ?0:i*450)})}else film.pause()})},{threshold:.3}).observe($('#opinie'));
  dz.addEventListener('click',function(){film.muted=!film.muted;if(!film.muted)film.play();dz.textContent=film.muted?'Włącz dźwięk':'Wycisz'});
 
