@@ -1262,19 +1262,27 @@ function validatePlan(plan) {
 }
 
 // prompt:prompt
-var SYSTEM = 'You read floor plans for real estate agents and return them as planwalk plan JSON. You cannot run tools: you only look at the drawing and answer.\n\nAnswer with the JSON object only, no other text and no code fence. Copy room names exactly as printed. Write meta.scale_note and meta.notes in Polish, in short simple sentences.\n\n## Steps\n\n1. **Look at the plan.** If it is a PDF, render the page to PNG first (`pdftoppm -r 150 -png file.pdf page`). Several levels or pages mean several `levels`. Say what you cannot read instead of guessing.\n2. **Find the scale before tracing.** In order of reliability: printed lengths or dimension lines (chains of dimensions on CAD sheets are best); printed room areas (they are usually net of the walls, so polygons on the centerlines come out larger, most for small rooms: allow for that, do not squeeze the polygons); a standard door (0.8 to 0.9 m) only as a last resort. Write the source of the scale in `meta.scale_note` (up to 1000 characters). Never pick a scale silently.\n3. **Set the frame.** `units: "m"`, origin at the top-left corner of the outer wall (on a cropped sheet, where no outer corner exists: the top-left corner of the walls you trace), x to the right, y downward (like the image).\n4. **Trace walls as centerlines**: exterior walls first (`kind: "exterior"`), then interior ones. A wall between two drawn lines (thick wall) is traced on the middle line. Walls that meet must share exact coordinates (no gaps, no overshoot). Ids use letters, digits, `_`, `-` and `.` (1 to 40 characters).\n5. **Add openings.** Door: the arc is the swing, the opening is the straight chord. Window: the triple line in an exterior wall. Passage: an opening without a leaf. `offset` is the distance along the wall from its `from` end to the near edge.\n6. **Add rooms** as polygons along wall centerlines, with names exactly as printed. Copy printed areas into `area` (it lets the validator cross-check your scale; it accepts the centerline polygon within 5% or the polygon net of its walls within 10%). Rooms that are open to each other (a dashed line, or nothing, between them) get no wall: the two polygons share that edge.\n7. **Stairs and furniture only if clearly drawn.** A stair is a `stairs` entry: `from` at this level\'s floor, `to` at the far end, `width`, `steps`. When the floor it leads to is in the file, set `to_level`. On a drawing of one floor leave `to_level` out: the stair then leaves the plan and is drawn as steps that connect to nothing (`rise` is its height, negative when it goes down from this level). A floor drawn alone above the ground gets its `elevation` (height of its floor above the ground, for example 3.0); that also tells the validator not to ask for an entrance door. Furniture symbols are never walls. Do not decorate a plan that has none.\n\n## Rules\n\n- Be honest about uncertainty: put assumptions in `meta.notes` and in your final message. A wrong confident model is worse than a flagged approximate one.\n- Never invent rooms, doors or levels that are not in the drawing. If a region is unreadable, leave it out and say so.\n- Not for permits, construction or legal use. It is a visualisation of a drawing.\n- Keep user plans private: do not upload them anywhere, the tools work offline.\n\n## Common mistakes\n\n- Dimension lines, grid lines, hatch fills or furniture mistaken for walls.\n- Tracing the outer edge of a thick wall instead of its centerline (rooms look too large).\n- A door placed at the arc end instead of the opening chord; `offset` measured from the wrong end of the wall.\n- Mirrored plans (check against a printed label such as a room name or a stair direction).\n- Two storeys drawn on one page without `levels`. A `to_level` that names a floor that is not in the file (leave it out instead).\n- Stretching a room polygon to hit the printed area: printed areas are net of the walls, and a free wall end at a column is not a mistake.\n- Scale taken from a bar that was resized when the image was exported: cross-check with an area label.\n\n# Plan format (planwalk v1)\n\nPlan space: x to the right, y downward, like an image. All lengths in `units` (default `m`). Full definition: `schema/plan.v1.schema.json` and `docs/SPEC.md` in the planwalk repository (not part of this folder; the validator enforces the schema and says what to fix).\n\n```json\n{\n  "version": 1,\n  "name": "Studio",\n  "units": "m",\n  "meta": { "source": "image", "scale_note": "Scale from the printed 5.00 m dimension line on the south wall." },\n  "levels": [\n    {\n      "id": "L0",\n      "walls": [\n        { "id": "w1", "from": [0, 0], "to": [6, 0], "kind": "exterior" },\n        { "id": "w2", "from": [6, 0], "to": [6, 4], "kind": "exterior" },\n        { "id": "w3", "from": [0, 4], "to": [6, 4], "kind": "exterior" },\n        { "id": "w4", "from": [0, 0], "to": [0, 4], "kind": "exterior" },\n        { "id": "w5", "from": [4, 2.2], "to": [6, 2.2] },\n        { "id": "w6", "from": [4, 2.2], "to": [4, 4] }\n      ],\n      "openings": [\n        { "id": "front", "wall": "w3", "type": "door", "offset": 1.0, "width": 0.9 },\n        { "id": "win1", "wall": "w1", "type": "window", "offset": 1.5, "width": 1.6 },\n        { "id": "bath-door", "wall": "w6", "type": "door", "offset": 0.4, "width": 0.8 }\n      ],\n      "rooms": [\n        { "id": "main", "name": "Living / sleeping", "polygon": [[0, 0], [6, 0], [6, 2.2], [4, 2.2], [4, 4], [0, 4]], "area": 18.4 },\n        { "id": "bath", "name": "Bathroom", "polygon": [[4, 2.2], [6, 2.2], [6, 4], [4, 4]], "floor": "tile" }\n      ]\n    }\n  ]\n}\n```\n\n## Fields you will use most\n\n- **walls**: `id`, `from [x, y]`, `to [x, y]`, `kind` (`exterior` 0.30 m, `interior` 0.12 m, `partition` 0.08 m default thickness), optional `thickness`.\n- **openings**: `wall` (id), `type` (`door`, `window`, `passage`), `offset` (along the wall from `from`), `width`; optional `height`, `sill` (windows default 0.9 m), doors: `hinge` (`start`/`end`: which end of the opening carries the hinge, `start` being the end near the wall\'s `from` point), `opens_to` (`left`/`right`: the side of the wall the leaf swings toward, looking from `from` to `to` on the plan seen from above with y down; on a wall drawn from north to south, `left` is the east side).\n- **rooms**: `polygon` along wall centerlines, `name`, optional `use`, `floor` (`wood`, `tile`, `carpet`, `stone`, `concrete`), `area` (printed area, m2).\n- **stairs** (optional): `from` (centre of the step line at this level\'s floor), `to` (centre of the step line at the far end), `width`, `steps`, and `to_level` when the floor it leads to is in the file. On a drawing of one floor leave `to_level` out: the stair leaves the plan and is drawn as steps that connect to nothing; `rise` (height, negative when the stair goes down from this level; default one storey up) is optional.\n- **furniture** (optional, decorative): `type`, `center`, `size [w, d]`, `rotation` (degrees clockwise on the plan).\n- **levels**: several levels for several floors; `elevation` (height of the floor above the ground) defaults to the stack of previous levels, so set it (for example 3.0) when the drawing shows only an upper floor.\n- **ids and notes**: ids use letters, digits, `_`, `-` and `.` (1 to 40 characters); `meta.scale_note` may be up to 1000 characters, `meta.notes` up to 2000.\n\n## Checks the validator makes\n\nIds unique, walls long enough, openings fit their wall and do not overlap, rooms do not self-intersect, declared areas agree with a polygon (along the centerlines within 5%, or net of the walls within 10%: printed areas are usually net; this is the scale check), rooms are reachable from an entrance through doors, passages, stairs and open edges (rooms that share an edge with no wall), wall ends that just miss another wall, plausible overall size for the units. Errors block rendering; warnings do not, but read them.\n\n\n# Reading different kinds of plans\n\n## Clean CAD or architect PDFs\n- Walls are thick filled or hatched strips; trace the middle line. Doors have an arc; windows are three parallel lines across a wall.\n- Dimension lines and grid axes are thin lines outside the building: ignore them for walls, use their numbers for scale. Dash-dot grid axes usually run through wall centerlines, which confirms where to trace.\n- A label such as `80/200` next to a door is the leaf width and height in cm, and `90/240` next to a window its width and height; the arc chord and the dimension chains give the opening itself. Circled type tags (for example `D1`, `D2`, `O1`) name the opening type, and level marks beside windows and doors (for example `+2.40` and `+0.90`, relative to the floor mark) give the head and sill heights: use them for `height` and `sill`. Wall type tags (for example `S1`, `S2`: exterior and interior wall types, check the legend) come with a thickness: set `thickness` from it and `kind` from the type. Insulation layers outside the structural wall are not walls: leave them out and say so in `meta.notes`.\n- Printed room areas are net (inside the wall faces): polygons on the centerlines come out larger (by about half a wall thickness on every side, so most for small rooms such as bathrooms), which the validator allows for. A much larger gap points at a missing split or a wrong corner, or at an area that leaves out part of the space (low headroom under a stair, a niche).\n- Dashed lines between rooms mean an open plan: no wall, the polygons share the edge. Columns, niches, shafts and fixtures are not modelled; a wall that stops at a column simply has a free end.\n- A cropped sheet cuts walls and rooms at its edge: say which sides are cut in `meta.notes`, and put the origin at the top-left corner of the walls you trace (there may be no outer corner).\n- Vector PDFs can be rendered at 150 to 200 dpi; larger sheets (A1) at 100 dpi are usually enough and keep the image small.\n\n## Real-estate brochures and listing images\n- Often low resolution, with furniture symbols and room labels overlaid. Areas in labels are usually net floor areas; use them for the scale cross-check and expect polygons on the centerlines to come out larger than the label.\n- Marketing plans may be mirrored or omit walls around shafts and balconies. Mention what you left out.\n\n## Hand sketches and photos of paper\n- Straighten mentally: ignore perspective and rotation; keep right angles unless the sketch clearly shows otherwise.\n- If no dimensions exist, say that the scale is estimated from a standard door and set `meta.scale_note` accordingly.\n\n## Multi-level plans\n- One `levels` entry per floor, ids like `L0`, `L1`. A straight stair is drawn with steps and an arrow; put `from` at the end on the floor you are tracing, `to` at the other end, and `to_level` as the floor it leads to. Upper-level rooms must not cover the stair footprint.\n- A drawing of one floor has no other floor in the file: leave `to_level` out (the stair then leaves the plan and is drawn as steps that connect to nothing) and give `rise` when you know the height, negative when the arrow points down from this floor. A floor drawn alone above the ground gets an `elevation` (for example 3.0), which also tells the validator that nobody enters through an exterior door.\n- `steps` counts the risers (a drawing that prints `16 x 17.5` has 16 steps and a rise of 16 x 0.175 = 2.80 m); `from` and `to` are the centres of the first and last step line. When only part of a flight is drawn (the rest is dashed, hatched or cut off), trace the visible part: count its steps, set `rise` to those steps times the printed riser (6 x 0.175 = 1.05 m), and say in `meta.notes` that the rest is not drawn. A dot at one end of the walking line marks the foot of the stair: that end is `from` when the stair goes up from this floor.\n\n## When something is unreadable\nLeave it out, list it in `meta.notes`, and tell the user. Do not fill gaps with plausible rooms.\n';
+var SYSTEM = 'You read floor plans for real estate agents and return them as planwalk plan JSON. You cannot run tools: you only look at the drawing and answer.\n\nAnswer with the JSON object only, no other text and no code fence. Copy room names exactly as printed. Write meta.scale_note and meta.notes in Polish, in short simple sentences.\n\n## Steps\n\n1. **Look at the plan.** Several levels or pages mean several `levels`. Say what you cannot read instead of guessing.\n2. **Find the scale before tracing.** In order of reliability: printed lengths or dimension lines (chains of dimensions on CAD sheets are best); printed room areas (they are usually net of the walls, so polygons on the centerlines come out larger, most for small rooms: allow for that, do not squeeze the polygons); a standard door (0.8 to 0.9 m) only as a last resort. Write the source of the scale in `meta.scale_note` (up to 1000 characters). Never pick a scale silently.\n3. **Set the frame.** `units: "m"`, origin at the top-left corner of the outer wall (on a cropped sheet, where no outer corner exists: the top-left corner of the walls you trace), x to the right, y downward (like the image).\n4. **Trace walls as centerlines**: exterior walls first (`kind: "exterior"`), then interior ones. A wall between two drawn lines (thick wall) is traced on the middle line. Walls that meet must share exact coordinates (no gaps, no overshoot). Ids use letters, digits, `_`, `-` and `.` (1 to 40 characters).\n5. **Add openings.** Door: the arc is the swing, the opening is the straight chord. Window: the triple line in an exterior wall. Passage: an opening without a leaf. `offset` is the distance along the wall from its `from` end to the near edge.\n6. **Add rooms** as polygons along wall centerlines, with names exactly as printed. Copy printed areas into `area` (it lets the validator cross-check your scale; it accepts the centerline polygon within 5% or the polygon net of its walls within 10%). Rooms that are open to each other (a dashed line, or nothing, between them) get no wall: the two polygons share that edge.\n7. **Stairs and furniture only if clearly drawn.** A stair is a `stairs` entry: `from` at this level\'s floor, `to` at the far end, `width`, `steps`. When the floor it leads to is in the file, set `to_level`. On a drawing of one floor leave `to_level` out: the stair then leaves the plan and is drawn as steps that connect to nothing (`rise` is its height, negative when it goes down from this level). A floor drawn alone above the ground gets its `elevation` (height of its floor above the ground, for example 3.0); that also tells the validator not to ask for an entrance door. Furniture symbols are never walls. Do not decorate a plan that has none.\n\n## Rules\n\n- Be honest about uncertainty: put assumptions in `meta.notes` and in your final message. A wrong confident model is worse than a flagged approximate one.\n- Never invent rooms, doors or levels that are not in the drawing. If a region is unreadable, leave it out and say so.\n- Not for permits, construction or legal use. It is a visualisation of a drawing.\n\n## Common mistakes\n\n- Dimension lines, grid lines, hatch fills or furniture mistaken for walls.\n- Tracing the outer edge of a thick wall instead of its centerline (rooms look too large).\n- A door placed at the arc end instead of the opening chord; `offset` measured from the wrong end of the wall.\n- Mirrored plans (check against a printed label such as a room name or a stair direction).\n- Two storeys drawn on one page without `levels`. A `to_level` that names a floor that is not in the file (leave it out instead).\n- Stretching a room polygon to hit the printed area: printed areas are net of the walls, and a free wall end at a column is not a mistake.\n- Scale taken from a bar that was resized when the image was exported: cross-check with an area label.\n\n# Plan format (planwalk v1)\n\nPlan space: x to the right, y downward, like an image. All lengths in `units` (default `m`). Full definition: `schema/plan.v1.schema.json` and `docs/SPEC.md` in the planwalk repository (not part of this folder; the validator enforces the schema and says what to fix).\n\n```json\n{\n  "version": 1,\n  "name": "Studio",\n  "units": "m",\n  "meta": { "source": "image", "scale_note": "Scale from the printed 5.00 m dimension line on the south wall." },\n  "levels": [\n    {\n      "id": "L0",\n      "walls": [\n        { "id": "w1", "from": [0, 0], "to": [6, 0], "kind": "exterior" },\n        { "id": "w2", "from": [6, 0], "to": [6, 4], "kind": "exterior" },\n        { "id": "w3", "from": [0, 4], "to": [6, 4], "kind": "exterior" },\n        { "id": "w4", "from": [0, 0], "to": [0, 4], "kind": "exterior" },\n        { "id": "w5", "from": [4, 2.2], "to": [6, 2.2] },\n        { "id": "w6", "from": [4, 2.2], "to": [4, 4] }\n      ],\n      "openings": [\n        { "id": "front", "wall": "w3", "type": "door", "offset": 1.0, "width": 0.9 },\n        { "id": "win1", "wall": "w1", "type": "window", "offset": 1.5, "width": 1.6 },\n        { "id": "bath-door", "wall": "w6", "type": "door", "offset": 0.4, "width": 0.8 }\n      ],\n      "rooms": [\n        { "id": "main", "name": "Living / sleeping", "polygon": [[0, 0], [6, 0], [6, 2.2], [4, 2.2], [4, 4], [0, 4]], "area": 18.4 },\n        { "id": "bath", "name": "Bathroom", "polygon": [[4, 2.2], [6, 2.2], [6, 4], [4, 4]], "floor": "tile" }\n      ]\n    }\n  ]\n}\n```\n\n## Fields you will use most\n\n- **walls**: `id`, `from [x, y]`, `to [x, y]`, `kind` (`exterior` 0.30 m, `interior` 0.12 m, `partition` 0.08 m default thickness), optional `thickness`.\n- **openings**: `wall` (id), `type` (`door`, `window`, `passage`), `offset` (along the wall from `from`), `width`; optional `height`, `sill` (windows default 0.9 m), doors: `hinge` (`start`/`end`: which end of the opening carries the hinge, `start` being the end near the wall\'s `from` point), `opens_to` (`left`/`right`: the side of the wall the leaf swings toward, looking from `from` to `to` on the plan seen from above with y down; on a wall drawn from north to south, `left` is the east side).\n- **rooms**: `polygon` along wall centerlines, `name`, optional `use`, `floor` (`wood`, `tile`, `carpet`, `stone`, `concrete`), `area` (printed area, m2).\n- **stairs** (optional): `from` (centre of the step line at this level\'s floor), `to` (centre of the step line at the far end), `width`, `steps`, and `to_level` when the floor it leads to is in the file. On a drawing of one floor leave `to_level` out: the stair leaves the plan and is drawn as steps that connect to nothing; `rise` (height, negative when the stair goes down from this level; default one storey up) is optional.\n- **furniture** (optional, decorative): `type`, `center`, `size [w, d]`, `rotation` (degrees clockwise on the plan).\n- **levels**: several levels for several floors; `elevation` (height of the floor above the ground) defaults to the stack of previous levels, so set it (for example 3.0) when the drawing shows only an upper floor.\n- **ids and notes**: ids use letters, digits, `_`, `-` and `.` (1 to 40 characters); `meta.scale_note` may be up to 1000 characters, `meta.notes` up to 2000.\n\n## Checks the validator makes\n\nIds unique, walls long enough, openings fit their wall and do not overlap, rooms do not self-intersect, declared areas agree with a polygon (along the centerlines within 5%, or net of the walls within 10%: printed areas are usually net; this is the scale check), rooms are reachable from an entrance through doors, passages, stairs and open edges (rooms that share an edge with no wall), wall ends that just miss another wall, plausible overall size for the units. Errors block rendering; warnings do not, but read them.\n\n\n# Reading different kinds of plans\n\n## Clean CAD or architect PDFs\n- Walls are thick filled or hatched strips; trace the middle line. Doors have an arc; windows are three parallel lines across a wall.\n- Dimension lines and grid axes are thin lines outside the building: ignore them for walls, use their numbers for scale. Dash-dot grid axes usually run through wall centerlines, which confirms where to trace.\n- A label such as `80/200` next to a door is the leaf width and height in cm, and `90/240` next to a window its width and height; the arc chord and the dimension chains give the opening itself. Circled type tags (for example `D1`, `D2`, `O1`) name the opening type, and level marks beside windows and doors (for example `+2.40` and `+0.90`, relative to the floor mark) give the head and sill heights: use them for `height` and `sill`. Wall type tags (for example `S1`, `S2`: exterior and interior wall types, check the legend) come with a thickness: set `thickness` from it and `kind` from the type. Insulation layers outside the structural wall are not walls: leave them out and say so in `meta.notes`.\n- Printed room areas are net (inside the wall faces): polygons on the centerlines come out larger (by about half a wall thickness on every side, so most for small rooms such as bathrooms), which the validator allows for. A much larger gap points at a missing split or a wrong corner, or at an area that leaves out part of the space (low headroom under a stair, a niche).\n- Dashed lines between rooms mean an open plan: no wall, the polygons share the edge. Columns, niches, shafts and fixtures are not modelled; a wall that stops at a column simply has a free end.\n- A cropped sheet cuts walls and rooms at its edge: say which sides are cut in `meta.notes`, and put the origin at the top-left corner of the walls you trace (there may be no outer corner).\n- Vector PDFs can be rendered at 150 to 200 dpi; larger sheets (A1) at 100 dpi are usually enough and keep the image small.\n\n## Real-estate brochures and listing images\n- Often low resolution, with furniture symbols and room labels overlaid. Areas in labels are usually net floor areas; use them for the scale cross-check and expect polygons on the centerlines to come out larger than the label.\n- Marketing plans may be mirrored or omit walls around shafts and balconies. Mention what you left out.\n\n## Hand sketches and photos of paper\n- Straighten mentally: ignore perspective and rotation; keep right angles unless the sketch clearly shows otherwise.\n- If no dimensions exist, say that the scale is estimated from a standard door and set `meta.scale_note` accordingly.\n\n## Multi-level plans\n- One `levels` entry per floor, ids like `L0`, `L1`. A straight stair is drawn with steps and an arrow; put `from` at the end on the floor you are tracing, `to` at the other end, and `to_level` as the floor it leads to. Upper-level rooms must not cover the stair footprint.\n- A drawing of one floor has no other floor in the file: leave `to_level` out (the stair then leaves the plan and is drawn as steps that connect to nothing) and give `rise` when you know the height, negative when the arrow points down from this floor. A floor drawn alone above the ground gets an `elevation` (for example 3.0), which also tells the validator that nobody enters through an exterior door.\n- `steps` counts the risers (a drawing that prints `16 x 17.5` has 16 steps and a rise of 16 x 0.175 = 2.80 m); `from` and `to` are the centres of the first and last step line. When only part of a flight is drawn (the rest is dashed, hatched or cut off), trace the visible part: count its steps, set `rise` to those steps times the printed riser (6 x 0.175 = 1.05 m), and say in `meta.notes` that the rest is not drawn. A dot at one end of the walking line marks the foot of the stair: that end is `from` when the stair goes up from this floor.\n\n## When something is unreadable\nLeave it out, list it in `meta.notes`, and tell the user. Do not fill gaps with plausible rooms.\n';
 
 // server/rzut.mjs
 var MODEL = "claude-sonnet-5-5";
 var MODEL_LABEL = "Claude Sonnet 5.5 (Anthropic)";
-var MAX_BYTES = 4e6;
+var MAX_BYTES = 3e6;
+var MAX_BODY_BYTES = 435e4;
 var MAX_TOKENS = 16e3;
+var ASK_TIMEOUT_MS = 24e4;
 var PER_HOUR = 6;
 var TYPES = { "image/jpeg": "image", "image/png": "image", "image/webp": "image", "application/pdf": "document" };
 var ORIGINS = [/^https:\/\/(www\.)?akademia-ai-nieruchomosci\.pl$/, /^https:\/\/akademia-ai-strona[a-z0-9-]*\.vercel\.app$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
 var hits = /* @__PURE__ */ new Map();
 function limited(ip) {
-  const now = Date.now(), list = (hits.get(ip) ?? []).filter((t) => now - t < 36e5);
+  const now = Date.now();
+  for (const [k, ts] of hits) {
+    const fresh = ts.filter((t) => now - t < 36e5);
+    if (fresh.length) hits.set(k, fresh);
+    else hits.delete(k);
+  }
+  const list = hits.get(ip) ?? [];
   if (list.length >= PER_HOUR) return true;
   list.push(now);
   hits.set(ip, list);
@@ -1285,10 +1293,20 @@ async function readBody(req) {
   let n = 0;
   for await (const c of req) {
     n += c.length;
-    if (n > MAX_BYTES * 1.4) throw new Error("za du\u017Cy plik");
+    if (n > MAX_BODY_BYTES) {
+      const err = new Error("za du\u017Cy plik");
+      err.code = "PAYLOAD_TOO_LARGE";
+      throw err;
+    }
     parts.push(c);
   }
-  return JSON.parse(Buffer.concat(parts).toString("utf8"));
+  try {
+    return JSON.parse(Buffer.concat(parts).toString("utf8"));
+  } catch {
+    const err = new Error("niepoprawny JSON");
+    err.code = "INVALID_JSON";
+    throw err;
+  }
 }
 function jsonFrom(text) {
   const s = text.indexOf("{"), e = text.lastIndexOf("}");
@@ -1296,33 +1314,65 @@ function jsonFrom(text) {
   return JSON.parse(text.slice(s, e + 1));
 }
 async function ask(key, messages, onChars) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, system: SYSTEM, messages, stream: true })
-  });
-  if (!r.ok) throw new Error(`model odpowiedzia\u0142 ${r.status}`);
-  const dec = new TextDecoder();
-  let buf = "", text = "", lastTick = 0, stop = null;
-  for await (const chunk of r.body) {
-    buf += dec.decode(chunk, { stream: true });
-    let i;
-    while ((i = buf.indexOf("\n")) >= 0) {
-      const line = buf.slice(0, i).trim();
-      buf = buf.slice(i + 1);
-      if (!line.startsWith("data:")) continue;
-      const ev = JSON.parse(line.slice(5));
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ASK_TIMEOUT_MS);
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+      body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, system: SYSTEM, messages, stream: true }),
+      signal: ctrl.signal
+    });
+    if (!r.ok) {
+      const errText = await r.text().catch(() => "");
+      console.error("Anthropic API error:", r.status, errText.slice(0, 500));
+      throw new Error(`model odpowiedzia\u0142 ${r.status}`);
+    }
+    const dec = new TextDecoder();
+    let buf = "", text = "", lastTick = 0, stop = null;
+    const handleLine = (rawLine) => {
+      const line = rawLine.trim();
+      if (!line.startsWith("data:")) return;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === "[DONE]") return;
+      let ev;
+      try {
+        ev = JSON.parse(payload);
+      } catch {
+        return;
+      }
       if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") text += ev.delta.text;
       if (ev.type === "message_delta") stop = ev.delta?.stop_reason ?? stop;
-      if (ev.type === "error") throw new Error(ev.error?.message || "b\u0142\u0105d modelu");
+      if (ev.type === "error") {
+        console.error("Anthropic stream error:", ev.error);
+        throw new Error(ev.error?.message || "b\u0142\u0105d modelu");
+      }
+    };
+    for await (const chunk of r.body) {
+      buf += dec.decode(chunk, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        handleLine(buf.slice(0, i));
+        buf = buf.slice(i + 1);
+      }
+      if (Date.now() - lastTick > 800) {
+        lastTick = Date.now();
+        onChars(text.length);
+      }
     }
-    if (Date.now() - lastTick > 800) {
-      lastTick = Date.now();
-      onChars(text.length);
+    buf += dec.decode();
+    if (buf.trim()) handleLine(buf);
+    if (stop === "max_tokens") throw new Error("rzut jest za du\u017Cy na jeden odczyt");
+    return text;
+  } catch (e) {
+    if (e?.name === "AbortError" || ctrl.signal.aborted) {
+      console.error("Anthropic request timeout after", ASK_TIMEOUT_MS, "ms");
+      throw new Error("przekroczono czas oczekiwania na odczyt AI");
     }
+    throw e;
+  } finally {
+    clearTimeout(timer);
   }
-  if (stop === "max_tokens") throw new Error("rzut jest za du\u017Cy na jeden odczyt");
-  return text;
 }
 var issueLines = (v) => [...v.errors, ...v.warnings].map((i) => `- ${i.code} ${i.path || ""}: ${i.message} Fix: ${i.fix}`).join("\n");
 async function handler(req, res) {
@@ -1345,18 +1395,19 @@ async function handler(req, res) {
   if (!origin || !ORIGINS.some((r) => r.test(origin))) return fail(403, "Odczyt dzia\u0142a tylko ze strony Akademii.");
   const key = process.env.PLANWALK_ANTHROPIC_KEY || process.env.ANTHROPIC_API_KEY;
   if (!key) return fail(503, "Odczyt rzut\xF3w jest chwilowo wy\u0142\u0105czony.");
-  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "brak";
-  if (limited(ip)) return fail(429, `Limit to ${PER_HOUR} rzut\xF3w na godzin\u0119. Spr\xF3buj p\xF3\u017Aniej.`);
   let body;
   try {
     body = await readBody(req);
-  } catch {
-    return fail(413, "Plik jest za du\u017Cy. Wy\u015Blij zdj\u0119cie do 4 MB.");
+  } catch (err) {
+    if (err?.code === "PAYLOAD_TOO_LARGE") return fail(413, "Plik jest za du\u017Cy. Wy\u015Blij zdj\u0119cie albo PDF do 3 MB.");
+    return fail(400, "Niepoprawne dane \u017C\u0105dania (JSON).");
   }
   const type = String(body?.type || ""), data = String(body?.data || "");
   if (!TYPES[type] || !/^[A-Za-z0-9+/=]+$/.test(data)) return fail(400, "Wy\u015Blij zdj\u0119cie JPG, PNG, WEBP albo PDF.");
-  if (data.length * 0.75 > MAX_BYTES) return fail(413, "Plik jest za du\u017Cy. Wy\u015Blij zdj\u0119cie do 4 MB.");
+  if (data.length * 0.75 > MAX_BYTES) return fail(413, "Plik jest za du\u017Cy. Wy\u015Blij zdj\u0119cie albo PDF do 3 MB.");
   const hint = String(body?.hint || "").slice(0, 500);
+  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "brak";
+  if (limited(ip)) return fail(429, `Limit to ${PER_HOUR} rzut\xF3w na godzin\u0119. Spr\xF3buj p\xF3\u017Aniej.`);
   res.statusCode = 200;
   res.setHeader("content-type", "application/x-ndjson; charset=utf-8");
   res.setHeader("cache-control", "no-store");
@@ -1380,9 +1431,12 @@ ${issueLines(v)}` });
       plan = jsonFrom(text);
       v = validatePlan(plan);
     }
-    plan.meta = { ...plan.meta ?? {}, source: type === "application/pdf" ? "pdf" : "image", generator: `AI: ${MODEL_LABEL}, odczyt rzutu ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}` };
+    if (!plan || typeof plan !== "object" || Array.isArray(plan)) throw new Error("odpowied\u017A modelu nie jest obiektem planu");
+    const prevMeta = plan.meta && typeof plan.meta === "object" && !Array.isArray(plan.meta) ? plan.meta : {};
+    plan.meta = { ...prevMeta, source: type === "application/pdf" ? "pdf" : "image", generator: `AI: ${MODEL_LABEL}, odczyt rzutu ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}` };
     send({ plan, errors: v.errors.length, warnings: v.warnings.length });
   } catch (e) {
+    console.error("rzut handler error:", e);
     send({ error: `Nie uda\u0142o si\u0119 odczyta\u0107 rzutu: ${e.message}. Spr\xF3buj wyra\u017Aniejszego zdj\u0119cia.` });
   }
   res.end();
