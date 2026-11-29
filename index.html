@@ -251,13 +251,12 @@ input[type=range]::-moz-range-thumb{inline-size:var(--kciuk);block-size:var(--kc
 .dajemy ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .dajemy li{background:rgba(255,255,255,.08);border-radius:var(--r-m);padding:18px;font-size:15px;color:#f3e6ee}
 .dajemy li b{display:block;font-size:18px;color:#fff;margin-bottom:6px}
-.podajesz{border:1px solid var(--linia);border-radius:var(--r-l);padding:24px;background:#fff;margin-bottom:30px}
+.podajesz{border:1px solid var(--linia);border-radius:var(--r-l);padding:24px;background:#fff}
 .podajesz h3{font-size:22px;margin-bottom:12px}
 .lista-brief{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
 .lista-brief li{padding-left:26px;position:relative;font-size:15px}
 .lista-brief li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#e3f3ea;box-shadow:inset 0 0 0 5px #e3f3ea,inset 0 0 0 16px var(--ziel)}
 .podajesz .mala{font-size:14px;color:var(--szary)}
-.pod-tyt{font-size:22px;margin-bottom:12px}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid var(--linia);border-radius:var(--r-l);overflow:hidden;background:var(--panel2)}
 .edytor{padding:22px;display:flex;flex-direction:column;gap:12px;background:#fff;border-right:1px solid var(--linia)}
 .edytor .gl{display:flex;align-items:center;gap:12px;margin-bottom:4px}
@@ -715,31 +714,6 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
     </div>
    </div>
 
-   <h3 class="pod-tyt">Sprawdź, jak z briefu powstaje landing</h3>
-   <div class="studio">
-    <form class="edytor" id="demo" onsubmit="return false" aria-label="Próbny brief">
-     <div class="gl"><div class="pierscien" id="pier" aria-hidden="true"><span id="pierP">0%</span></div><div><b>Próbny brief</b><small>Nic się nie zapisuje, to tylko podgląd</small></div></div>
-     <label class="pole">Tytuł webinaru<input id="d-tyt" maxlength="70" placeholder="np. Sprzedaż bez rabatów"></label>
-     <div class="dwa">
-      <label class="pole">Termin<input id="d-term" type="date" min="2027-01-01"></label>
-      <label class="pole">Forma<select id="d-forma"><option value="">wybierz</option><option selected>online</option><option>online i stacjonarnie</option></select></label>
-     </div>
-     <label class="pole">Dla kogo<input id="d-kto" maxlength="50" placeholder="np. agenci i biura"></label>
-     <label class="pole">Liczba prowadzących<select id="d-prow"><option value="0">wybierz</option><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option></select></label>
-     <label class="przel"><input type="checkbox" id="d-zdj">Prowadzący wysłali zdjęcia i bio</label>
-     <div class="braki" aria-live="polite"><b>Lista braków</b><ul id="braki"></ul></div>
-    </form>
-    <div class="podglad" role="img" aria-label="Podgląd landingu webinaru, zmienia się razem z próbnym briefem">
-     <div class="przegl">
-      <div class="pasek-p"><i></i><i></i><i></i><span id="p-url">nieruchomoscispodlady.pl/twoj-webinar</span></div>
-      <div class="lp">
-       <div class="lp-hero"><small>Nieruchomości Spod Lady zaprasza</small><strong id="p-tyt">Tytuł Twojego webinaru</strong><div class="meta"><span id="p-term">termin</span><span id="p-forma">forma</span><span id="p-kto">dla kogo</span></div></div>
-       <div class="lp-osoby"><div class="av" id="p-av"></div><span id="p-osoby">Prowadzący pojawią się tutaj</span></div>
-       <div class="lp-form"><i></i><i></i><b>Zapisz się</b></div>
-      </div>
-     </div>
-    </div>
-   </div>
   </div>
  </section>
 
@@ -964,27 +938,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  }
  zakladki($('.zakl'),false);zakladki($('.md-lista'),true);
 
- // ===== próbny brief z podglądem na żywo =====
  var MIES=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
- function slug(s){return s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
- var bn=$('#b-nazwa'),bnAuto=true;
- bn.addEventListener('input',function(){bnAuto=!bn.value});
- function brief(){
-  var tyt=$('#d-tyt').value.trim(),term=$('#d-term').value,forma=$('#d-forma').value,kto=$('#d-kto').value.trim(),prow=+$('#d-prow').value,zdj=$('#d-zdj').checked;
-  $('#p-tyt').textContent=tyt||'Tytuł Twojego webinaru';
-  $('#p-url').textContent='nieruchomoscispodlady.pl/'+(slug(tyt)||'twoj-webinar');
-  var d=term?new Date(term+'T12:00:00'):null;$('#p-term').textContent=d&&!isNaN(d)?d.getDate()+' '+MIES[d.getMonth()]:'termin';
-  $('#p-forma').textContent=forma||'forma';$('#p-kto').textContent=kto?'dla: '+kto:'dla kogo';
-  var av='';for(var i=0;i<prow;i++)av+='<i'+(zdj?'':' class="brak"')+'></i>';$('#p-av').innerHTML=av;
-  $('#p-osoby').textContent=prow?(prow===1?'1 prowadzący':prow+' prowadzących')+(zdj?', bio gotowe':', czekamy na zdjęcia'):'Prowadzący pojawią się tutaj';
-  var pola=[[tyt,'tytuł webinaru'],[term,'termin'],[forma,'forma'],[kto,'dla kogo'],[prow,'prowadzący'],[zdj,'zdjęcia i bio prowadzących']];
-  var ok=pola.filter(function(x){return x[0]}).length,pr=Math.round(ok/pola.length*100);
-  $('#pier').style.setProperty('--p',pr);$('#pierP').textContent=pr+'%';
-  var br=pola.filter(function(x){return !x[0]});
-  $('#braki').innerHTML=br.length?br.map(function(x){return '<li>brakuje: '+x[1]+'</li>'}).join(''):'<li class="ok">Wszystko jest. W prawdziwym briefie klikasz teraz „Gotowe”.</li>';
-  if(tyt&&bnAuto)bn.value=tyt;
- }
- $('#demo').addEventListener('input',brief);$('#demo').addEventListener('change',brief);brief();
 
  // ===== rezerwacja terminu webinaru: 1. i ostatni tydzień miesiąca, wt/śr/czw, od stycznia 2027 =====
  var DNI_T=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MIES_M=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
@@ -1001,7 +955,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  rM.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;$$('#rezMies .chip').forEach(function(c){c.setAttribute('aria-pressed',String(c===b))});dni(+b.dataset.m)});
  rD.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;wyb=b.dataset.d;$$('#rezDni [data-d]').forEach(function(c){c.setAttribute('aria-pressed',String(c===b))});
   var d=new Date(wyb+'T12:00:00');$('#b-termin').value=wyb;var t=$('#rezWyb');t.textContent='Wybrany termin: '+DNI_T[d.getDay()]+', '+d.getDate()+' '+MIES[d.getMonth()]+' '+d.getFullYear();t.classList.add('jest');
-  $('#d-term').value=wyb;brief();$('#b-nazwa').focus({preventScroll:true})});
+  $('#b-nazwa').focus({preventScroll:true})});
  dni(0);
 
 
