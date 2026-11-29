@@ -228,6 +228,36 @@ input[type=range]::-moz-range-thumb{inline-size:var(--kciuk);block-size:var(--kc
 .brief-kroki li{border:1px solid var(--linia);border-radius:var(--r-m);padding:16px;background:var(--panel2);font-size:14px;color:var(--szary)}
 .brief-kroki b{display:flex;align-items:center;gap:8px;color:var(--grafit);font-size:16px;margin-bottom:4px}
 .brief-kroki b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--grafit);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.brief-kroki.trzy{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rezerw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;border:2px solid var(--grafit);border-radius:var(--r-l);overflow:hidden;background:#fff;margin-bottom:22px}
+.rezerw h3{font-size:22px;margin-bottom:6px}
+.rez-kal{padding:24px;border-right:1px solid var(--linia)}
+.rez-kal .zasada{font-size:14px;color:var(--szary);margin-bottom:14px}
+.rez-kal .chipy{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.rez-dni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rez-dni button{border:1px solid var(--linia2);background:var(--panel2);border-radius:12px;padding:10px 8px;text-align:left;cursor:pointer;font:inherit;color:var(--grafit);min-height:58px}
+.rez-dni button b{display:block;font-size:20px;line-height:1.1}
+.rez-dni button small{font-size:12px;color:var(--szary)}
+.rez-dni button:hover{border-color:var(--roz)}
+.rez-dni button[aria-pressed="true"]{background:var(--roz);border-color:var(--roz);color:#fff}
+.rez-dni button[aria-pressed="true"] small{color:#fff}
+.rez-dni .tydz{grid-column:1/-1;font-size:13px;font-weight:700;color:#4a4450;margin-top:6px}
+.rez-form{padding:24px;background:var(--panel2);display:flex;flex-direction:column}
+.rez-form .wybrany{font-size:15px;margin-bottom:14px;color:var(--szary)}
+.rez-form .wybrany.jest{color:var(--grafit);font-weight:700}
+.rez-form form{display:flex;flex-direction:column;gap:12px}
+.dajemy{background:var(--sliwka);color:#fff;border-radius:var(--r-l);padding:26px;margin-bottom:22px}
+.dajemy h3{font-size:24px;margin-bottom:16px}
+.dajemy ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dajemy li{background:rgba(255,255,255,.08);border-radius:var(--r-m);padding:18px;font-size:15px;color:#f3e6ee}
+.dajemy li b{display:block;font-size:18px;color:#fff;margin-bottom:6px}
+.podajesz{border:1px solid var(--linia);border-radius:var(--r-l);padding:24px;background:#fff;margin-bottom:30px}
+.podajesz h3{font-size:22px;margin-bottom:12px}
+.lista-brief{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.lista-brief li{padding-left:26px;position:relative;font-size:15px}
+.lista-brief li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#e3f3ea;box-shadow:inset 0 0 0 5px #e3f3ea,inset 0 0 0 16px var(--ziel)}
+.podajesz .mala{font-size:14px;color:var(--szary)}
+.pod-tyt{font-size:22px;margin-bottom:12px}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid var(--linia);border-radius:var(--r-l);overflow:hidden;background:var(--panel2)}
 .edytor{padding:22px;display:flex;flex-direction:column;gap:12px;background:#fff;border-right:1px solid var(--linia)}
 .edytor .gl{display:flex;align-items:center;gap:12px;margin-bottom:4px}
@@ -385,7 +415,9 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  .liczby div:nth-child(n+3){border-top:1px solid var(--linia2)}
  .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  .kroki::before{display:none}
- .licznik,.warsz,.opinie,.zapis,.studio,.md{grid-template-columns:minmax(0,1fr)}
+ .licznik,.warsz,.opinie,.zapis,.studio,.md,.rezerw{grid-template-columns:minmax(0,1fr)}
+ .rez-kal{border-right:0;border-bottom:1px solid var(--linia)}
+ .dajemy ul{grid-template-columns:minmax(0,1fr)}
  .edytor{border-right:0;border-bottom:1px solid var(--linia)}
  .md-lista{border-right:0;border-bottom:1px solid var(--linia)}
  .wynik{position:relative;top:auto}
@@ -399,7 +431,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
 }
 @media (max-width:560px){
  .marka small{display:none}
- .kroki,.brief-kroki,.apki,.dwa,.wybor{grid-template-columns:minmax(0,1fr)}
+ .kroki,.brief-kroki,.brief-kroki.trzy,.apki,.dwa,.wybor,.lista-brief{grid-template-columns:minmax(0,1fr)}
+ .rez-dni{grid-template-columns:repeat(2,minmax(0,1fr))}
  .os li{grid-template-columns:96px 18px minmax(0,1fr)}
  .os li::before{left:111px}
  .zad fieldset{grid-template-columns:minmax(0,1fr)}
@@ -444,7 +477,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
    <a href="#kalendarz">Kalendarz</a>
    <a href="#licznik">Licznik czasu</a>
    <a href="#warsztaty">Warsztaty</a>
-   <a href="#brief">Brief</a>
+   <a href="#brief">Twój webinar</a>
    <a href="#wdrozenia">Wdrożenia</a>
    <a href="#opinie">Opinie</a>
   </nav>
@@ -500,7 +533,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
    <ol class="kroki">
     <li><a href="#kalendarz"><span class="nr">1</span><b>Bezpłatny webinar</b><span>Godzina online z gościem z branży. Poznajesz temat i nas.</span><em>Najbliższy 2 grudnia</em></a></li>
     <li><a href="#warsztaty"><span class="nr">2</span><b>Warsztaty AI na Chełmie</b><span>Dwa dni budowy asystenta na Twoich danych: online i w Gdańsku.</span><em>20 i 21 stycznia</em></a></li>
-    <li><a href="#brief"><span class="nr">3</span><b>Brief Twojego wydarzenia</b><span>Robisz własne szkolenie? Wypełniasz brief, a my robimy stronę, grafiki i zapisy.</span><em>Załóż od razu</em></a></li>
+    <li><a href="#brief"><span class="nr">3</span><b>Twój webinar z NSL</b><span>Rezerwujesz termin i wypełniasz brief, a my robimy landing, automatyzacje i dajemy platformę.</span><em>Terminy od stycznia</em></a></li>
     <li><a href="#wdrozenia"><span class="nr">4</span><b>Wdrożenie AI w biurze</b><span>Asystenci, automaty i raporty dla całego zespołu.</span><em>Po rozmowie</em></a></li>
    </ol>
   </div>
@@ -626,49 +659,86 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- BRIEF -->
  <section class="sek" id="brief" aria-labelledby="h-brief">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Brief wydarzenia</span><h2 id="h-brief">Twoje wydarzenie gotowe bez tygodni na WhatsAppie</h2>
-    <p>Brief zbiera wszystko w jednym miejscu: tytuł, termin, prowadzących, zdjęcia i bio. Wypróbuj poniżej: wpisz swoje dane, a obok zobaczysz, jak powstaje Twoja strona.</p></div>
-    <span class="znacznik z"><i></i>Dostępny od razu</span></div>
-   <ol class="brief-kroki">
-    <li><b><i>1</i>Załóż brief</b>Podaj nazwę wydarzenia i e-mail. Brief otwiera się od razu, link przychodzi też mailem.</li>
-    <li><b><i>2</i>Wypełnij 7 kroków</b>O czym, kiedy, dla kogo, prowadzący, program, zdjęcia, zapisy. Możesz przerwać i wrócić.</li>
-    <li><b><i>3</i>Wyślij linki prowadzącym</b>Każdy prowadzący dostaje własny link i sam wpisuje bio i zdjęcie.</li>
-    <li><b><i>4</i>Patrz na listę braków</b>Gdy jest pusta, klikasz „Gotowe”, a my budujemy stronę, grafiki i zapisy.</li>
+   <div class="glowka"><div><span class="etyk"><i></i>Twój webinar z NSL</span><h2 id="h-brief">Chcesz zorganizować webinar z NSL?</h2>
+    <p>Zarezerwuj termin i wypełnij brief. My zrobimy landing z zapisami, automatyzacje i damy platformę, na której poprowadzisz webinar.</p></div>
+    <span class="znacznik z"><i></i>Terminy od stycznia 2027</span></div>
+
+   <ol class="brief-kroki trzy">
+    <li><b><i>1</i>Zarezerwuj termin</b>Wybierz dzień z kalendarza poniżej. Termin jest Twój, gdy potwierdzimy go mailem.</li>
+    <li><b><i>2</i>Wypełnij brief</b>Brief to jedno miejsce na wszystkie informacje o Twoim webinarze. Bez pytań na WhatsAppie.</li>
+    <li><b><i>3</i>My robimy resztę</b>Z briefu budujemy landing, zapisy, maile i pokój webinarowy. Ty przygotowujesz tylko treść.</li>
    </ol>
+
+   <div class="rezerw">
+    <div class="rez-kal">
+     <h3>1. Wybierz termin</h3>
+     <p class="zasada">Webinary prowadzimy w pierwszym i ostatnim tygodniu miesiąca, tylko we wtorki, środy i czwartki.</p>
+     <div class="chipy" id="rezMies" role="group" aria-label="Miesiąc"></div>
+     <div class="rez-dni" id="rezDni" role="group" aria-label="Wolne dni"></div>
+    </div>
+    <div class="rez-form">
+     <h3>2. Załóż brief</h3>
+     <p class="wybrany" id="rezWyb" aria-live="polite">Najpierw wybierz termin z kalendarza.</p>
+     <form id="formBrief" novalidate>
+      <input type="hidden" name="termin" id="b-termin">
+      <label class="pole">Temat webinaru<input name="nazwa" id="b-nazwa" required maxlength="120" autocomplete="off" placeholder="np. Sprzedaż bez rabatów"></label>
+      <label class="pole">Twój e-mail<input name="email" type="email" required autocomplete="email"></label>
+      <input class="hp" name="strona" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="zg"><input type="checkbox" name="zgoda" required><span>Akceptuję <a href="privacy.html">politykę prywatności</a>. Link do briefu i potwierdzenie terminu wyślemy na podany e-mail.</span></label>
+      <button class="btn r" type="submit">Rezerwuję termin i zakładam brief</button>
+      <p class="blad" role="alert"></p>
+     </form>
+    </div>
+   </div>
+
+   <div class="dajemy">
+    <h3>Co robimy z Twojego briefu</h3>
+    <ul>
+     <li><b>Landing z zapisami</b>Strona Twojego webinaru na nieruchomoscispodlady.pl: tytuł, termin, prowadzący, program i formularz zapisu.</li>
+     <li><b>Automatyzacje</b>Potwierdzenie zapisu, przypomnienia przed startem, lista zapisanych dla Ciebie i mail po webinarze.</li>
+     <li><b>Platforma</b>Pokój webinarowy NSL z czatem i listą obecności. Nagranie zostaje na platformie NSL dla zapisanych.</li>
+    </ul>
+   </div>
+
+   <div class="podajesz">
+    <div>
+     <h3>Co podajesz w briefie</h3>
+     <ul class="lista-brief">
+      <li>Temat i tytuł webinaru</li>
+      <li>Dla kogo jest i czego się nauczą</li>
+      <li>Prowadzący: zdjęcie i krótkie bio każdej osoby</li>
+      <li>Program w kilku punktach</li>
+      <li>Jakie dane zbieramy przy zapisie</li>
+      <li>Logo firmy, jeśli jesteś partnerem</li>
+     </ul>
+     <p class="mala">Każdy prowadzący dostaje własny link i sam wpisuje bio. Brief pokazuje listę braków, a gdy jest pusta, klikasz „Gotowe”.</p>
+    </div>
+   </div>
+
+   <h3 class="pod-tyt">Sprawdź, jak z briefu powstaje landing</h3>
    <div class="studio">
     <form class="edytor" id="demo" onsubmit="return false" aria-label="Próbny brief">
      <div class="gl"><div class="pierscien" id="pier" aria-hidden="true"><span id="pierP">0%</span></div><div><b>Próbny brief</b><small>Nic się nie zapisuje, to tylko podgląd</small></div></div>
-     <label class="pole">Tytuł wydarzenia<input id="d-tyt" maxlength="70" placeholder="np. Sprzedaż bez rabatów"></label>
+     <label class="pole">Tytuł webinaru<input id="d-tyt" maxlength="70" placeholder="np. Sprzedaż bez rabatów"></label>
      <div class="dwa">
-      <label class="pole">Termin<input id="d-term" type="date"></label>
-      <label class="pole">Forma<select id="d-forma"><option value="">wybierz</option><option>online</option><option>stacjonarnie</option><option>online i stacjonarnie</option></select></label>
+      <label class="pole">Termin<input id="d-term" type="date" min="2027-01-01"></label>
+      <label class="pole">Forma<select id="d-forma"><option value="">wybierz</option><option selected>online</option><option>online i stacjonarnie</option></select></label>
      </div>
      <label class="pole">Dla kogo<input id="d-kto" maxlength="50" placeholder="np. agenci i biura"></label>
      <label class="pole">Liczba prowadzących<select id="d-prow"><option value="0">wybierz</option><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option></select></label>
      <label class="przel"><input type="checkbox" id="d-zdj">Prowadzący wysłali zdjęcia i bio</label>
      <div class="braki" aria-live="polite"><b>Lista braków</b><ul id="braki"></ul></div>
     </form>
-    <div class="podglad" role="img" aria-label="Podgląd strony wydarzenia, zmienia się razem z próbnym briefem">
+    <div class="podglad" role="img" aria-label="Podgląd landingu webinaru, zmienia się razem z próbnym briefem">
      <div class="przegl">
-      <div class="pasek-p"><i></i><i></i><i></i><span id="p-url">nieruchomoscispodlady.pl/twoje-wydarzenie</span></div>
+      <div class="pasek-p"><i></i><i></i><i></i><span id="p-url">nieruchomoscispodlady.pl/twoj-webinar</span></div>
       <div class="lp">
-       <div class="lp-hero"><small>Nieruchomości Spod Lady zaprasza</small><strong id="p-tyt">Tytuł Twojego wydarzenia</strong><div class="meta"><span id="p-term">termin</span><span id="p-forma">forma</span><span id="p-kto">dla kogo</span></div></div>
+       <div class="lp-hero"><small>Nieruchomości Spod Lady zaprasza</small><strong id="p-tyt">Tytuł Twojego webinaru</strong><div class="meta"><span id="p-term">termin</span><span id="p-forma">forma</span><span id="p-kto">dla kogo</span></div></div>
        <div class="lp-osoby"><div class="av" id="p-av"></div><span id="p-osoby">Prowadzący pojawią się tutaj</span></div>
        <div class="lp-form"><i></i><i></i><b>Zapisz się</b></div>
       </div>
      </div>
     </div>
-   </div>
-   <div class="zaloz">
-    <div><h3>Załóż swój brief teraz</h3><p>Brief otworzy się od razu. Tytuł z próbnego briefu przenosimy sami.</p></div>
-    <form id="formBrief" novalidate>
-     <label class="pole">Nazwa wydarzenia<input name="nazwa" id="b-nazwa" required maxlength="120" autocomplete="off"></label>
-     <label class="pole">Twój e-mail<input name="email" type="email" required autocomplete="email"></label>
-     <button class="btn r" type="submit">Załóż brief</button>
-     <input class="hp" name="strona" tabindex="-1" autocomplete="off" aria-hidden="true">
-     <label class="zg"><input type="checkbox" name="zgoda" required><span>Akceptuję <a href="privacy.html">politykę prywatności</a>. Link do briefu wyślemy na podany e-mail.</span></label>
-     <p class="blad" role="alert"></p>
-    </form>
    </div>
   </div>
  </section>
@@ -781,7 +851,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <div class="w">
   <div><a class="marka" href="#start"><img src="img/nsl-logo.png" alt="" width="40" height="40"><span><b>Akademia AI</b><small>dla nieruchomości</small></span></a>
    <p>Organizator: Nieruchomości Spod Lady. Prowadzący warsztaty: Dariusz Szuca.</p></div>
-  <div><h4>Akademia</h4><ul><li><a href="#kalendarz">Kalendarz</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#brief">Brief wydarzenia</a></li><li><a href="#wdrozenia">Wdrożenia</a></li></ul></div>
+  <div><h4>Akademia</h4><ul><li><a href="#kalendarz">Kalendarz</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#brief">Twój webinar z NSL</a></li><li><a href="#wdrozenia">Wdrożenia</a></li></ul></div>
   <div><h4>Więcej</h4><ul><li><a href="#narzedzia">Narzędzia</a></li><li><a href="https://nieruchomoscispodlady.pl/wydarzenia/">Wydarzenia NSL</a></li><li><a href="privacy.html">Polityka prywatności</a></li></ul></div>
   <div class="dol"><span>Nieruchomości Spod Lady, Gdańsk</span><a href="#start">Do góry</a></div>
  </div>
@@ -901,13 +971,13 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  bn.addEventListener('input',function(){bnAuto=!bn.value});
  function brief(){
   var tyt=$('#d-tyt').value.trim(),term=$('#d-term').value,forma=$('#d-forma').value,kto=$('#d-kto').value.trim(),prow=+$('#d-prow').value,zdj=$('#d-zdj').checked;
-  $('#p-tyt').textContent=tyt||'Tytuł Twojego wydarzenia';
-  $('#p-url').textContent='nieruchomoscispodlady.pl/'+(slug(tyt)||'twoje-wydarzenie');
+  $('#p-tyt').textContent=tyt||'Tytuł Twojego webinaru';
+  $('#p-url').textContent='nieruchomoscispodlady.pl/'+(slug(tyt)||'twoj-webinar');
   var d=term?new Date(term+'T12:00:00'):null;$('#p-term').textContent=d&&!isNaN(d)?d.getDate()+' '+MIES[d.getMonth()]:'termin';
   $('#p-forma').textContent=forma||'forma';$('#p-kto').textContent=kto?'dla: '+kto:'dla kogo';
   var av='';for(var i=0;i<prow;i++)av+='<i'+(zdj?'':' class="brak"')+'></i>';$('#p-av').innerHTML=av;
   $('#p-osoby').textContent=prow?(prow===1?'1 prowadzący':prow+' prowadzących')+(zdj?', bio gotowe':', czekamy na zdjęcia'):'Prowadzący pojawią się tutaj';
-  var pola=[[tyt,'tytuł wydarzenia'],[term,'termin'],[forma,'forma'],[kto,'dla kogo'],[prow,'prowadzący'],[zdj,'zdjęcia i bio prowadzących']];
+  var pola=[[tyt,'tytuł webinaru'],[term,'termin'],[forma,'forma'],[kto,'dla kogo'],[prow,'prowadzący'],[zdj,'zdjęcia i bio prowadzących']];
   var ok=pola.filter(function(x){return x[0]}).length,pr=Math.round(ok/pola.length*100);
   $('#pier').style.setProperty('--p',pr);$('#pierP').textContent=pr+'%';
   var br=pola.filter(function(x){return !x[0]});
@@ -915,6 +985,25 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
   if(tyt&&bnAuto)bn.value=tyt;
  }
  $('#demo').addEventListener('input',brief);$('#demo').addEventListener('change',brief);brief();
+
+ // ===== rezerwacja terminu webinaru: 1. i ostatni tydzień miesiąca, wt/śr/czw, od stycznia 2027 =====
+ var DNI_T=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MIES_M=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+ var SWIETA={'2027-01-06':1,'2027-05-27':1,'2027-11-11':1};
+ function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ function wolne(r,m){var ost=new Date(r,m+1,0).getDate(),w=[];for(var i=1;i<=ost;i++){var d=new Date(r,m,i,12),t=d.getDay();if(t>=2&&t<=4&&(i<=7||i>ost-7)&&!SWIETA[iso(d)]&&d>new Date())w.push(d)}return w}
+ var start=new Date(Math.max(new Date(2027,0,1),new Date())),miesiace=[];for(var k=0;k<6;k++)miesiace.push(new Date(start.getFullYear(),start.getMonth()+k,1));
+ var rM=$('#rezMies'),rD=$('#rezDni'),wyb=null;
+ rM.innerHTML=miesiace.map(function(d,i){return '<button type="button" class="chip" data-m="'+i+'" aria-pressed="'+(i===0)+'">'+MIES_M[d.getMonth()]+' '+d.getFullYear()+'</button>'}).join('');
+ function dni(i){var d=miesiace[i],w=wolne(d.getFullYear(),d.getMonth()),h='',pol=null;
+  w.forEach(function(x){var p=x.getDate()<=7?'Pierwszy tydzień':'Ostatni tydzień';if(p!==pol){h+='<span class="tydz">'+p+'</span>';pol=p}
+   h+='<button type="button" data-d="'+iso(x)+'" aria-pressed="'+(wyb===iso(x))+'"><b>'+x.getDate()+'</b><small>'+DNI_T[x.getDay()]+'</small></button>'});
+  rD.innerHTML=h||'<span class="tydz">Brak wolnych dni w tym miesiącu.</span>'}
+ rM.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;$$('#rezMies .chip').forEach(function(c){c.setAttribute('aria-pressed',String(c===b))});dni(+b.dataset.m)});
+ rD.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;wyb=b.dataset.d;$$('#rezDni [data-d]').forEach(function(c){c.setAttribute('aria-pressed',String(c===b))});
+  var d=new Date(wyb+'T12:00:00');$('#b-termin').value=wyb;var t=$('#rezWyb');t.textContent='Wybrany termin: '+DNI_T[d.getDay()]+', '+d.getDate()+' '+MIES[d.getMonth()]+' '+d.getFullYear();t.classList.add('jest');
+  $('#d-term').value=wyb;brief();$('#b-nazwa').focus({preventScroll:true})});
+ dni(0);
+
 
  // ===== opinie =====
  var film=$('#film'),dz=$('#dzw');
@@ -932,8 +1021,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  // ===== wyszukiwarka Ctrl K =====
  var POZ=[
   ['Kalendarz wydarzeń','#kalendarz','i-kal','webinar spotkanie terminy'],['Licznik czasu','#licznik','i-zeg','kalkulator godziny policz'],
-  ['Warsztaty na Chełmie: program','#warsztaty','i-warsz','gdańsk chełm szkolenie styczeń'],['Brief wydarzenia: wypróbuj','#brief','i-brief','organizator szkolenie strona'],
-  ['Załóż brief','#formBrief','i-brief','nowy brief start'],['Wdrożenia AI w biurze','#wdrozenia','i-wdr','zespół firma rozmowa'],
+  ['Warsztaty na Chełmie: program','#warsztaty','i-warsz','gdańsk chełm szkolenie styczeń'],['Twój webinar z NSL: zarezerwuj termin','#brief','i-brief','organizator brief termin rezerwacja landing'],
+  ['Załóż brief webinaru','#formBrief','i-brief','nowy brief start termin'],['Wdrożenia AI w biurze','#wdrozenia','i-wdr','zespół firma rozmowa'],
   ['Narzędzia dla agentów','#narzedzia','i-narz','rejestr cen spacer 3d protokół księga'],['Opinie uczestników','#opinie','i-op','film sopot'],
   ['Zapisz się na warsztaty','#zapis','i-zap','zapis rejestracja','warsztaty'],['Zapisz się na webinar 02.12','#zapis','i-zap','izydor bezpłatny','webinar'],
   ['Dodaj webinar 02.12 do kalendarza','ics:izydor','i-plus','ics kalendarz izydor'],['Dodaj warsztaty do kalendarza','ics:warsztaty','i-plus','ics kalendarz styczeń'],
@@ -986,14 +1075,15 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  fb.addEventListener('submit',function(e){e.preventDefault();
   var bl=fb.querySelector('.blad');bl.textContent='';
   var n=fb.elements.nazwa.value.trim(),m=fb.elements.email.value.trim();
-  if(n.length<3){bl.textContent='Wpisz nazwę wydarzenia.';fb.elements.nazwa.focus();return}
+  if(!fb.elements.termin.value){bl.textContent='Wybierz termin z kalendarza.';$('#rezDni').scrollIntoView({block:'center'});return}
+  if(n.length<3){bl.textContent='Wpisz temat webinaru.';fb.elements.nazwa.focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){bl.textContent='Wpisz poprawny adres e-mail.';fb.elements.email.focus();return}
   if(!fb.elements.zgoda.checked){bl.textContent='Zaznacz zgodę.';return}
   if(!API_BRIEF){bl.textContent='Podgląd strony: zakładanie briefu włączymy razem z publikacją.';return}
   var bt=fb.querySelector('button');bt.disabled=true;
-  fetch(API_BRIEF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nazwa:n,email:m,strona:fb.elements.strona.value})})
+  fetch(API_BRIEF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nazwa:n,email:m,termin:fb.elements.termin.value,strona:fb.elements.strona.value})})
    .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
-   .then(function(j){fb.innerHTML='<div class="ok-box"><b>Brief założony.</b>Otwieramy go w nowej karcie. Link wysłaliśmy też na '+esc(m)+'.</div>';window.open(j.link,'_blank','noopener')})
+   .then(function(j){fb.innerHTML='<div class="ok-box"><b>Termin zarezerwowany, brief założony.</b>Otwieramy brief w nowej karcie. Link i potwierdzenie terminu wysłaliśmy też na '+esc(m)+'.</div>';window.open(j.link,'_blank','noopener')})
    .catch(function(j){bl.textContent=(j&&j.blad)||'Nie udało się założyć briefu. Spróbuj za chwilę.';bt.disabled=false});
  });
 })();
