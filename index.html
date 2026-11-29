@@ -663,28 +663,29 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
     <span class="znacznik z"><i></i>Terminy od stycznia 2027</span></div>
 
    <ol class="brief-kroki trzy">
-    <li><b><i>1</i>Zarezerwuj termin</b>Wybierz dzień z kalendarza poniżej. Termin jest Twój, gdy potwierdzimy go mailem.</li>
-    <li><b><i>2</i>Wypełnij brief</b>Brief to jedno miejsce na wszystkie informacje o Twoim webinarze. Bez pytań na WhatsAppie.</li>
+    <li><b><i>1</i>Zarezerwuj termin</b>Wybierz dzień z kalendarza poniżej i wpisz swoje dane. Termin potwierdzimy mailem.</li>
+    <li><b><i>2</i>Wypełnij brief</b>Od razu przechodzisz do briefu: 7 kroków, zapisuje się sam, możesz przerwać i wrócić.</li>
     <li><b><i>3</i>My robimy resztę</b>Z briefu budujemy landing, zapisy, maile i pokój webinarowy. Ty przygotowujesz tylko treść.</li>
    </ol>
 
    <div class="rezerw">
     <div class="rez-kal">
      <h3>1. Wybierz termin</h3>
-     <p class="zasada">Webinary prowadzimy w pierwszym i ostatnim tygodniu miesiąca, tylko we wtorki, środy i czwartki.</p>
+     <p class="zasada">Webinary prowadzimy w pierwszym i ostatnim tygodniu miesiąca, tylko we wtorki, środy i czwartki. Potrzebujemy minimum 3 tygodni na przygotowanie i promocję.</p>
      <div class="chipy" id="rezMies" role="group" aria-label="Miesiąc"></div>
      <div class="rez-dni" id="rezDni" role="group" aria-label="Wolne dni"></div>
     </div>
     <div class="rez-form">
-     <h3>2. Załóż brief</h3>
+     <h3>2. Twoje dane</h3>
      <p class="wybrany" id="rezWyb" aria-live="polite">Najpierw wybierz termin z kalendarza.</p>
      <form id="formBrief" novalidate>
       <input type="hidden" name="termin" id="b-termin">
-      <label class="pole">Temat webinaru<input name="nazwa" id="b-nazwa" required maxlength="120" autocomplete="off" placeholder="np. Sprzedaż bez rabatów"></label>
+      <label class="pole">Imię i nazwisko<input name="imie" required maxlength="80" autocomplete="name"></label>
+      <label class="pole">Firma<input name="firma" required maxlength="120" autocomplete="organization"></label>
       <label class="pole">Twój e-mail<input name="email" type="email" required autocomplete="email"></label>
       <input class="hp" name="strona" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="zg"><input type="checkbox" name="zgoda" required><span>Akceptuję <a href="privacy.html">politykę prywatności</a>. Link do briefu i potwierdzenie terminu wyślemy na podany e-mail.</span></label>
-      <button class="btn r" type="submit">Rezerwuję termin i zakładam brief</button>
+      <label class="zg"><input type="checkbox" name="zgoda" required><span>Akceptuję <a href="privacy.html">politykę prywatności</a>. Termin potwierdzimy mailem.</span></label>
+      <button class="btn r" type="submit">Przechodzę do briefu</button>
       <p class="blad" role="alert"></p>
      </form>
     </div>
@@ -944,7 +945,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  var DNI_T=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'],MIES_M=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
  var SWIETA={'2027-01-06':1,'2027-05-27':1,'2027-11-11':1};
  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
- function wolne(r,m){var ost=new Date(r,m+1,0).getDate(),w=[];for(var i=1;i<=ost;i++){var d=new Date(r,m,i,12),t=d.getDay();if(t>=2&&t<=4&&(i<=7||i>ost-7)&&!SWIETA[iso(d)]&&d>new Date())w.push(d)}return w}
+ function wolne(r,m){var ost=new Date(r,m+1,0).getDate(),w=[];for(var i=1;i<=ost;i++){var d=new Date(r,m,i,12),t=d.getDay();if(t>=2&&t<=4&&(i<=7||i>ost-7)&&!SWIETA[iso(d)]&&d-new Date()>=21*864e5)w.push(d)}return w}
  var start=new Date(Math.max(new Date(2027,0,1),new Date())),miesiace=[];for(var k=0;k<6;k++)miesiace.push(new Date(start.getFullYear(),start.getMonth()+k,1));
  var rM=$('#rezMies'),rD=$('#rezDni'),wyb=null;
  rM.innerHTML=miesiace.map(function(d,i){return '<button type="button" class="chip" data-m="'+i+'" aria-pressed="'+(i===0)+'">'+MIES_M[d.getMonth()]+' '+d.getFullYear()+'</button>'}).join('');
@@ -955,7 +956,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  rM.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;$$('#rezMies .chip').forEach(function(c){c.setAttribute('aria-pressed',String(c===b))});dni(+b.dataset.m)});
  rD.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;wyb=b.dataset.d;$$('#rezDni [data-d]').forEach(function(c){c.setAttribute('aria-pressed',String(c===b))});
   var d=new Date(wyb+'T12:00:00');$('#b-termin').value=wyb;var t=$('#rezWyb');t.textContent='Wybrany termin: '+DNI_T[d.getDay()]+', '+d.getDate()+' '+MIES[d.getMonth()]+' '+d.getFullYear();t.classList.add('jest');
-  $('#b-nazwa').focus({preventScroll:true})});
+  fb.elements.imie.focus({preventScroll:true})});
  dni(0);
 
 
@@ -1023,22 +1024,20 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
   }).catch(function(){bl.textContent='Nie udało się zapisać. Spróbuj za chwilę.';bt.disabled=false});
  });
 
- // ===== brief: zakładanie od razu (API w przygotowaniu) =====
- var API_BRIEF=window.API_BRIEF||'';
+ // ===== brief: przejście do briefu gościa webinaru z danymi w adresie (fragment # nie trafia na serwer) =====
+ var BRIEF_URL='https://dy5vvr4ud77mn.cloudfront.net/';
  var fb=$('#formBrief');
  fb.addEventListener('submit',function(e){e.preventDefault();
   var bl=fb.querySelector('.blad');bl.textContent='';
-  var n=fb.elements.nazwa.value.trim(),m=fb.elements.email.value.trim();
+  var im=fb.elements.imie.value.trim(),fi=fb.elements.firma.value.trim(),m=fb.elements.email.value.trim();
   if(!fb.elements.termin.value){bl.textContent='Wybierz termin z kalendarza.';$('#rezDni').scrollIntoView({block:'center'});return}
-  if(n.length<3){bl.textContent='Wpisz temat webinaru.';fb.elements.nazwa.focus();return}
+  if(im.split(/\s+/).length<2){bl.textContent='Wpisz imię i nazwisko.';fb.elements.imie.focus();return}
+  if(!fi){bl.textContent='Wpisz nazwę firmy.';fb.elements.firma.focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){bl.textContent='Wpisz poprawny adres e-mail.';fb.elements.email.focus();return}
   if(!fb.elements.zgoda.checked){bl.textContent='Zaznacz zgodę.';return}
-  if(!API_BRIEF){bl.textContent='Podgląd strony: zakładanie briefu włączymy razem z publikacją.';return}
-  var bt=fb.querySelector('button');bt.disabled=true;
-  fetch(API_BRIEF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nazwa:n,email:m,termin:fb.elements.termin.value,strona:fb.elements.strona.value})})
-   .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
-   .then(function(j){fb.innerHTML='<div class="ok-box"><b>Termin zarezerwowany, brief założony.</b>Otwieramy brief w nowej karcie. Link i potwierdzenie terminu wysłaliśmy też na '+esc(m)+'.</div>';window.open(j.link,'_blank','noopener')})
-   .catch(function(j){bl.textContent=(j&&j.blad)||'Nie udało się założyć briefu. Spróbuj za chwilę.';bt.disabled=false});
+  if(fb.elements.strona.value)return;
+  var q=new URLSearchParams({imie:im,firma:fi,email:m,termin:fb.elements.termin.value});
+  location.href=BRIEF_URL+'#webinar&'+q.toString();
  });
 })();
 </script>
