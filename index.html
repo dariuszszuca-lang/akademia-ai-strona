@@ -11,14 +11,14 @@
 <meta name="theme-color" content="#f1efea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
  --tlo:#f1efea;--panel:#fff;--panel2:#f8f6f2;--linia:rgba(31,27,36,.09);--linia2:rgba(31,27,36,.16);
  --grafit:#1f1b24;--szary:#6b6570;--roz:#e0479e;--roz-c:#b8237a;--roz-j:#fde8f3;--sliwka:#3a1430;--ziel:#2f8a5b;
  --r-l:24px;--r-m:16px;
  --cien:0 1px 0 rgba(31,27,36,.04),0 12px 32px -18px rgba(58,20,48,.28);
- --disp:'Bricolage Grotesque',system-ui,sans-serif;--txt:'Onest',system-ui,sans-serif;
+ --disp:'Schibsted Grotesk',system-ui,sans-serif;--txt:'Atkinson Hyperlegible Next',system-ui,sans-serif;
  --szer:1220px;
  color-scheme:light;
 }
@@ -29,7 +29,7 @@ body{margin:0;background:var(--tlo);color:var(--grafit);font:16px/1.55 var(--txt
  background-image:radial-gradient(rgba(31,27,36,.07) 1px,transparent 1.2px);background-size:22px 22px}
 a{color:inherit}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.08;margin:0}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em;line-height:1.12;margin:0}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--roz);outline-offset:2px;border-radius:6px}
@@ -78,10 +78,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sek.bialy{background:#fff}
 .sek.ciemny{background:var(--sliwka);color:#fff;background-image:radial-gradient(circle at 85% 0%,rgba(224,71,158,.35),transparent 45%)}
 .glowka{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
-.glowka .etyk{display:inline-flex;align-items:center;gap:8px;color:var(--roz-c);font-weight:700;font-size:14px;margin-bottom:12px}
-.glowka .etyk i{width:22px;border-top:2px solid var(--roz)}
-.ciemny .glowka .etyk{color:#f5a3cf}
-.glowka h2{font-size:clamp(34px,4.6vw,60px);font-weight:800;letter-spacing:-.03em;max-width:18ch}
+.glowka h2{font-size:clamp(30px,3.8vw,48px);font-weight:700;letter-spacing:-.015em;max-width:22ch}
 .glowka p{color:#4a4450;font-size:18px;max-width:58ch;margin-top:14px}
 .ciemny .glowka p{color:#e9d3df}
 .panel{background:#fff;border:1px solid var(--linia);border-radius:var(--r-l);box-shadow:var(--cien);overflow:clip}
@@ -92,8 +89,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .powitanie{display:inline-flex;align-items:center;gap:10px;color:#4a4450;font-weight:600;font-size:14px;background:#fff;border:1px solid var(--linia);border-radius:99px;padding:6px 14px 6px 10px}
 .powitanie .kropka{width:8px;height:8px;border-radius:50%;background:var(--ziel);box-shadow:0 0 0 4px #e3f3ea}
-.hero h1{font-size:clamp(46px,7vw,104px);font-weight:800;line-height:.94;letter-spacing:-.045em;margin:22px 0 22px}
-.hero h1 span{display:block;color:var(--roz)}
+.hero h1{font-size:clamp(42px,6vw,84px);font-weight:800;line-height:1;letter-spacing:-.025em;margin:22px 0 22px}
+.hero h1 span{display:block}
 .hero .lead{color:#4a4450;font-size:clamp(17px,1.5vw,20px);max-width:52ch}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .najblizej{margin-top:30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--sliwka);color:#fff;border-radius:20px;padding:14px 14px 14px 18px;max-width:560px;position:relative;overflow:hidden}
@@ -526,7 +523,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
    <p class="zrodlo">Źródło liczb: listy zapisów w MailerLite i sklep NSL, stan na 27.11.2026.</p>
 
    <div class="glowka" style="margin-top:clamp(56px,7vw,96px)">
-    <div><span class="etyk"><i></i>Jak to działa</span><h2 id="h-sciezka">Krok po kroku, a potem kręci się samo</h2>
+    <div><h2 id="h-sciezka">Od bezpłatnego webinaru do AI w Twoim biurze</h2>
     <p>Nie musisz od razu kupować warsztatów. Zaczynasz od bezpłatnego webinaru, a każdy krok prowadzi do następnego.</p></div>
    </div>
    <ol class="kroki">
@@ -541,7 +538,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- KALENDARZ -->
  <section class="sek" id="kalendarz" aria-labelledby="h-kal">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Kalendarz</span><h2 id="h-kal">Webinary, warsztaty i spotkania</h2>
+   <div class="glowka"><div><h2 id="h-kal">Najbliższe webinary i warsztaty</h2>
     <p>Najbliższe na górze. Nadchodzące dodasz jednym kliknięciem do swojego kalendarza.</p></div></div>
    <div class="kal-pasek">
     <div role="group" aria-label="Filtr wydarzeń" class="filtry">
@@ -564,7 +561,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- LICZNIK CZASU -->
  <section class="sek ciemny" id="licznik" aria-labelledby="h-licz">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Licznik czasu</span><h2 id="h-licz">Ile godzin w miesiącu idzie Ci na pisanie?</h2>
+   <div class="glowka"><div><h2 id="h-licz">Policz, ile godzin w miesiącu zajmuje Ci pisanie</h2>
     <p>Ustaw, ile tego robisz i ile minut zajmuje Ci jedna rzecz. To są te zadania, do których budujemy asystenta na warsztatach.</p></div></div>
    <div class="licznik">
     <form class="zad" id="licz" onsubmit="return false">
@@ -605,8 +602,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- WARSZTATY -->
  <section class="sek bialy" id="warsztaty" aria-labelledby="h-warsz">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Warsztaty, Gdańsk Chełm, 20 i 21 stycznia 2027</span><h2 id="h-warsz">Asystent AI, który zna Ciebie i Twoje oferty</h2>
-    <p>Dwa dni, osiem godzin. Wszystko robimy na zajęciach, bez prac domowych. Przynosisz laptopa i notatkę ze zdjęciami jednej swojej oferty.</p></div>
+   <div class="glowka"><div><h2 id="h-warsz">Warsztaty AI: 20 i 21 stycznia, online i w Gdańsku</h2>
+    <p>Budujesz asystenta AI, który zna Ciebie i Twoje oferty. Dwa dni, osiem godzin, wszystko na zajęciach, bez prac domowych. Przynosisz laptopa i notatkę ze zdjęciami jednej swojej oferty.</p></div>
     <span class="znacznik r"><i></i>Mała grupa</span></div>
    <div class="warsz">
     <div class="panel">
@@ -658,8 +655,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- BRIEF -->
  <section class="sek" id="brief" aria-labelledby="h-brief">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Twój webinar z NSL</span><h2 id="h-brief">Chcesz zorganizować webinar z NSL?</h2>
-    <p>Zarezerwuj termin i wypełnij brief. My zrobimy landing z zapisami, automatyzacje i damy platformę, na której poprowadzisz webinar.</p></div>
+   <div class="glowka"><div><h2 id="h-brief">Zorganizuj z nami swój webinar</h2>
+    <p>Prowadzisz webinar dla agentów NSL. Zarezerwuj termin i wypełnij brief. My zrobimy landing z zapisami, automatyzacje i damy platformę, na której poprowadzisz webinar.</p></div>
     <span class="znacznik z"><i></i>Terminy od stycznia 2027</span></div>
 
    <ol class="brief-kroki trzy">
@@ -721,8 +718,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- WDROŻENIA -->
  <section class="sek bialy" id="wdrozenia" aria-labelledby="h-wdr">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Wdrożenia AI</span><h2 id="h-wdr">To samo, co działa u nas, w Twoim biurze</h2>
-    <p>Po warsztatach możesz pójść dalej. Zaczynamy od rozmowy, cenę podajemy po niej.</p></div>
+   <div class="glowka"><div><h2 id="h-wdr">Wdrożenie AI w Twoim biurze</h2>
+    <p>Robimy dla Twojego biura to samo, co działa u nas. Zaczynamy od rozmowy, cenę podajemy po niej.</p></div>
     <a class="btn" href="mailto:darek@ai-team.pl?subject=Wdro%C5%BCenie%20AI%20w%20biurze%20nieruchomo%C5%9Bci"><svg class="i"><use href="#i-mail"/></svg>Umów rozmowę o wdrożeniu</a></div>
    <div class="panel md" style="border-color:var(--linia2)">
     <div class="md-lista" role="tablist" aria-orientation="vertical" aria-label="Rodzaje wdrożeń">
@@ -760,7 +757,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- NARZĘDZIA -->
  <section class="sek" id="narzedzia" aria-labelledby="h-narz">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Narzędzia</span><h2 id="h-narz">Z tego możesz korzystać już dziś</h2>
+   <div class="glowka"><div><h2 id="h-narz">Narzędzia dla agentów do wypróbowania</h2>
     <p>Zrobione dla agentów, na prawdziwych danych. Część działa bez logowania.</p></div></div>
    <div class="apki">
     <a class="apka" href="https://rejestr-cen-transakcyjnych.pl"><span class="logo-a" style="background:linear-gradient(135deg,#3a1430,#7a1f5c)"><svg class="i"><use href="#i-rak"/></svg></span><b>Rejestr cen transakcyjnych</b><span>Ceny, za które naprawdę sprzedano mieszkania w okolicy.</span><em>Otwórz rejestr</em></a>
@@ -774,7 +771,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- OPINIE -->
  <section class="sek bialy" id="opinie" aria-labelledby="h-op">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Opinie</span><h2 id="h-op">Ostatnio budowaliśmy w Sopocie</h2></div></div>
+   <div class="glowka"><div><h2 id="h-op">Co mówią uczestnicy szkolenia w Sopocie</h2></div></div>
    <div class="opinie">
     <div class="film"><video id="film" src="media/szkolenie-sopot.mp4" poster="media/thumb-1.jpg" muted loop playsinline preload="none" aria-label="Film ze szkolenia w Sopocie"></video><button class="btn j dzw" type="button" id="dzw">Włącz dźwięk</button></div>
     <div class="czat">
@@ -789,7 +786,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- ZAPIS -->
  <section class="sek" id="zapis" aria-labelledby="h-zap">
   <div class="w">
-   <div class="glowka"><div><span class="etyk"><i></i>Zapisy</span><h2 id="h-zap">Zapisz się</h2>
+   <div class="glowka"><div><h2 id="h-zap">Zapisz się na warsztaty albo webinar</h2>
     <p>Wybierz, na co się zapisujesz. Odezwiemy się mailem albo telefonem.</p></div></div>
    <div class="zapis">
     <div class="panel">
