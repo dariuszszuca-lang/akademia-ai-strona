@@ -332,16 +332,18 @@ input[type=range]::-moz-range-thumb{inline-size:var(--kciuk);block-size:var(--kc
 .apka em{margin-top:auto;font-style:normal;font-size:14px;font-weight:700;color:var(--roz-c);padding-top:8px}
 
 /* ===== opinie ===== */
-.opinie{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.opinie{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
 .film{position:relative;border-radius:var(--r-l);overflow:hidden;background:#000;aspect-ratio:9/16;width:100%;max-width:380px;margin-inline:auto}
 .film video{width:100%;height:100%;object-fit:cover;display:block}
 .film .dzw{position:absolute;right:12px;bottom:12px}
-.czat{display:flex;flex-direction:column;gap:14px}
-.dymek{max-width:92%;background:#fff;border:1px solid var(--linia);border-radius:20px 20px 20px 6px;padding:16px 18px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
-.dymek.wid{opacity:1;transform:none}
-.dymek:nth-child(2){align-self:flex-end;border-radius:20px 20px 6px 20px;background:var(--roz-j);border-color:#f6cfe3}
-.dymek p{font-size:17px}
-.dymek small{display:block;margin-top:6px;color:var(--szary);font-size:13px;font-weight:600}
+.cytaty{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:2px solid var(--grafit)}
+.cytaty li{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--linia2)}
+.cytaty blockquote{margin:0;font:600 clamp(21px,2.1vw,28px)/1.3 var(--disp);letter-spacing:-.01em;color:var(--grafit);max-width:34ch}
+.cytaty .kto{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--szary)}
+.cytaty .kto b{color:var(--grafit);font-weight:700}
+.cytaty .ini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--roz-j);color:var(--roz-c);font:700 14px var(--disp);flex:none}
+.op-prawa{display:flex;flex-direction:column;gap:22px}
+.op-prawa .btn{align-self:flex-start}
 
 /* ===== zapis ===== */
 .zapis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
@@ -774,10 +776,13 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
    <div class="glowka"><div><h2 id="h-op">Co mówią uczestnicy szkolenia w Sopocie</h2></div></div>
    <div class="opinie">
     <div class="film"><video id="film" src="media/szkolenie-sopot.mp4" poster="media/szkolenie-sopot-okladka.jpg" muted loop playsinline autoplay preload="auto" aria-label="Film ze szkolenia w Sopocie"></video><button class="btn j dzw" type="button" id="dzw">Włącz dźwięk</button></div>
-    <div class="czat">
-     <div class="dymek"><p>„Brakowało mi jednego: systemu, który pracuje za mnie. I dokładnie to dostałem.”</p><small>Rafał Lenart, RM Nieruchomości</small></div>
-     <div class="dymek"><p>„Zaczynałam jako totalny laik, a dziś już siedem kroków dalej.”</p><small>Justyna Richert, uczestniczka</small></div>
-     <div class="dymek"><p>„Osoby bez wcześniejszej wiedzy i te bardziej zaawansowane znajdą coś dla siebie.”</p><small>Szymon Lip, uczestnik</small></div>
+    <div class="op-prawa">
+     <ul class="cytaty">
+      <li><blockquote>„Brakowało mi jednego: systemu, który pracuje za mnie. I dokładnie to dostałem.”</blockquote><div class="kto"><span class="ini" aria-hidden="true">RL</span><span><b>Rafał Lenart</b>, RM Nieruchomości</span></div></li>
+      <li><blockquote>„Zaczynałam jako totalny laik, a dziś już siedem kroków dalej.”</blockquote><div class="kto"><span class="ini" aria-hidden="true">JR</span><span><b>Justyna Richert</b>, uczestniczka</span></div></li>
+      <li><blockquote>„Osoby bez wcześniejszej wiedzy i te bardziej zaawansowane znajdą coś dla siebie.”</blockquote><div class="kto"><span class="ini" aria-hidden="true">SL</span><span><b>Szymon Lip</b>, uczestnik</span></div></li>
+     </ul>
+     <a class="btn r" href="#zapis" data-cel="warsztaty">Zapisz się na warsztaty w styczniu</a>
     </div>
    </div>
   </div>
@@ -960,7 +965,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  // ===== opinie =====
  var film=$('#film'),dz=$('#dzw');
  if(BEZ){film.removeAttribute('autoplay');film.pause()}else film.play().catch(function(){});
- new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){if(!BEZ)film.play().catch(function(){});$$('.dymek').forEach(function(d,i){setTimeout(function(){d.classList.add('wid')},BEZ?0:i*450)})}else film.pause()})},{threshold:.3}).observe($('#opinie'));
+ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){if(!BEZ)film.play().catch(function(){});}else film.pause()})},{threshold:.3}).observe($('#opinie'));
  dz.addEventListener('click',function(){film.muted=!film.muted;if(!film.muted)film.play();dz.textContent=film.muted?'Włącz dźwięk':'Wycisz'});
 
  function ustawCel(c){var r=$('#formZapis input[value="'+c+'"]');if(r)r.checked=true}
