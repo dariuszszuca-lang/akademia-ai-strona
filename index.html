@@ -135,19 +135,28 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .kroki em{font-style:normal;font-size:13px;font-weight:700;color:var(--roz-c);margin-top:4px}
 
 /* ===== kalendarz ===== */
+.nadch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:clamp(36px,5vw,56px)}
+.nk{background:#fff;border:1px solid var(--linia);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column}
+.nk img{width:100%;aspect-ratio:16/10;object-fit:contain;display:block;background:#f6f2ee}
+.nk .tr{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nk .kiedy{font-weight:700;color:var(--roz-c);font-size:15px}
+.nk h3{font-size:clamp(22px,2.2vw,28px)}
+.nk p{color:#4a4450;font-size:15px}
+.nk .ak{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.za-nami-t{font-size:20px;margin-bottom:12px;color:#4a4450}
 .kal-pasek{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
 .filtry{display:flex;gap:6px;flex-wrap:wrap}
 .lista-wyd{display:flex;flex-direction:column}
-.wyd{display:grid;grid-template-columns:76px 150px minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--linia)}
+.wyd{display:grid;grid-template-columns:64px 120px minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--linia)}
 .wyd:last-child{border-bottom:0}
 .wyd:hover{background:var(--panel2)}
 .wyd .data{text-align:center;border-radius:14px;border:1px solid var(--linia2);padding:7px 0;background:#fff}
-.wyd .data b{display:block;font:800 28px/1 var(--disp)}
+.wyd .data b{display:block;font:800 22px/1 var(--disp)}
 .wyd .data small{font-size:12px;font-weight:600;color:var(--szary)}
 .wyd.przod .data{border-color:var(--roz);background:var(--roz-j)}
 .wyd.przod .data b{color:var(--roz-c)}
-.wyd img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--panel2)}
-.wyd h3{font-size:20px;margin:6px 0 3px}
+.wyd img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--panel2)}
+.wyd h3{font-size:17px;margin:0 0 3px}
 .wyd p{font-size:14px;color:var(--szary)}
 .wyd .akcje{display:flex;gap:8px;align-items:center}
 .ikbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--linia2);background:#fff;display:grid;place-items:center;cursor:pointer;color:#4a4450;text-decoration:none}
@@ -413,7 +422,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  .liczby div:nth-child(n+3){border-top:1px solid var(--linia2)}
  .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  .kroki::before{display:none}
- .licznik,.warsz,.opinie,.zapis,.studio,.md,.rezerw{grid-template-columns:minmax(0,1fr)}
+ .licznik,.warsz,.opinie,.zapis,.studio,.md,.rezerw,.nadch{grid-template-columns:minmax(0,1fr)}
  .rez-kal{border-right:0;border-bottom:1px solid var(--linia)}
  .dajemy ul{grid-template-columns:minmax(0,1fr)}
  .edytor{border-right:0;border-bottom:1px solid var(--linia)}
@@ -531,21 +540,10 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <section class="sek" id="kalendarz" aria-labelledby="h-kal">
   <div class="w">
    <div class="glowka"><div><h2 id="h-kal">Najbliższe webinary i warsztaty</h2>
-    <p>Najbliższe na górze. Nadchodzące dodasz jednym kliknięciem do swojego kalendarza.</p></div></div>
-   <div class="kal-pasek">
-    <div role="group" aria-label="Filtr wydarzeń" class="filtry">
-     <button class="chip" type="button" data-f="wszystkie" aria-pressed="true">Wszystkie</button>
-     <button class="chip" type="button" data-f="przod" aria-pressed="false">Nadchodzące</button>
-     <button class="chip" type="button" data-f="webinar" aria-pressed="false">Webinary</button>
-     <button class="chip" type="button" data-f="warsztaty" aria-pressed="false">Warsztaty</button>
-     <button class="chip" type="button" data-f="spotkanie" aria-pressed="false">Spotkania</button>
-    </div>
-    <div class="seg" role="group" aria-label="Widok">
-     <button type="button" data-widok="lista" aria-pressed="true"><svg class="i"><use href="#i-lista"/></svg>Lista</button>
-     <button type="button" data-widok="kafle" aria-pressed="false"><svg class="i"><use href="#i-kafle"/></svg>Kafle</button>
-    </div>
-   </div>
-   <div class="panel"><div class="lista-wyd" id="listaWyd" aria-live="polite"></div></div>
+    <p>Zapisz się albo dodaj termin do swojego kalendarza jednym kliknięciem.</p></div></div>
+   <div class="nadch" id="nadch"></div>
+   <h3 class="za-nami-t">Za nami</h3>
+   <div class="panel"><div class="lista-wyd" id="listaWyd"></div></div>
    <div class="pod-panelem"><span>Pełny kalendarz z wydarzeniami w całej Polsce jest na stronie NSL.</span><a class="btn j" href="https://nieruchomoscispodlady.pl/wydarzenia/">Wszystkie wydarzenia NSL</a></div>
   </div>
  </section>
@@ -854,23 +852,24 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  var TERAZ=Date.now();
  WYD.forEach(function(w){w.przod=new Date(w.koniec||w.start).getTime()>TERAZ});
  var NAZWA={webinar:'webinar',warsztaty:'warsztaty',spotkanie:'spotkanie'};
- var filtr='wszystkie',lw=$('#listaWyd');
+ var lw=$('#listaWyd');
  function rysuj(){
-  var l=WYD.filter(function(w){return filtr==='wszystkie'||(filtr==='przod'?w.przod:w.typ===filtr)});
-  if(!l.length){lw.innerHTML='<p class="pusto">Brak wydarzeń w tym filtrze.</p>';return}
-  lw.innerHTML=l.map(function(w){
-   var dal=w.dalej||'Zobacz wydarzenie';
-   return '<article class="wyd'+(w.przod?' przod':'')+'">'+
+  var nad=WYD.filter(function(w){return w.przod}).sort(function(a,b){return new Date(a.start)-new Date(b.start)});
+  var po=WYD.filter(function(w){return !w.przod}).sort(function(a,b){return new Date(b.start)-new Date(a.start)});
+  $('#nadch').innerHTML=nad.length?nad.map(function(w){
+   var zap=w.link.charAt(0)==='#'?'<a class="btn r" href="#zapis" data-cel="'+(w.typ==='warsztaty'?'warsztaty':'webinar')+'">Zapisz się</a><a class="btn j" href="'+w.link+'">'+esc(w.dalej||'Zobacz program')+'</a>':'<a class="btn r" href="'+w.link+'">Zapisz się</a>';
+   return '<article class="nk"><img loading="lazy" src="'+w.img+'" alt="" width="1200" height="630"><div class="tr"><span class="kiedy">'+esc(w.kiedy)+'</span><h3>'+esc(w.tyt)+'</h3><p>'+esc(w.opis)+'</p><div class="ak">'+zap+
+    (w.id?'<button class="btn j" type="button" data-ics="'+w.id+'"><svg class="i"><use href="#i-plus"/></svg>Dodaj do kalendarza</button>':'')+'</div></div></article>';
+  }).join(''):'<p class="pusto">Nowe terminy pojawią się wkrótce.</p>';
+  lw.innerHTML=po.map(function(w){
+   return '<article class="wyd">'+
     '<div class="data" aria-hidden="true"><b>'+w.dzien+'</b><small>'+w.mies+'</small></div>'+
-    '<img loading="lazy" src="'+w.img+'" alt="" width="150" height="84">'+
-    '<div><span class="znacznik'+(w.przod?' r':'')+'"><i></i>'+(w.przod?'Nadchodzące':'Za nami')+', '+NAZWA[w.typ]+'</span><h3>'+esc(w.tyt)+'</h3><p>'+esc(w.kiedy)+'. '+esc(w.opis)+'</p></div>'+
-    '<div class="akcje">'+(w.przod&&w.id?'<button class="ikbtn" type="button" data-ics="'+w.id+'" title="Dodaj do kalendarza" aria-label="Dodaj do kalendarza: '+esc(w.tyt)+'"><svg class="i"><use href="#i-plus"/></svg></button>':'')+
-    '<a class="ikbtn zawsze" href="'+w.link+'" title="'+esc(dal)+'" aria-label="'+esc(dal)+': '+esc(w.tyt)+'"><svg class="i"><use href="#i-str"/></svg></a></div></article>';
+    '<img loading="lazy" src="'+w.img+'" alt="" width="120" height="68">'+
+    '<div><h3>'+esc(w.tyt)+'</h3><p>'+esc(w.kiedy)+'. '+esc(w.opis)+'</p></div>'+
+    '<div class="akcje"><a class="ikbtn zawsze" href="'+w.link+'" title="Zobacz wydarzenie" aria-label="Zobacz wydarzenie: '+esc(w.tyt)+'"><svg class="i"><use href="#i-str"/></svg></a></div></article>';
   }).join('');
  }
  rysuj();
- $$('[data-f]').forEach(function(b){b.addEventListener('click',function(){filtr=b.dataset.f;$$('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});rysuj()})});
- $$('[data-widok]').forEach(function(b){b.addEventListener('click',function(){$$('[data-widok]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});lw.classList.toggle('kafle',b.dataset.widok==='kafle')})});
 
  // plik .ics do kalendarza
  function icsData(d){return new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}
