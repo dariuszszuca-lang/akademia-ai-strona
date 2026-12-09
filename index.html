@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f1efea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Schibsted+Grotesk:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
  --tlo:#f1efea;--panel:#fff;--panel2:#f8f6f2;--linia:rgba(31,27,36,.09);--linia2:rgba(31,27,36,.16);
@@ -38,8 +38,16 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .w{width:min(var(--szer),100% - 32px);margin-inline:auto}
 
 /* ===== nagłówek strony ===== */
-.gora{position:sticky;top:0;z-index:30;padding:12px 0;transition:background .3s,box-shadow .3s}
-.gora.cien{background:rgba(241,239,234,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linia)}
+.gora{position:sticky;top:0;z-index:30;padding:12px 0;transition:background .35s,box-shadow .35s,color .35s}
+.gora.nad-hero{background:rgba(11,4,15,.35);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(255,255,255,.08);color:#fff}
+.gora.nad-hero .marka small{color:#cab7c8}
+.gora.nad-hero .nav{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.gora.nad-hero .nav a{color:#e6d7e4}
+.gora.nad-hero .nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.gora.nad-hero .nav a[aria-current="true"]{background:#fff;color:#140718}
+.gora.nad-hero .szukaj{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#f3e6f1}
+.gora.nad-hero .szukaj kbd{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#e6d7e4}
+.gora.cien{background:rgba(241,239,234,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linia);color:var(--grafit)}
 .gora .w{display:flex;align-items:center;gap:18px}
 .marka{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .marka img{width:40px;height:40px;border-radius:12px;background:#fff;padding:4px;box-shadow:var(--cien)}
@@ -84,34 +92,212 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .panel{background:#fff;border:1px solid var(--linia);border-radius:var(--r-l);box-shadow:var(--cien);overflow:clip}
 .bialy .panel{box-shadow:none}
 
-/* ===== hero ===== */
-.hero{padding:clamp(24px,4vw,48px) 0 clamp(40px,6vw,72px)}
-.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.powitanie{display:inline-flex;align-items:center;gap:10px;color:#4a4450;font-weight:600;font-size:14px;background:#fff;border:1px solid var(--linia);border-radius:99px;padding:6px 14px 6px 10px}
-.powitanie .kropka{width:8px;height:8px;border-radius:50%;background:var(--ziel);box-shadow:0 0 0 4px #e3f3ea}
-.hero h1{font-size:clamp(42px,6vw,84px);font-weight:800;line-height:1;letter-spacing:-.025em;margin:22px 0 22px}
-.hero h1 span{display:block}
-.hero .lead{color:#4a4450;font-size:clamp(17px,1.5vw,20px);max-width:52ch}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.najblizej{margin-top:30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--sliwka);color:#fff;border-radius:20px;padding:14px 14px 14px 18px;max-width:560px;position:relative;overflow:hidden}
-.najblizej::after{content:"";position:absolute;width:200px;height:200px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(var(--roz),transparent 70%);opacity:.5;pointer-events:none}
-.najblizej .t{flex:1;min-width:180px;position:relative}
-.najblizej small{color:#f5c6df;font-weight:600;font-size:12px}
-.najblizej .t b{display:block;font-family:var(--disp);font-size:18px;line-height:1.15}
-.najblizej .odl{display:flex;gap:6px;position:relative}
-.najblizej .odl span{min-width:50px;background:rgba(255,255,255,.1);border-radius:10px;padding:5px 6px;text-align:center}
-.najblizej .odl b{display:block;font:700 18px var(--disp)}
-.najblizej .odl em{display:block;font:500 10px var(--txt);font-style:normal;color:#f5c6df}
-.najblizej a{position:relative;background:#fff;color:var(--sliwka);text-decoration:none;font-weight:700;border-radius:11px;padding:10px 14px;font-size:14px;white-space:nowrap}
-.scena{position:relative;aspect-ratio:1/1.02;max-height:min(78vh,680px);width:100%}
-.scena::before{content:"";position:absolute;inset:8% 6% 4%;border-radius:50%;background:radial-gradient(closest-side,#fbe3f0,transparent);z-index:0}
-.scena canvas{position:relative;z-index:1;width:100%;height:100%;display:block;touch-action:pan-y}
-.scena .zad-l{position:absolute;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--linia);border-radius:14px;padding:9px 13px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:var(--cien);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
-.scena .zad-l.wid{opacity:1;transform:none}
-.scena .zad-l svg{color:var(--ziel);width:16px;height:16px}
-.scena .z1{left:0;top:16%}
-.scena .z2{right:0;top:44%}
-.scena .z3{left:6%;bottom:10%}
+/* ===== hero (Full-bleed Awwwards 2026: aurora + full-canvas 3D + editorial serif + spatial glass beam) ===== */
+@property --kat{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes obrot{to{--kat:360deg}}
+@keyframes dryf1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(45px,-30px) scale(1.12)}}
+@keyframes dryf2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,35px) scale(1.16)}}
+@keyframes unos{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes puls{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.68}}
+@keyframes wejs{from{transform:translateY(108%);opacity:0}to{transform:none;opacity:1}}
+@keyframes blysk{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes postep{from{width:0}to{width:100%}}
+
+.hero{
+ position:relative;overflow:hidden;
+ margin-top:-66px;padding:clamp(98px,11vh,132px) 0 clamp(34px,5vh,52px);
+ min-height:min(860px,96svh);
+ display:flex;flex-direction:column;justify-content:space-between;
+ background:radial-gradient(ellipse 100% 90% at 72% 38%,#24092c 0%,#120516 52%,#09030c 100%);
+ color:#fcf8fb;
+ --mx:72%;--my:42%;
+}
+/* animowana zorza + promienie światła + szum filmowy */
+.hero-tlo{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero-tlo .aurora{position:absolute;border-radius:50%;filter:blur(95px);will-change:transform}
+.hero-tlo .a1{width:620px;height:620px;right:8%;top:-12%;background:radial-gradient(circle,rgba(239,76,168,.42),transparent 68%);animation:dryf1 14s ease-in-out infinite}
+.hero-tlo .a2{width:540px;height:540px;right:-6%;bottom:-14%;background:radial-gradient(circle,rgba(243,207,162,.24),transparent 68%);animation:dryf2 17s ease-in-out infinite}
+.hero-tlo .a3{width:560px;height:560px;left:-10%;bottom:-18%;background:radial-gradient(circle,rgba(155,39,145,.30),transparent 70%);animation:dryf1 19s ease-in-out infinite reverse}
+.hero-tlo .beam{
+ position:absolute;top:-22%;right:14%;width:420px;height:140%;
+ background:linear-gradient(180deg,rgba(255,210,235,.13),rgba(239,76,168,.04) 55%,transparent);
+ transform:rotate(24deg);filter:blur(28px);
+}
+.hero-tlo .beam2{
+ position:absolute;top:-26%;right:34%;width:220px;height:130%;
+ background:linear-gradient(180deg,rgba(243,207,162,.10),transparent 65%);
+ transform:rotate(24deg);filter:blur(24px);
+}
+.hero-tlo .siatka{
+ position:absolute;inset:0;opacity:.24;
+ background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+ background-size:56px 56px;
+ -webkit-mask-image:radial-gradient(ellipse 85% 80% at 72% 45%,#000 18%,transparent 82%);
+ mask-image:radial-gradient(ellipse 85% 80% at 72% 45%,#000 18%,transparent 82%);
+}
+.hero-tlo .spot{
+ position:absolute;inset:0;
+ background:radial-gradient(640px circle at var(--mx) var(--my),rgba(239,76,168,.20),rgba(243,207,162,.06) 38%,transparent 68%);
+}
+.hero-tlo .ziarno{
+ position:absolute;inset:0;opacity:.045;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* pełnoekranowy WebGL 3D canvas rozlewający się na całe hero bez żadnej ramki */
+.hero-canvas{
+ position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+}
+.hero .w{position:relative;z-index:2;width:min(1260px,100% - 32px)}
+.hero-grid{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+ gap:clamp(24px,4vw,56px);align-items:center;
+ min-height:clamp(480px,62svh,600px);
+}
+.powitanie{
+ display:inline-flex;align-items:center;gap:10px;
+ color:#f4dce9;font-weight:600;font-size:13.5px;letter-spacing:.01em;
+ background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+ backdrop-filter:blur(14px);border-radius:99px;padding:7px 16px 7px 12px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+}
+.powitanie .kropka{
+ width:8px;height:8px;border-radius:50%;background:#52e3a1;
+ box-shadow:0 0 0 4px rgba(82,227,161,.22),0 0 14px #52e3a1;
+ animation:puls 2.4s ease-in-out infinite;
+}
+.hero h1{
+ font-size:clamp(34px,5.5vw,84px);font-weight:800;line-height:.98;
+ letter-spacing:-.035em;margin:24px 0 22px;color:#fff;
+}
+.hero h1 .linia{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .linia>i{
+ display:block;font-style:normal;
+ animation:wejs .9s cubic-bezier(.16,1,.3,1) both;
+}
+.hero h1 .grad{
+ font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:500;
+ font-size:1.05em;letter-spacing:-.025em;
+ background:linear-gradient(95deg,#fff7ec 0%,#f5cfa2 32%,#ff8ad0 68%,#ef4ca8 100%);
+ background-size:200% auto;
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 14px 36px rgba(239,76,168,.32));
+ animation:wejs .9s cubic-bezier(.16,1,.3,1) .14s both,blysk 7s ease-in-out infinite;
+}
+.hero .lead{
+ color:#e3d6e2;font-size:clamp(17px,1.45vw,20px);line-height:1.54;max-width:48ch;
+ animation:wejs .85s cubic-bezier(.16,1,.3,1) .24s both;
+}
+.hero .lead b{color:#fff;font-weight:700}
+.hero .cta{
+ display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;
+ animation:wejs .85s cubic-bezier(.16,1,.3,1) .34s both;
+}
+.btn-wow{
+ position:relative;overflow:hidden;
+ background:linear-gradient(95deg,#f04da9,#b8237a);color:#fff;
+ padding:15px 26px;border-radius:99px;font-weight:700;font-size:15.5px;
+ box-shadow:0 18px 44px -10px rgba(239,76,168,.75),inset 0 1px 0 rgba(255,255,255,.4);
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s;
+}
+.btn-wow::after{
+ content:"";position:absolute;inset:0;transform:translateX(-115%) skewX(-20deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+ transition:transform .75s cubic-bezier(.16,1,.3,1);
+}
+.btn-wow:hover{background:linear-gradient(95deg,#ff5fb9,#c92986);box-shadow:0 24px 52px -10px rgba(239,76,168,.9)}
+.btn-wow:hover::after{transform:translateX(125%) skewX(-20deg)}
+.btn-glass{
+ background:rgba(255,255,255,.07);color:#fff;
+ border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);
+ padding:15px 22px;border-radius:99px;font-weight:600;
+}
+.btn-glass:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+
+/* prawa strona: przestrzeń otwarta na 3D + lewitujący Spatial Glass dock z animowaną świetlistą obwódką */
+.hero-prawa{
+ display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;
+ min-height:clamp(430px,54svh,540px);position:relative;pointer-events:none;
+}
+.asys-dock{
+ display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+ padding:8px 10px 8px 14px;border-radius:99px;
+ background:rgba(15,5,20,.58);backdrop-filter:blur(20px) saturate(160%);
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 20px 48px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);
+ font-size:12.5px;font-weight:600;color:#f3e5f0;
+ animation:unos 6s ease-in-out infinite;
+}
+.asys-dock i{width:7px;height:7px;border-radius:50%;background:#52e3a1;box-shadow:0 0 10px #52e3a1}
+.asys-dock .tags{display:flex;gap:5px}
+.asys-dock .tags span{
+ padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.05em;
+ background:rgba(243,207,162,.12);border:1px solid rgba(243,207,162,.28);color:#f5d6ac;
+}
+
+/* Spatial Glass AI Live Sandbox z krążącym border-beamem */
+.sandbox-wrap{
+ pointer-events:auto;position:relative;width:min(480px,100%);
+ padding:1.5px;border-radius:24px;
+ background:conic-gradient(from var(--kat),rgba(255,255,255,.08) 0deg,rgba(255,255,255,.08) 235deg,rgba(243,207,162,.7) 290deg,rgba(239,76,168,.95) 330deg,rgba(255,255,255,.08) 360deg);
+ animation:obrot 7s linear infinite;
+ box-shadow:0 30px 70px -24px rgba(0,0,0,.85),0 0 40px -18px rgba(239,76,168,.45);
+}
+.sandbox{
+ background:rgba(17,6,22,.74);backdrop-filter:blur(26px) saturate(180%);
+ border-radius:22.5px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sb-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.sb-tabs button{
+ border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);
+ color:#dfd0dc;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600;
+ cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .15s;
+}
+.sb-tabs button:hover{background:rgba(255,255,255,.13);color:#fff}
+.sb-tabs button[aria-selected="true"]{
+ background:linear-gradient(95deg,#ef4ca8,#b8237a);border-color:transparent;color:#fff;
+ box-shadow:0 8px 20px -6px rgba(239,76,168,.75);
+}
+.sb-badge{
+ font-size:11.5px;font-weight:700;letter-spacing:.05em;
+ padding:4px 10px;border-radius:99px;
+ background:rgba(82,227,161,.14);border:1px solid rgba(82,227,161,.38);color:#6df0b5;
+ white-space:nowrap;
+}
+.sb-body{min-height:66px;display:flex;flex-direction:column;gap:4px}
+.sb-body b{font-family:var(--disp);font-size:17px;color:#fff}
+.sb-body p{font-size:14.5px;color:#e5d7e3;line-height:1.48}
+.sb-bar{height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sb-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5cfa2,#ef4ca8);border-radius:99px}
+.sb-bar i.leci{animation:postep 5s linear forwards}
+
+/* dolny pełnoszerokościowy HUD najbliższego wydarzenia (zero ciasnego pudełka pod przyciskami!) */
+.hero-hud-wrap{margin-top:clamp(28px,4vh,44px)}
+.najblizej{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+ background:rgba(255,255,255,.045);backdrop-filter:blur(18px);
+ border:1px solid rgba(255,255,255,.12);color:#fff;
+ border-radius:20px;padding:14px 16px 14px 22px;position:relative;overflow:hidden;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+.najblizej .t{flex:1;min-width:220px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.najblizej small{
+ color:#f5cfa2;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+ padding:4px 10px;border-radius:99px;background:rgba(243,207,162,.12);border:1px solid rgba(243,207,162,.25);
+}
+.najblizej .t b{font-family:var(--disp);font-size:17.5px;line-height:1.2;color:#fff}
+.najblizej .praw{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.najblizej .odl{display:flex;gap:6px}
+.najblizej .odl span{min-width:52px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:5px 6px;text-align:center}
+.najblizej .odl b{display:block;font:700 17px var(--disp);color:#fff}
+.najblizej .odl em{display:block;font:500 10px var(--txt);font-style:normal;color:#dfc1d5}
+.najblizej a{
+ background:#fff;color:#140718;text-decoration:none;font-weight:700;
+ border-radius:99px;padding:10px 18px;font-size:14px;white-space:nowrap;
+ transition:transform .15s,background .15s;
+}
+.najblizej a:hover{transform:translateY(-1px);background:#fde8f3}
 
 /* pas liczb */
 .liczby{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linia2);border-bottom:1px solid var(--linia2)}
@@ -429,9 +615,14 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  .apki{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
- .hero .w{grid-template-columns:minmax(0,1fr)}
- .scena{order:-1;aspect-ratio:auto;height:46vh;max-height:420px}
- .scena .z2{display:none}
+ .hero{min-height:auto;padding:92px 0 28px}
+ .hero-canvas{opacity:.42;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.9) 55%,rgba(0,0,0,.4) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.9) 55%,rgba(0,0,0,.4) 100%)}
+ .hero-grid{grid-template-columns:minmax(0,1fr);min-height:auto;gap:28px}
+ .hero-prawa{min-height:260px;align-items:stretch;justify-content:flex-end;gap:14px}
+ .asys-dock{align-self:flex-start}
+ .asys-dock .tags{display:none}
+ .sandbox-wrap{width:100%}
+ .najblizej{padding:14px}
  .glowka{grid-template-columns:minmax(0,1fr)}
  .liczby{grid-template-columns:repeat(2,minmax(0,1fr))}
  .liczby div:nth-child(3){border-left:0;padding-left:0}
@@ -454,6 +645,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  .szukaj .tx,.szukaj kbd{display:none}
 }
 @media (max-width:560px){
+ .powitanie{font-size:12px;gap:8px;padding:6px 12px 6px 10px}
  .marka small{display:none}
  .kroki,.brief-kroki,.brief-kroki.trzy,.apki,.dwa,.wybor,.lista-brief,.wartosci{grid-template-columns:minmax(0,1fr)}
  .rez-dni{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -498,7 +690,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
 </svg>
 
-<header class="gora" id="gora">
+<header class="gora nad-hero" id="gora">
  <div class="w">
   <a class="marka" href="#start"><img src="img/nsl-logo.png" alt="" width="40" height="40"><span><b>Akademia AI</b><small>dla nieruchomości</small></span></a>
   <nav class="nav" aria-label="Sekcje strony">
@@ -519,26 +711,58 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
 <main>
  <!-- HERO -->
  <section class="hero" id="start" aria-labelledby="h-start">
+  <div class="hero-tlo" aria-hidden="true">
+   <span class="aurora a1"></span><span class="aurora a2"></span><span class="aurora a3"></span>
+   <span class="beam"></span><span class="beam2"></span>
+   <span class="siatka"></span><span class="spot"></span><span class="ziarno"></span>
+  </div>
+  <canvas class="hero-canvas" id="domek" aria-hidden="true"></canvas>
   <div class="w">
-   <div>
-    <span class="powitanie"><span class="kropka"></span><span data-powitanie>Dzień dobry.</span> Stacjonarnie i online</span>
-    <h1 id="h-start">Akademia AI <span>dla nieruchomości</span></h1>
-    <p class="lead">Webinary, warsztaty i wdrożenia AI dla agentów i biur. Uczysz się na swoich ofertach, a potem AI pracuje u Ciebie codziennie: pisze, planuje i pilnuje sprzedaży.</p>
-    <div class="cta">
-     <a class="btn r" href="#zapis" data-cel="warsztaty">Zapisz się na warsztaty</a>
-     <a class="btn j" href="#kalendarz"><svg class="i"><use href="#i-kal"/></svg>Zobacz kalendarz</a>
+   <div class="hero-grid">
+    <div class="hero-lewa">
+     <span class="powitanie"><span class="kropka"></span><span data-powitanie>Dzień dobry.</span> Styczeń 2027 · 2 h online + 2 dni stacjonarne</span>
+     <h1 id="h-start">
+      <span class="linia"><i>Akademia AI</i></span>
+      <span class="linia"><i class="grad">dla&nbsp;nieruchomości</i></span>
+     </h1>
+     <p class="lead"><b>Porządki w skrzynce mailowej, montaż rolek, ogłoszenia ze zdjęć i automatyzacje</b> — zbudowane razem na Twoim komputerze w dwa dni praktycznych warsztatów.</p>
+     <div class="cta">
+      <a class="btn btn-wow" href="#warsztaty" data-cel="warsztaty" data-mag>Zapisz się na warsztaty · 899 zł</a>
+      <a class="btn btn-glass" href="#kalendarz"><svg class="i"><use href="#i-kal"/></svg>Zobacz kalendarz</a>
+     </div>
     </div>
-    <div class="najblizej" data-najblizej>
-     <div class="t"><small data-n-kiedy>Najbliżej: 20–22 stycznia 2027</small><b data-n-tyt>Warsztaty AI: asystent agenta</b></div>
-     <div class="odl"><span><b data-d>0</b><em>dni</em></span><span><b data-h>0</b><em>godz.</em></span><span><b data-m>0</b><em>min</em></span></div>
-     <a data-n-link href="#warsztaty">Zobacz program</a>
+    <div class="hero-prawa">
+     <div class="asys-dock">
+      <i></i><span>Twój zespół AI pracuje lokalnie</span>
+      <div class="tags"><span>GHOST</span><span>COO</span><span>CAO</span><span>CNO</span></div>
+     </div>
+     <div class="sandbox-wrap">
+      <div class="sandbox" aria-label="Podgląd pracy asystenta AI">
+       <div class="sb-top">
+        <div class="sb-tabs" role="tablist" aria-label="Zobacz co robi asystent">
+         <button type="button" role="tab" data-sb="0" aria-selected="true">Maile</button>
+         <button type="button" role="tab" data-sb="1" aria-selected="false">Rolki</button>
+         <button type="button" role="tab" data-sb="2" aria-selected="false">Ogłoszenie</button>
+        </div>
+        <span class="sb-badge" id="sbBadge">GOTOWE · 12 s</span>
+       </div>
+       <div class="sb-body" aria-live="polite">
+        <b id="sbTyt">Porządki w skrzynce mailowej</b>
+        <p id="sbOpis">14 maili posortowanych · 3 pilne odpowiedzi od klientów napisane Twoim stylem czekają na jedno kliknięcie.</p>
+       </div>
+       <div class="sb-bar" aria-hidden="true"><i id="sbBar" class="leci"></i></div>
+      </div>
+     </div>
     </div>
    </div>
-   <div class="scena" aria-hidden="true">
-    <canvas id="domek"></canvas>
-    <div class="zad-l z1"><svg class="i"><use href="#i-ok"/></svg>Opis oferty napisany Twoim stylem</div>
-    <div class="zad-l z2"><svg class="i"><use href="#i-ok"/></svg>Odpowiedź czeka na Twoją zgodę</div>
-    <div class="zad-l z3"><svg class="i"><use href="#i-ok"/></svg>Plan tygodnia ułożony</div>
+   <div class="hero-hud-wrap">
+    <div class="najblizej" data-najblizej>
+     <div class="t"><small data-n-kiedy>Najbliżej: 20–22 stycznia 2027</small><b data-n-tyt>Warsztaty AI: asystent agenta</b></div>
+     <div class="praw">
+      <div class="odl"><span><b data-d>0</b><em>dni</em></span><span><b data-h>0</b><em>godz.</em></span><span><b data-m>0</b><em>min</em></span></div>
+      <a data-n-link href="#warsztaty">Zobacz program</a>
+     </div>
+    </div>
    </div>
   </div>
  </section>
@@ -893,7 +1117,14 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  function tost(t){var e=$('#tost');e.textContent=t;e.classList.add('wid');clearTimeout(tost.t);tost.t=setTimeout(function(){e.classList.remove('wid')},2800)}
 
  var g=new Date().getHours();$('[data-powitanie]').textContent=(g>=5&&g<18)?'Dzień dobry.':'Dobry wieczór.';
- var gora=$('#gora');function cien(){gora.classList.toggle('cien',scrollY>8)}addEventListener('scroll',cien,{passive:true});cien();
+ var gora=$('#gora'),heroEl=$('#start');
+ function cien(){
+  var prog=heroEl?heroEl.offsetHeight-80:600;
+  var poHero=scrollY>prog;
+  gora.classList.toggle('nad-hero',!poHero);
+  gora.classList.toggle('cien',poHero);
+ }
+ addEventListener('scroll',cien,{passive:true});addEventListener('resize',cien,{passive:true});cien();
 
  // ===== wydarzenia =====
  var WYD=[
@@ -963,8 +1194,39 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  })},{threshold:.5});
  $$('[data-licz]').forEach(function(k){licznikOb.observe(k)});
 
- // zadania asystenta przy domku
- $$('.scena .zad-l').forEach(function(d,i){setTimeout(function(){d.classList.add('wid')},BEZ?0:900+i*900)});
+ // ===== interaktywny hero: spotlight za kursorem, magnetyczne CTA, AI Live Sandbox =====
+ var hs=$('#start');
+ if(hs&&!BEZ){
+  hs.addEventListener('pointermove',function(e){
+   var b=hs.getBoundingClientRect();
+   hs.style.setProperty('--mx',((e.clientX-b.left)/b.width*100).toFixed(1)+'%');
+   hs.style.setProperty('--my',((e.clientY-b.top)/b.height*100).toFixed(1)+'%');
+  },{passive:true});
+  $$('[data-mag]',hs).forEach(function(bt){
+   bt.addEventListener('pointermove',function(e){
+    var r=bt.getBoundingClientRect();
+    var dx=(e.clientX-(r.left+r.width/2))*0.14,dy=(e.clientY-(r.top+r.height/2))*0.18;
+    bt.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
+   },{passive:true});
+   bt.addEventListener('pointerleave',function(){bt.style.transform=''});
+  });
+ }
+ var SB_DATA=[
+  {badge:'GOTOWE · 12 s',tyt:'Porządki w skrzynce mailowej',opis:'14 maili posortowanych · 3 pilne odpowiedzi od klientów napisane Twoim stylem czekają na jedno kliknięcie.'},
+  {badge:'GOTOWE · 2 min',tyt:'Montaż rolki z mieszkania',opis:'Rolka 42 s zmontowana z surowego nagrania · mocny hook, napisy i opis pod IG oraz FB gotowe do publikacji.'},
+  {badge:'GOTOWE · 48 s',tyt:'Opis oferty ze zdjęć (GHOST)',opis:'Opis 3-pokojowego mieszkania z 8 zdjęć gotowy na portale · 1 840 znaków Twoim stylem, bez AI-mowy.'}
+ ];
+ var sbIdx=0,sbTimer=null,sbTabs=$$('[data-sb]');
+ function sbPokaz(i){
+  sbIdx=(i+SB_DATA.length)%SB_DATA.length;
+  var d=SB_DATA[sbIdx];
+  sbTabs.forEach(function(b,j){b.setAttribute('aria-selected',String(j===sbIdx))});
+  $('#sbBadge').textContent=d.badge;$('#sbTyt').textContent=d.tyt;$('#sbOpis').textContent=d.opis;
+  var bar=$('#sbBar');if(bar){bar.classList.remove('leci');void bar.offsetWidth;if(!BEZ)bar.classList.add('leci')}
+  clearTimeout(sbTimer);if(!BEZ)sbTimer=setTimeout(function(){sbPokaz(sbIdx+1)},5000);
+ }
+ sbTabs.forEach(function(b){b.addEventListener('click',function(){sbPokaz(+b.dataset.sb)})});
+ sbPokaz(0);
 
  // ===== licznik czasu =====
  function zakres(r){r.style.setProperty('--pr',((r.value-r.min)/(r.max-r.min)*100)+'%')}
@@ -1095,7 +1357,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-// domek 3D na wejściu: biały dom z różowym dachem NSL
+// Luksusowa architektoniczna rezydencja 3D + kryształ AI + świetliste orbity i cząsteczki (Three.js)
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const cv = document.getElementById('domek'), w = cv.parentElement;
@@ -1103,44 +1365,103 @@ const BEZ_RUCHU = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let r;
 try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { cv.style.visibility = 'hidden'; throw e; }
 r.setPixelRatio(Math.min(devicePixelRatio, 2));
-r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.18;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 const sc = new THREE.Scene();
-const kam = new THREE.PerspectiveCamera(30, 1, .1, 100);
-sc.add(new THREE.HemisphereLight('#ffffff', '#e6dfd4', 1.3));
-const sl = new THREE.DirectionalLight('#fff4ea', 2.4); sl.position.set(-6, 10, 7); sl.castShadow = true; sl.shadow.mapSize.set(2048, 2048); sl.shadow.radius = 6;
-Object.assign(sl.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sl.shadow.bias = -.0005; sc.add(sl);
-const fill = new THREE.DirectionalLight('#ffd9ee', .6); fill.position.set(7, 3, -4); sc.add(fill);
-const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...o });
-const tynk = M('#fbfaf7'), roz = M('#e0479e', { roughness: .5, emissive: '#e0479e', emissiveIntensity: .08 }), sliw = M('#3a1430', { roughness: .4 }), szalw = M('#d3d8cd'), cok = M('#efe9df');
-const okno = new THREE.MeshStandardMaterial({ color: '#3a1430', roughness: .25, emissive: '#ffcfe6', emissiveIntensity: 0 });
+const kam = new THREE.PerspectiveCamera(27, 1, .1, 100);
+
+sc.add(new THREE.HemisphereLight('#f2dcf0', '#18071c', .85));
+const sl = new THREE.DirectionalLight('#ffdfb8', 2.5); sl.position.set(-8, 12, 9); sl.castShadow = true; sl.shadow.mapSize.set(2048, 2048); sl.shadow.radius = 6;
+Object.assign(sl.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); sl.shadow.bias = -.0004; sc.add(sl);
+const rim = new THREE.DirectionalLight('#ff42ad', 3.8); rim.position.set(9, 6, -6); sc.add(rim);
+const glowPt = new THREE.PointLight('#ef4ca8', 22, 16, 1.6); glowPt.position.set(.4, 2.2, 3.6); sc.add(glowPt);
+const goldPt = new THREE.PointLight('#f6cf9d', 14, 15, 1.6); goldPt.position.set(-3.4, 4.2, 2.8); sc.add(goldPt);
+
+const obsidian = new THREE.MeshStandardMaterial({ color: '#180c1d', roughness: .32, metalness: .54 });
+const slate = new THREE.MeshStandardMaterial({ color: '#2b1831', roughness: .36, metalness: .36 });
+const warmWall = new THREE.MeshStandardMaterial({ color: '#3b2442', roughness: .42, metalness: .25 });
+const gold = new THREE.MeshStandardMaterial({ color: '#f3cb97', roughness: .2, metalness: .9 });
+const magenta = new THREE.MeshPhysicalMaterial({ color: '#eb3d9e', roughness: .15, metalness: .22, clearcoat: 1, clearcoatRoughness: .1, emissive: '#a31565', emissiveIntensity: .42 });
+const okno = new THREE.MeshStandardMaterial({ color: '#ffe0b5', emissive: '#ffbb6b', emissiveIntensity: 1.55, roughness: .12 });
+const krys = new THREE.MeshPhysicalMaterial({ color: '#ff8ad0', roughness: .08, metalness: .1, transparent: true, opacity: .9, emissive: '#ef4ca8', emissiveIntensity: .45 });
+
 const dom = new THREE.Group(); sc.add(dom);
 const add = (g, m, x, y, z, par = dom) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; par.add(o); return o; };
-add(new THREE.CylinderGeometry(5.2, 5.4, .5, 96), cok, 0, -.25, 0);
-add(new THREE.CylinderGeometry(5.05, 5.05, .06, 96), M('#f6f3ee'), 0, .03, 0);
-add(new RoundedBoxGeometry(4.2, 2.6, 3.4, 3, .12), tynk, 0, 1.36, 0);
-const dk = new THREE.Shape(); dk.moveTo(-2.45, 0); dk.lineTo(0, 1.75); dk.lineTo(2.45, 0); dk.lineTo(2.2, 0); dk.lineTo(0, 1.52); dk.lineTo(-2.2, 0); dk.closePath();
-const dach = new THREE.ExtrudeGeometry(dk, { depth: 3.9, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 2 }); dach.translate(0, 0, -1.95);
-add(dach, roz, 0, 2.62, 0);
-const sz = new THREE.Shape(); sz.moveTo(-2.1, 0); sz.lineTo(0, 1.45); sz.lineTo(2.1, 0); sz.closePath();
-const szczyt = new THREE.ExtrudeGeometry(sz, { depth: 3.3, bevelEnabled: false }); szczyt.translate(0, 0, -1.65); add(szczyt, tynk, 0, 2.62, 0);
-add(new RoundedBoxGeometry(.5, 1.1, .5, 2, .06), tynk, 1.1, 3.6, -.6);
-const okna = [];
-for (const [x, y] of [[-1.2, 1.75], [1.2, 1.75], [-1.2, .75]]) { okna.push(add(new RoundedBoxGeometry(.8, .78, .08, 2, .04), okno, x, y, 1.71)); add(new THREE.BoxGeometry(.06, .78, .1), tynk, x, y, 1.73); }
-add(new RoundedBoxGeometry(.85, 1.35, .1, 2, .05), roz, 1.05, .7, 1.71);
-add(new THREE.SphereGeometry(.06, 12, 12), tynk, 1.3, .72, 1.78);
-okna.push(add(new THREE.CircleGeometry(.36, 32), okno, 0, 3.4, 1.66));
-for (let i = 0; i < 4; i++) add(new RoundedBoxGeometry(.7, .06, .45, 2, .03), M('#e5ded2'), 1.05 + Math.sin(i) * .1, .08, 2.25 + i * .6);
-for (const [x, z, s] of [[-3.4, 1.4, 1], [-3.1, -1.8, .8], [3.5, -1.2, .9], [-3.9, -.1, .6]]) { add(new THREE.CylinderGeometry(.07, .09, .6 * s, 10), M('#cfc6b8'), x, .3 * s, z); add(new THREE.IcosahedronGeometry(.62 * s, 2), szalw, x, .62 * s + .45 * s, z); }
-const tab = new THREE.Group(); dom.add(tab); tab.position.set(-2.6, 0, 2.7); tab.rotation.y = .5;
-add(new THREE.CylinderGeometry(.05, .05, 1.2, 10), sliw, 0, .6, 0, tab);
-add(new RoundedBoxGeometry(1.2, .7, .08, 2, .05), roz, 0, 1.4, 0, tab);
-const pin = new THREE.Group(); dom.add(pin); pin.position.set(0, 5.6, 0);
-add(new THREE.SphereGeometry(.34, 32, 32), roz, 0, .35, 0, pin);
-add(new THREE.ConeGeometry(.22, .6, 32), roz, 0, -.15, 0, pin).rotation.x = Math.PI;
-add(new THREE.SphereGeometry(.13, 24, 24), tynk, 0, .38, .25, pin);
-dom.rotation.y = -.55;
-function rozmiar() { const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return; r.setSize(W, H, false); kam.aspect = W / H; const z = W / H < .9 ? 27 : W / H > 1.6 ? 21 : 24; kam.position.set(0, 6.2, z); kam.lookAt(0, 1.9, 0); kam.updateProjectionMatrix(); }
+
+// Postument ze złotą obręczą
+add(new THREE.CylinderGeometry(4.1, 4.4, .34, 96), obsidian, 0, -.17, 0);
+const gRing = new THREE.Mesh(new THREE.TorusGeometry(4.22, .042, 20, 120), gold); gRing.rotation.x = Math.PI / 2; gRing.position.y = .01; dom.add(gRing);
+
+// Orbity AI
+const orbit1 = new THREE.Mesh(new THREE.TorusGeometry(3.8, .024, 16, 120), new THREE.MeshBasicMaterial({ color: '#ff6ac0', transparent: true, opacity: .55 }));
+orbit1.rotation.set(Math.PI / 2 + .3, .22, 0); orbit1.position.y = 1.95; dom.add(orbit1);
+const orbit2 = new THREE.Mesh(new THREE.TorusGeometry(3.15, .018, 16, 120), new THREE.MeshBasicMaterial({ color: '#f3cfa2', transparent: true, opacity: .45 }));
+orbit2.rotation.set(Math.PI / 2 - .36, -.28, 0); orbit2.position.y = 2.2; dom.add(orbit2);
+
+// Nowoczesna dwupoziomowa rezydencja z przewieszeniem
+add(new RoundedBoxGeometry(3.6, 1.38, 2.75, 4, .07), slate, -.2, .72, .1);
+add(new RoundedBoxGeometry(4.5, .16, 3.4, 3, .04), obsidian, .1, .08, .25);
+add(new RoundedBoxGeometry(3.45, 1.32, 2.65, 4, .07), warmWall, .55, 2.1, -.05);
+add(new RoundedBoxGeometry(3.58, .08, 2.76, 2, .02), gold, .55, 1.44, -.05);
+add(new RoundedBoxGeometry(3.68, .18, 2.86, 3, .05), magenta, .55, 2.82, -.05);
+add(new RoundedBoxGeometry(.16, 2.75, 2.8, 3, .04), magenta, -1.98, 1.42, .1);
+
+// Ciepłe przeszklenia panoramiczne
+const okna = [
+ add(new RoundedBoxGeometry(2.15, .96, .08, 2, .02), okno, -.55, .74, 1.48),
+ add(new RoundedBoxGeometry(2.45, .88, .08, 2, .02), okno, .65, 2.12, 1.28),
+ add(new RoundedBoxGeometry(.08, .88, 1.65, 2, .02), okno, 2.28, 2.12, -.05),
+ add(new RoundedBoxGeometry(.08, .92, 1.4, 2, .02), okno, 1.6, .74, .15)
+];
+add(new RoundedBoxGeometry(.05, .98, .12, 1, .01), obsidian, -.55, .74, 1.49);
+add(new RoundedBoxGeometry(.05, .98, .12, 1, .01), obsidian, .1, .74, 1.49);
+add(new RoundedBoxGeometry(.05, .9, .12, 1, .01), obsidian, .15, 2.12, 1.29);
+add(new RoundedBoxGeometry(.05, .9, .12, 1, .01), obsidian, 1.15, 2.12, 1.29);
+
+// Lewitujący kryształowy rdzeń AI nad dachem
+const aiNode = new THREE.Group(); aiNode.position.set(.25, 4.15, .05); dom.add(aiNode);
+const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(.54, 0), krys); aiNode.add(crystal);
+aiNode.add(new THREE.Mesh(new THREE.OctahedronGeometry(.24, 0), new THREE.MeshBasicMaterial({ color: '#fff5e4' })));
+const aiRing1 = new THREE.Mesh(new THREE.TorusGeometry(.88, .028, 16, 64), gold); aiRing1.rotation.set(1.18, .38, 0); aiNode.add(aiRing1);
+const aiRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.08, .018, 16, 64), new THREE.MeshBasicMaterial({ color: '#ff7ec8', transparent: true, opacity: .65 })); aiRing2.rotation.set(-.95, .55, 0); aiNode.add(aiRing2);
+
+// Świetliste krawędzie architektoniczne (wireframe blueprint overlay) + 220 cząsteczek głębi na pełnym ekranie hero
+const addEdges = (geo, col, op, x, y, z, par = dom) => {
+ const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op }));
+ e.position.set(x, y, z); par.add(e); return e;
+};
+addEdges(new THREE.BoxGeometry(3.64, 1.42, 2.79), '#f3cfa2', .36, -.2, .72, .1);
+addEdges(new THREE.BoxGeometry(3.5, 1.36, 2.7), '#ff78c4', .42, .55, 2.1, -.05);
+addEdges(new THREE.BoxGeometry(5.6, 4.4, 4.6), '#ffffff', .07, .2, 2.0, 0);
+
+// 4 złote satelity (GHOST, COO, CAO, CNO) na orbitach
+const sats = [
+ { a: 0, r: 3.3, y: 2.9, sp: .55 }, { a: 1.6, r: 3.6, y: 2.2, sp: -.48 },
+ { a: 3.2, r: 2.95, y: 1.5, sp: .62 }, { a: 4.8, r: 3.2, y: 3.6, sp: -.42 }
+].map(s => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(.14, 0), gold); dom.add(m); return { ...s, m }; });
+
+// 220 cząsteczek światła rozlanych po całej szerokości hero (głębia 3D!)
+const pCnt = 220, pPos = new Float32Array(pCnt * 3);
+for (let i = 0; i < pCnt; i++) {
+ pPos[i * 3] = (Math.random() - .5) * 26;
+ pPos[i * 3 + 1] = -2 + Math.random() * 11;
+ pPos[i * 3 + 2] = (Math.random() - .5) * 14;
+}
+const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: '#ffb5e0', size: .075, transparent: true, opacity: .62 }));
+sc.add(pts);
+
+dom.rotation.y = -.58; dom.rotation.x = .07;
+function rozmiar() {
+ const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+ r.setSize(W, H, false); kam.aspect = W / H;
+ const mob = W < 900;
+ dom.position.set(mob ? 0 : 4.4, mob ? -1.9 : .25, 0);
+ dom.scale.setScalar(mob ? .78 : .9);
+ kam.position.set(0, mob ? 5.6 : 5.6, mob ? 25.5 : 22.8);
+ kam.lookAt(mob ? 0 : .4, mob ? .2 : 1.75, 0);
+ kam.updateProjectionMatrix();
+}
 rozmiar(); new ResizeObserver(rozmiar).observe(cv);
 let mx = 0, my = 0, tx = 0, ty = 0;
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
@@ -1151,11 +1472,21 @@ const zeg = new THREE.Clock();
  const t = zeg.getElapsedTime();
  tx += (mx - tx) * .05; ty += (my - ty) * .05;
  const sc_ = Math.min(1, scrollY / innerHeight);
- dom.rotation.y = -.55 + (BEZ_RUCHU ? 0 : Math.sin(t * .25) * .22) + tx * .9 + sc_ * .9;
- dom.rotation.x = ty * .12;
- dom.position.y = BEZ_RUCHU ? 0 : Math.sin(t * .8) * .06;
- pin.position.y = 5.6 + (BEZ_RUCHU ? 0 : Math.sin(t * 1.6) * .15); pin.rotation.y = t * .8;
- const zm = .5 + .5 * Math.sin(t * .5); okna.forEach(o => o.material.emissiveIntensity = .15 + zm * .35);
+ dom.rotation.y = -.58 + (BEZ_RUCHU ? 0 : Math.sin(t * .26) * .22) + tx * .85 + sc_ * .7;
+ dom.rotation.x = .07 + ty * .12;
+ dom.position.y = (cv.clientWidth < 900 ? -1.9 : .25) + (BEZ_RUCHU ? 0 : Math.sin(t * .8) * .08);
+ if (!BEZ_RUCHU) {
+  aiNode.position.y = 4.15 + Math.sin(t * 1.6) * .16;
+  crystal.rotation.y = t * .9; crystal.rotation.x = t * .45;
+  aiRing1.rotation.z = t * .6; aiRing2.rotation.z = -t * .5;
+  orbit1.rotation.z = t * .25; orbit2.rotation.z = -t * .2;
+  pts.rotation.y = t * .08;
+  sats.forEach(s => { const ang = s.a + t * s.sp; s.m.position.set(Math.cos(ang) * s.r, s.y + Math.sin(t * 1.4 + s.a) * .22, Math.sin(ang) * s.r); s.m.rotation.y = t * 1.5; });
+  glowPt.position.x = .4 + tx * 4;
+  const zm = .5 + .5 * Math.sin(t * .7); okna.forEach(o => o.material.emissiveIntensity = 1.25 + zm * .55);
+ } else {
+  sats.forEach(s => s.m.position.set(Math.cos(s.a) * s.r, s.y, Math.sin(s.a) * s.r));
+ }
  r.render(sc, kam);
 })();
 </script>
