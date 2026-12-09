@@ -136,8 +136,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* ===== kalendarz ===== */
 .nadch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:clamp(36px,5vw,56px)}
-.nk{background:#fff;border:1px solid var(--linia);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column}
-.nk img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;display:block;background:#fff;border-bottom:1px solid var(--linia)}
+.nadch:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.nk{background:#fff;border:1px solid var(--linia);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--cien)}
+.nk img{width:100%;height:auto;aspect-ratio:1200/628;object-fit:cover;display:block;background:#120616;border-bottom:1px solid var(--linia)}
 .nk .tr{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .nk .kiedy{font-weight:700;color:var(--roz-c);font-size:15px}
 .nk h3{font-size:clamp(22px,2.2vw,28px)}
@@ -437,7 +438,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  .liczby div:nth-child(n+3){border-top:1px solid var(--linia2)}
  .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  .kroki::before{display:none}
- .licznik,.warsz,.opinie,.zapis,.studio,.md,.rezerw,.nadch{grid-template-columns:minmax(0,1fr)}
+ .licznik,.warsz,.opinie,.zapis,.studio,.md,.rezerw,.nadch,.nadch:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
  .wartosci{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rez-kal{border-right:0;border-bottom:1px solid var(--linia)}
  .dajemy ul{grid-template-columns:minmax(0,1fr)}
@@ -559,7 +560,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- KALENDARZ -->
  <section class="sek" id="kalendarz" aria-labelledby="h-kal">
   <div class="w">
-   <div class="glowka"><div><h2 id="h-kal">Najbliższe webinary i warsztaty</h2>
+   <div class="glowka"><div><h2 id="h-kal">Najbliższe wydarzenia i warsztaty</h2>
     <p>Zapisz się albo dodaj termin do swojego kalendarza jednym kliknięciem.</p></div></div>
    <div class="nadch" id="nadch"></div>
    <h3 class="za-nami-t">Za nami</h3>
@@ -896,10 +897,14 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
 
  // ===== wydarzenia =====
  var WYD=[
-  {id:'izydor',typ:'webinar',start:'2026-12-02T10:00:00+01:00',koniec:'2026-12-02T11:00:00+01:00',dzien:'2',mies:'gru',kiedy:'2 grudnia, 10:00, online',tyt:'Klienci nie ufają pośrednikom',opis:'Bezpłatny webinar. Gość: Izydor Łobacz. Prowadzi Sylwia Wróblewska.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-02-12-izydor-bezplatny-v10.jpg',link:'https://nieruchomoscispodlady.pl/izydor-lobacz/',dalej:'Zapisz się na stronie webinaru',miejsce:'Online'},
-  {id:'warsztaty',typ:'warsztaty',start:'2027-01-20T09:00:00+01:00',koniec:'2027-01-22T15:00:00+01:00',dzien:'20',mies:'sty',kiedy:'20–22 stycznia 2027',tyt:'Warsztaty AI: asystent agenta',opis:'2 h online (20.01) + 2 dni warsztatów stacjonarnych (21 i 22.01). Mała grupa.',img:'img/warsztaty-ai-1200x628.jpg',link:'#warsztaty',dalej:'Zobacz program',miejsce:'Online i stacjonarnie'},
+  {id:'wigilia',typ:'spotkanie',start:'2026-12-15T18:00:00+01:00',koniec:'2026-12-15T23:00:00+01:00',dzien:'15',mies:'gru',kiedy:'15 grudnia, 18:00, Sopot',tyt:'Spotkanie Świąteczne Branży Nieruchomości',opis:'Wspólna wigilia pośredników i zarządców w Hotelu Sheraton Sopot. Organizują SPPON i Nieruchomości Spod Lady.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-spotkanie-swiateczne-15-12-sppon.jpg',poz:'50% 8%',link:'https://sppon.pl/spotkanie-swiateczne-branzy-nieruchomosci/',dalej:'Zobacz szczegóły',miejsce:'Hotel Sheraton Sopot, ul. Powstańców Warszawy 10'},
+  {id:'warsztaty',typ:'warsztaty',start:'2027-01-20T09:00:00+01:00',koniec:'2027-01-22T15:00:00+01:00',dzien:'20',mies:'sty',kiedy:'20–22 stycznia 2027',tyt:'Warsztaty AI: asystent agenta',opis:'2 h online (20.01) + 2 dni stacjonarne (21 i 22.01). Porządki w mailach, montaż rolek, ogłoszenia i automatyzacje. 899 zł.',img:'img/warsztaty-ai-1200x628.jpg',link:'#warsztaty',dalej:'Zobacz program',miejsce:'Online i stacjonarnie'},
+  {id:'mierzymy',typ:'spotkanie',start:'2027-04-09T10:00:00+02:00',koniec:'2027-04-09T20:00:00+02:00',dzien:'9',mies:'kwi',kiedy:'9 kwietnia 2027, Gdańsk',tyt:'Mierzymy Wysoko III',opis:'Wiosenny Networking i Gala Szafirów Współpracy NSL na 34. piętrze Olivia Star w Gdańsku.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/mierzymy-wysoko-3-udostepnianie.jpg',link:'https://nieruchomoscispodlady.pl/trzeci-mierzymy-wysoko/',dalej:'Zobacz szczegóły',miejsce:'Olivia Star, 34. piętro, Gdańsk'},
+  {typ:'spotkanie',start:'2026-12-03T09:00:00+01:00',dzien:'3',mies:'gru',kiedy:'3 grudnia, Poznań',tyt:'Mikołajkowe Śniadanie Pośredników Nieruchomości',opis:'Śniadanie, networking i prelekcja Moniki Sekuły o wizerunku (NSL Wielkopolska).',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-sniadanie-poznan-03-12-baner.jpg',link:'https://szkolenia.ecoproperty.pl/wydarzenia/sniadanie-posrednikow-poznan-grudzien-2026/'},
+  {id:'izydor',typ:'webinar',start:'2026-12-02T10:00:00+01:00',koniec:'2026-12-02T11:30:00+01:00',dzien:'2',mies:'gru',kiedy:'2 grudnia, 10:00, online',tyt:'Klienci nie ufają pośrednikom',opis:'Bezpłatny webinar. Gość: Izydor Łobacz. Prowadzi Sylwia Wróblewska.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-02-12-izydor-bezplatny-v10.jpg',link:'https://nieruchomoscispodlady.pl/izydor-lobacz/',dalej:'Zapisz się na stronie webinaru',miejsce:'Online'},
   {typ:'spotkanie',start:'2026-11-26T10:00:00+01:00',dzien:'26',mies:'lis',kiedy:'26 listopada, Wrocław',tyt:'Wrocław Współpracuje',opis:'Spotkanie w Novotel Wrocław City, 68 biletów.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/wroclaw-wspolpracuje-26-11-og.jpg',link:'https://nieruchomoscispodlady.pl/wroclaw-wspolpracuje/'},
-  {typ:'webinar',start:'2026-11-25T10:00:00+01:00',dzien:'25',mies:'lis',kiedy:'25 listopada, online',tyt:'Apartamenty na Zanzibarze',opis:'Webinar z Cocco Lagoon: Anna Adamczak i Wojciech Lisiecki.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-cocco-25-11-grzegorz-bezplatny.jpg',link:'https://nieruchomoscispodlady.pl/cocco-lagoon/'},
+  {typ:'webinar',start:'2026-11-25T10:00:00+01:00',dzien:'25',mies:'lis',kiedy:'25 listopada, online',tyt:'Apartamenty na Zanzibarze',opis:'Webinar z Cocco Lagoon: Grzegorz Adamczak.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-cocco-25-11-grzegorz-bezplatny.jpg',link:'https://nieruchomoscispodlady.pl/cocco-lagoon/'},
+  {typ:'spotkanie',start:'2026-11-24T09:00:00+01:00',dzien:'24',mies:'lis',kiedy:'24 listopada, Wieliczka',tyt:'Wielickie Spotkanie Branży Nieruchomości',opis:'Dyskusja o pracy z klientem kupującym w Hotelu Lenart (partner: NSL).',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-wieliczka-24-11-1200x628-1.jpg',link:'https://prohomeconnect.pl/produkt/wielickie-spotkanie-branzy-nieruchomosci-xi-2026-klient-popytowy/'},
   {typ:'webinar',start:'2026-11-18T10:00:00+01:00',dzien:'18',mies:'lis',kiedy:'18 listopada, online',tyt:'Strona jako źródło leadów',opis:'Webinar z warsztatem. Gość: Tomasz Tasiemski, SpeedFin.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-18-11-bezplatny.jpg',link:'https://nieruchomoscispodlady.pl/tomasz-tasiemski/'},
   {typ:'warsztaty',start:'2026-10-22T10:00:00+02:00',dzien:'22',mies:'paź',kiedy:'22 października, Katowice',tyt:'Agent, któremu powierza się oferty',opis:'Warsztat stacjonarny.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/09/nsl-szkolenie-22-10-obr-wyr2.jpg',link:'https://nieruchomoscispodlady.pl/agent-ktoremu-powierza-sie-oferty/'},
   {typ:'spotkanie',start:'2026-10-12T10:00:00+02:00',dzien:'12',mies:'paź',kiedy:'12 października, Poznań',tyt:'Poznań Współpracuje',opis:'Spotkanie agentów z regionu.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/09/nsl-Poznan-12-10-2.jpg',link:'https://nieruchomoscispodlady.pl/spotkanie-poznan-wspolpracuje/'}
@@ -912,8 +917,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
   var nad=WYD.filter(function(w){return w.przod}).sort(function(a,b){return new Date(a.start)-new Date(b.start)});
   var po=WYD.filter(function(w){return !w.przod}).sort(function(a,b){return new Date(b.start)-new Date(a.start)});
   $('#nadch').innerHTML=nad.length?nad.map(function(w){
-   var zap=w.link.charAt(0)==='#'?'<a class="btn r" href="#zapis" data-cel="'+(w.typ==='warsztaty'?'warsztaty':'webinar')+'">Zapisz się</a><a class="btn j" href="'+w.link+'">'+esc(w.dalej||'Zobacz program')+'</a>':'<a class="btn r" href="'+w.link+'">Zapisz się</a>';
-   return '<article class="nk"><img loading="lazy" src="'+w.img+'" alt="" width="1200" height="630"><div class="tr"><span class="kiedy">'+esc(w.kiedy)+'</span><h3>'+esc(w.tyt)+'</h3><p>'+esc(w.opis)+'</p><div class="ak">'+zap+
+   var zap=w.link.charAt(0)==='#'?'<a class="btn r" href="#zapis" data-cel="'+(w.typ==='warsztaty'?'warsztaty':'webinar')+'">Zapisz się</a><a class="btn j" href="'+w.link+'">'+esc(w.dalej||'Zobacz program')+'</a>':'<a class="btn r" href="'+w.link+'" target="_blank" rel="noopener">'+esc(w.dalej||'Zapisz się')+'</a>';
+   return '<article class="nk"><img src="'+w.img+'"'+(w.poz?' style="object-position:'+w.poz+'"':'')+' alt="" width="1200" height="628"><div class="tr"><span class="kiedy">'+esc(w.kiedy)+'</span><h3>'+esc(w.tyt)+'</h3><p>'+esc(w.opis)+'</p><div class="ak">'+zap+
     (w.id?'<button class="btn j" type="button" data-ics="'+w.id+'"><svg class="i"><use href="#i-plus"/></svg>Dodaj do kalendarza</button>':'')+'</div></div></article>';
   }).join(''):'<p class="pusto">Nowe terminy pojawią się wkrótce.</p>';
   lw.innerHTML=po.map(function(w){
@@ -930,7 +935,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  function icsData(d){return new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}
  function ics(id){
   var w=WYD.filter(function(x){return x.id===id})[0];if(!w)return;
-  var zd=id==='warsztaty'?[['2027-01-20T09:00:00+01:00','2027-01-20T11:00:00+01:00','Warsztaty AI: start online (fundamenty)','Online'],['2027-01-21T09:00:00+01:00','2027-01-21T15:00:00+01:00','Warsztaty AI: dzień 1 stacjonarny (Twój AI Team)','Stacjonarnie'],['2027-01-22T09:00:00+01:00','2027-01-22T15:00:00+01:00','Warsztaty AI: dzień 2 stacjonarny (automatyzacje)','Stacjonarnie']]:[[w.start,w.koniec,w.tyt+' (webinar NSL)',w.miejsce]];
+  var zd=id==='warsztaty'?[['2027-01-20T09:00:00+01:00','2027-01-20T11:00:00+01:00','Warsztaty AI: start online (fundamenty)','Online'],['2027-01-21T09:00:00+01:00','2027-01-21T15:00:00+01:00','Warsztaty AI: dzień 1 stacjonarny (Twój AI Team)','Stacjonarnie'],['2027-01-22T09:00:00+01:00','2027-01-22T15:00:00+01:00','Warsztaty AI: dzień 2 stacjonarny (automatyzacje)','Stacjonarnie']]:[[w.start,w.koniec||w.start,w.tyt+' (NSL)',w.miejsce||'']];
   var url=w.link.charAt(0)==='#'?'https://akademia-ai-nieruchomosci.pl/'+w.link:w.link;
   var t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Akademia AI NSL//PL','CALSCALE:GREGORIAN'];
   zd.forEach(function(z,i){t.push('BEGIN:VEVENT','UID:'+id+'-'+i+'@akademia-ai-nieruchomosci.pl','DTSTAMP:'+icsData(Date.now()),'DTSTART:'+icsData(z[0]),'DTEND:'+icsData(z[1]),'SUMMARY:'+z[2],'LOCATION:'+z[3],'URL:'+url,'END:VEVENT')});
@@ -945,7 +950,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  var nb=$('[data-najblizej]');
  if(!nast){nb.hidden=true}else{
   $('[data-n-tyt]').textContent=nast.tyt;$('[data-n-kiedy]').textContent='Najbliżej: '+nast.kiedy;
-  var nl=$('[data-n-link]');nl.href=nast.link;nl.textContent=nast.typ==='webinar'?'Zapisz się':'Zobacz program';
+  var nl=$('[data-n-link]');nl.href=nast.link;nl.textContent=nast.typ==='warsztaty'?'Zobacz program':'Zobacz szczegóły';
   var cel=new Date(nast.start).getTime();
   (function tik(){var r=Math.max(0,cel-Date.now());$('[data-d]').textContent=Math.floor(r/864e5);$('[data-h]').textContent=Math.floor(r/36e5)%24;$('[data-m]').textContent=Math.floor(r/6e4)%60;setTimeout(tik,30000)})();
  }
