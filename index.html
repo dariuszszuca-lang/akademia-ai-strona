@@ -218,8 +218,19 @@ input[type=range]::-moz-range-thumb{inline-size:var(--kciuk);block-size:var(--kc
 .os time{font-size:13px;font-weight:700;color:var(--szary);font-variant-numeric:tabular-nums;padding-top:1px}
 .os .pkt{width:14px;height:14px;border-radius:50%;border:3px solid var(--roz);background:#fff;margin-top:4px;position:relative;z-index:1}
 .os span{font-size:16px}
-.efekt{background:#e3f3ea;color:#1d5a3b;border-radius:var(--r-m);padding:12px 14px;font-size:15px}
+.os span b{color:var(--grafit);font-weight:700}
+.os li.przerwa{opacity:.75}
+.os li.przerwa .pkt{border-color:var(--linia2);background:var(--panel2)}
+.os li.przerwa span{font-size:14px;color:var(--szary);font-style:italic}
+.efekt{background:#e3f3ea;color:#1d5a3b;border-radius:var(--r-m);padding:14px 16px;font-size:15px}
 .efekt b{color:#123d28}
+.wartosci-box{margin-bottom:clamp(24px,3.5vw,38px)}
+.wartosci-box h3{font-size:clamp(20px,2vw,24px);margin-bottom:14px}
+.wartosci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.wartosci li{background:var(--panel2);border:1px solid var(--linia);border-radius:var(--r-m);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.wartosci .ik{width:38px;height:38px;border-radius:11px;background:var(--roz-j);color:var(--roz-c);display:grid;place-items:center;flex:none}
+.wartosci b{font:700 17px/1.2 var(--disp);color:var(--grafit)}
+.wartosci span{font-size:14.5px;color:#4a4450;line-height:1.48}
 .wcenie{background:var(--panel2);border:1px solid var(--linia);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:14px;align-self:start}
 .wcenie h3{font-size:22px}
 .wcenie ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
@@ -423,6 +434,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  .kroki{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  .kroki::before{display:none}
  .licznik,.warsz,.opinie,.zapis,.studio,.md,.rezerw,.nadch{grid-template-columns:minmax(0,1fr)}
+ .wartosci{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rez-kal{border-right:0;border-bottom:1px solid var(--linia)}
  .dajemy ul{grid-template-columns:minmax(0,1fr)}
  .edytor{border-right:0;border-bottom:1px solid var(--linia)}
@@ -438,10 +450,14 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
 }
 @media (max-width:560px){
  .marka small{display:none}
- .kroki,.brief-kroki,.brief-kroki.trzy,.apki,.dwa,.wybor,.lista-brief{grid-template-columns:minmax(0,1fr)}
+ .kroki,.brief-kroki,.brief-kroki.trzy,.apki,.dwa,.wybor,.lista-brief,.wartosci{grid-template-columns:minmax(0,1fr)}
  .rez-dni{grid-template-columns:repeat(2,minmax(0,1fr))}
  .os li{grid-template-columns:96px 18px minmax(0,1fr)}
  .os li::before{left:111px}
+ .zakl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:0;overflow:visible}
+ .zakl button{padding:10px 12px;border:1px solid var(--linia2);border-radius:12px;background:var(--panel2);font-size:15px}
+ .zakl button[aria-selected="true"]{background:var(--roz-j);border-color:var(--roz)}
+ .zakl button[aria-selected="true"]::after{display:none}
  .zad fieldset{grid-template-columns:minmax(0,1fr)}
  .wyd .akcje .ikbtn:not(.zawsze){display:none}
  .liczby div{padding:18px 12px}
@@ -592,46 +608,80 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- WARSZTATY -->
  <section class="sek bialy" id="warsztaty" aria-labelledby="h-warsz">
   <div class="w">
-   <div class="glowka"><div><h2 id="h-warsz">Warsztaty AI: 20 i 21 stycznia, online i w Gdańsku</h2>
-    <p>Budujesz asystenta AI, który zna Ciebie i Twoje oferty. Dwa dni, osiem godzin, wszystko na zajęciach, bez prac domowych. Przynosisz laptopa i notatkę ze zdjęciami jednej swojej oferty.</p></div>
+   <div class="glowka"><div><h2 id="h-warsz">Warsztaty AI: 20–22 stycznia, 2 h online i 2 dni stacjonarnie</h2>
+    <p>Budujesz własny zespół asystentów AI, który zna Ciebie, Twoje oferty i klientów. Najpierw 2 godziny online na fundamenty, potem 2 pełne dni warsztatów stacjonarnych (2 × 6 h z przerwą). Wszystko robimy razem na zajęciach, bez prac domowych. Przynosisz laptopa i zdjęcia jednej swojej oferty.</p></div>
     <span class="znacznik r"><i></i>Mała grupa</span></div>
+
+   <div class="wartosci-box">
+    <h3>Co będziesz mieć i robić po warsztatach</h3>
+    <ul class="wartosci">
+     <li><span class="ik"><svg class="i"><use href="#i-mail"/></svg></span><b>Porządki w skrzynce mailowej</b><span>AI segreguje Twoje maile, wyłapuje pilne sprawy od klientów i przygotowuje gotowe szkice odpowiedzi Twoim stylem. Ty sprawdzasz i klikasz „wyślij”.</span></li>
+     <li><span class="ik"><svg class="i"><use href="#i-kam"/></svg></span><b>Montaż rolek i content bez siedzenia po nocach</b><span>Układasz scenariusze, posty i montujesz rolki z pomocą AI, zamiast tracić cały wieczór na obróbkę albo czekać dniami na grafika.</span></li>
+     <li><span class="ik"><svg class="i"><use href="#i-plik"/></svg></span><b>Ogłoszenia ze zdjęć w 5 minut</b><span>Wrzucasz zdjęcia i krótką notatkę z mieszkania, a Twój asystent pisze gotowy opis na portale, SMS i follow-up bez sztucznej AI-mowy.</span></li>
+     <li><span class="ik"><svg class="i"><use href="#i-ludzie"/></svg></span><b>Własny zespół asystentów na komputerze</b><span>GHOST, COO, CAO i CNO działają lokalnie na Twoim Windowsie albo Macu. Znają Twoich kupujących i sprzedających, więc nie tłumaczysz wszystkiego od zera.</span></li>
+     <li><span class="ik"><svg class="i"><use href="#i-narz"/></svg></span><b>Automatyzacje podpięte do Twoich narzędzi</b><span>Łączysz AI z pocztą, kalendarzem, arkuszami i CRM. Powtarzalne zadania robią się automatem, a nic nie wychodzi do klienta bez Twojej zgody.</span></li>
+     <li><span class="ik"><svg class="i"><use href="#i-tarcza"/></svg></span><b>Odzyskane godziny i spokój o dane klientów</b><span>Mniej klikania i pisania od zera, więcej czasu na spotkania i transakcje. Do tego proste zasady RODO i wyłapywanie błędów AI.</span></li>
+    </ul>
+   </div>
+
    <div class="warsz">
     <div class="panel">
-     <div class="zakl" role="tablist" aria-label="Dni warsztatów">
-      <button type="button" role="tab" id="t-d1" aria-selected="true">Dzień 1, fundamenty<small>20.01, środa, online</small></button>
-      <button type="button" role="tab" id="t-d2" aria-selected="false" tabindex="-1">Dzień 2, asystent u Ciebie<small>21.01, czwartek, stacjonarnie</small></button>
+     <div class="zakl" role="tablist" aria-label="Harmonogram warsztatów">
+      <button type="button" role="tab" id="t-d0" aria-selected="true">Start online (2 h)<small>20.01, środa, 9:00–11:00</small></button>
+      <button type="button" role="tab" id="t-d1" aria-selected="false" tabindex="-1">Dzień 1: Twój AI Team<small>21.01, czwartek, stacjonarnie</small></button>
+      <button type="button" role="tab" id="t-d2" aria-selected="false" tabindex="-1">Dzień 2: Automatyzacje<small>22.01, piątek, stacjonarnie</small></button>
      </div>
-     <div class="panel-z" role="tabpanel" aria-labelledby="t-d1">
+     <div class="panel-z" role="tabpanel" aria-labelledby="t-d0">
       <div>
-       <div class="miejsce"><span class="znacznik"><svg class="i"><use href="#i-zeg"/></svg>9:00 do 11:00</span><span class="znacznik">online</span></div>
+       <div class="miejsce"><span class="znacznik"><svg class="i"><use href="#i-zeg"/></svg>9:00 do 11:00 (2 h)</span><span class="znacznik">Online</span></div>
        <ol class="os">
-        <li><time>9:00 do 9:35</time><i class="pkt"></i><span>Start i profil: AI pyta Cię jak nowy asystent pierwszego dnia</span></li>
-        <li><time>9:35 do 10:15</time><i class="pkt"></i><span>Persony: sprzedający i kupujący, których naprawdę spotykasz</span></li>
-        <li><time>10:15 do 10:45</time><i class="pkt"></i><span>Oferta, GHOST piszący Twoim stylem i COO układający tydzień</span></li>
-        <li><time>10:45 do 11:00</time><i class="pkt"></i><span>Instrukcja dla asystenta i test „kim jestem?”</span></li>
+        <li><time>9:00 do 9:25</time><i class="pkt"></i><span><b>Start i profil agenta:</b> AI przeprowadza z Tobą wywiad jak nowy asystent pierwszego dnia pracy i zapisuje profil</span></li>
+        <li><time>9:25 do 10:00</time><i class="pkt"></i><span><b>Persony klientów:</b> sprzedający i kupujący, których naprawdę spotykasz (obawy, pytania, powody wyboru)</span></li>
+        <li><time>10:00 do 10:35</time><i class="pkt"></i><span><b>Oferta i gotowi asystenci:</b> oferta kupującego i sprzedającego oraz pobranie GHOST, COO, CAO i CNO</span></li>
+        <li><time>10:35 do 11:00</time><i class="pkt"></i><span><b>Instrukcja dla asystenta i test „kim jestem?”:</b> zamykamy fundamenty razem, bez pracy domowej</span></li>
        </ol>
-       <p class="efekt"><b>Po tym dniu</b> masz Asystenta, który wie, kim jesteś, z kim rozmawiasz i co sprzedajesz.</p>
+       <p class="efekt"><b>Po spotkaniu online</b> masz komplet gotowych plików i pobranych asystentów, więc w czwartek od pierwszej minuty budujesz zamiast zaczynać od zera.</p>
+      </div>
+     </div>
+     <div class="panel-z" role="tabpanel" aria-labelledby="t-d1" hidden="until-found">
+      <div>
+       <div class="miejsce"><span class="znacznik"><svg class="i"><use href="#i-zeg"/></svg>9:00 do 15:00 (6 h z przerwą)</span><span class="znacznik">Stacjonarnie</span></div>
+       <ol class="os">
+        <li><time>9:00 do 9:45</time><i class="pkt"></i><span><b>Weryfikacja i konfiguracja projektu:</b> sprawdzenie plików z online i uruchomienie projektu AI pod Twoje biuro</span></li>
+        <li><time>9:45 do 10:30</time><i class="pkt"></i><span><b>GHOST: Twój styl pisania w AI:</b> maile, SMS, odpowiedzi z portali i DM, które brzmią dokładnie jak Ty</span></li>
+        <li><time>10:30 do 11:15</time><i class="pkt"></i><span><b>Wideo, rolki i posty z AI:</b> jak tworzyć scenariusze, posty, wideo i montować rolki bez tracenia wieczorów i bez grafika</span></li>
+        <li class="przerwa"><time>11:15 do 12:00</time><i class="pkt"></i><span>Przerwa obiadowa (45 min)</span></li>
+        <li><time>12:00 do 12:45</time><i class="pkt"></i><span><b>Mój AI Team:</b> składanie zespołu asystentów (COO, GHOST, CAO, CNO) dopasowanych do Twojego rytmu pracy</span></li>
+        <li><time>12:45 do 13:30</time><i class="pkt"></i><span><b>Narzędzia w pracy agenta:</b> ogłoszenia ze zdjęć w 5 minut, wyceny i raporty CMA, prospecting, wizualizacje i procedury</span></li>
+        <li><time>13:30 do 15:00</time><i class="pkt"></i><span><b>Plan działania agenta i praca na Twojej ofercie:</b> cały przepływ od zapytania po follow-up na własnym przykładzie</span></li>
+       </ol>
+       <p class="efekt"><b>Po 1. dniu stacjonarnym</b> masz skonfigurowany zespół asystentów (COO, GHOST, CAO, CNO), działający system do rolek, postów i ogłoszeń oraz plan wdrożenia w codzienną pracę.</p>
       </div>
      </div>
      <div class="panel-z" role="tabpanel" aria-labelledby="t-d2" hidden="until-found">
       <div>
-       <div class="miejsce"><span class="znacznik"><svg class="i"><use href="#i-zeg"/></svg>9:00 do 15:00, z przerwą</span><span class="znacznik">Stacjonarnie</span></div>
+       <div class="miejsce"><span class="znacznik"><svg class="i"><use href="#i-zeg"/></svg>9:00 do 15:00 (6 h z przerwą)</span><span class="znacznik">Stacjonarnie</span></div>
        <ol class="os">
-        <li><time>9:00 do 10:45</time><i class="pkt"></i><span>Asystent na Twoim komputerze i praca na Twojej ofercie</span></li>
-        <li><time>10:45 do 11:45</time><i class="pkt"></i><span>Skille: gotowe umiejętności wybrane pod Twoją pracę</span></li>
-        <li><time>12:30 do 13:30</time><i class="pkt"></i><span>Narzędzia dla branży: poczta, kalendarz, wycena, wizualizacje</span></li>
-        <li><time>13:30 do 15:00</time><i class="pkt"></i><span>Bezpieczeństwo danych klientów i plan na 30 dni</span></li>
+        <li><time>9:00 do 9:45</time><i class="pkt"></i><span><b>Z przeglądarki na komputer:</b> instalujemy AI lokalnie razem (Windows lub Mac), przenosimy Twoje pliki i robimy pierwsze kroki w terminalu</span></li>
+        <li><time>9:45 do 10:30</time><i class="pkt"></i><span><b>Obsługa asystentów na Twoim komputerze:</b> praca z Claude Code, Codex lub Gemini CLI na własnych plikach, bez ciągłego kopiuj-wklej</span></li>
+        <li><time>10:30 do 11:15</time><i class="pkt"></i><span><b>Skille, API i MCP:</b> gotowe umiejętności (są ich tysiące), jak wybrać swoje i rozbudować możliwości asystenta</span></li>
+        <li class="przerwa"><time>11:15 do 12:00</time><i class="pkt"></i><span>Przerwa obiadowa (45 min)</span></li>
+        <li><time>12:00 do 12:45</time><i class="pkt"></i><span><b>Automatyzacje codziennych zadań:</b> porządki w mailach (segregacja, podsumowania, szkice odpowiedzi), montaż rolek i powtarzalne zadania agenta</span></li>
+        <li><time>12:45 do 13:30</time><i class="pkt"></i><span><b>Łączenie z Twoimi narzędziami:</b> AI podłączone do poczty, kalendarza, arkuszy i CRM, zawsze z Twoją akceptacją przed wysyłką</span></li>
+        <li><time>13:30 do 15:00</time><i class="pkt"></i><span><b>Bezpieczeństwo danych, plan na 30 dni i podsumowanie:</b> RODO, dane klientów, łapanie błędów AI i checklista wdrożenia na pierwszy miesiąc</span></li>
        </ol>
-       <p class="efekt"><b>Po tym dniu</b> masz Asystenta na własnym komputerze, sprawdzone narzędzia i proste zasady bezpieczeństwa.</p>
+       <p class="efekt"><b>Po 2. dniu stacjonarnym</b> masz AI zainstalowane lokalnie na komputerze, opanowane skille i automatyzacje (porządki w mailach, montaż rolek, podpięte narzędzia) oraz prosty plan na kolejne 30 dni.</p>
       </div>
      </div>
     </div>
     <aside class="wcenie" aria-label="Co dostajesz">
      <h3>Co dostajesz</h3>
      <ul>
-      <li><svg class="i"><use href="#i-ok"/></svg>Konfigurację na Windows albo Mac, robioną razem</li>
-      <li><svg class="i"><use href="#i-ok"/></svg>Rok materiałów na Skool</li>
-      <li><svg class="i"><use href="#i-ok"/></svg>Małą grupę, więc jest czas na Twoje pytania</li>
+      <li><svg class="i"><use href="#i-ok"/></svg>2 h online + 2 pełne dni warsztatów stacjonarnych (2 × 6 h z przerwą)</li>
+      <li><svg class="i"><use href="#i-ok"/></svg>Konfigurację na Windows albo Mac, robioną razem na sali</li>
+      <li><svg class="i"><use href="#i-ok"/></svg>Gotowy zespół asystentów (GHOST, COO, CAO, CNO) i wybrane skille</li>
+      <li><svg class="i"><use href="#i-ok"/></svg>Rok materiałów, aktualizacji i grupy uczestników na Skool</li>
+      <li><svg class="i"><use href="#i-ok"/></svg>Małą grupę, więc jest czas na Twoje oferty i pytania</li>
       <li><svg class="i"><use href="#i-ok"/></svg>Fakturę VAT</li>
      </ul>
      <a class="btn r" href="#zapis" data-cel="warsztaty">Zapisz się na warsztaty</a>
@@ -722,7 +772,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
      <div role="tabpanel" aria-labelledby="w1"><div>
       <h3>Asystenci dla całego zespołu</h3>
       <p>Każdy agent ma asystenta, który zna biuro, oferty i styl pisania. Wspólne zasady: czego nie wklejać i kiedy AI czeka na zgodę.</p>
-      <div class="dowod"><b>2 dni</b><span>Ten sam układ budujemy na warsztatach, więc możesz go najpierw sprawdzić na sobie.</span></div>
+      <div class="dowod"><b>2 dni</b><span>Ten sam układ budujemy na warsztatach (2 h online + 2 dni stacjonarne), więc możesz go najpierw sprawdzić na sobie.</span></div>
      </div></div>
      <div role="tabpanel" aria-labelledby="w2" hidden="until-found"><div>
       <h3>Wydarzenia, które sprzedają się same</h3>
@@ -785,7 +835,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
     <div class="panel">
      <form id="formZapis" novalidate>
       <fieldset class="wybor"><legend class="vh">Na co się zapisujesz</legend>
-       <label><input type="radio" name="cel" value="warsztaty" checked><span class="tik"></span><b>Warsztaty</b><small>20 i 21.01, online i stacjonarnie</small></label>
+       <label><input type="radio" name="cel" value="warsztaty" checked><span class="tik"></span><b>Warsztaty</b><small>20.01 online + 21–22.01 stacjonarnie</small></label>
        <label><input type="radio" name="cel" value="webinar"><span class="tik"></span><b>Webinar</b><small>02.12, 10:00, bezpłatnie</small></label>
       </fieldset>
       <div class="dwa">
@@ -801,8 +851,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
     </div>
     <section class="faq" aria-labelledby="h-faq">
      <h3 id="h-faq">Częste pytania</h3>
-     <details><summary>Czy muszę znać AI?</summary><p>Nie. Zaczynamy od zera. Pierwszy dzień online przygotowuje wszystko, czego asystent potrzebuje.</p></details>
-     <details><summary>Gdzie jest dzień stacjonarny?</summary><p>Dokładne miejsce dostaniesz mailem po zapisie.</p></details>
+     <details><summary>Czy muszę znać AI?</summary><p>Nie. Zaczynamy od zera. Dwugodzinne spotkanie online w środę przygotowuje wszystko, czego asystent potrzebuje na dwa dni stacjonarne.</p></details>
+     <details><summary>Gdzie odbywają się dni stacjonarne?</summary><p>Dokładne miejsce dostaniesz mailem po zapisie.</p></details>
      <details><summary>Mam Windowsa. Czy to zadziała?</summary><p>Tak. Konfigurację robimy razem na Windows i na Mac.</p></details>
      <details><summary>Co muszę mieć?</summary><p>Laptop z ładowarką, płatne konto w Claude albo ChatGPT (instrukcję wyślemy przed startem) i telefon ze zdjęciami jednej oferty.</p></details>
      <details><summary>Czy dostanę fakturę?</summary><p>Tak. Faktura VAT jest wystawiana po płatności.</p></details>
@@ -842,7 +892,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  // ===== wydarzenia =====
  var WYD=[
   {id:'izydor',typ:'webinar',start:'2026-12-02T10:00:00+01:00',koniec:'2026-12-02T11:00:00+01:00',dzien:'2',mies:'gru',kiedy:'2 grudnia, 10:00, online',tyt:'Klienci nie ufają pośrednikom',opis:'Bezpłatny webinar. Gość: Izydor Łobacz. Prowadzi Sylwia Wróblewska.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-02-12-izydor-bezplatny-v10.jpg',link:'https://nieruchomoscispodlady.pl/izydor-lobacz/',dalej:'Zapisz się na stronie webinaru',miejsce:'Online'},
-  {id:'warsztaty',typ:'warsztaty',start:'2027-01-20T09:00:00+01:00',koniec:'2027-01-21T15:00:00+01:00',dzien:'20',mies:'sty',kiedy:'20 i 21 stycznia 2027',tyt:'Warsztaty AI: asystent agenta',opis:'Dzień 1 online, dzień 2 stacjonarnie. Mała grupa.',img:'img/warsztaty-ai-1200x628.jpg',link:'#warsztaty',dalej:'Zobacz program',miejsce:'Online i stacjonarnie'},
+  {id:'warsztaty',typ:'warsztaty',start:'2027-01-20T09:00:00+01:00',koniec:'2027-01-22T15:00:00+01:00',dzien:'20',mies:'sty',kiedy:'20–22 stycznia 2027',tyt:'Warsztaty AI: asystent agenta',opis:'2 h online (20.01) + 2 dni warsztatów stacjonarnych (21 i 22.01). Mała grupa.',img:'img/warsztaty-ai-1200x628.jpg',link:'#warsztaty',dalej:'Zobacz program',miejsce:'Online i stacjonarnie'},
   {typ:'spotkanie',start:'2026-11-26T10:00:00+01:00',dzien:'26',mies:'lis',kiedy:'26 listopada, Wrocław',tyt:'Wrocław Współpracuje',opis:'Spotkanie w Novotel Wrocław City, 68 biletów.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/wroclaw-wspolpracuje-26-11-og.jpg',link:'https://nieruchomoscispodlady.pl/wroclaw-wspolpracuje/'},
   {typ:'webinar',start:'2026-11-25T10:00:00+01:00',dzien:'25',mies:'lis',kiedy:'25 listopada, online',tyt:'Apartamenty na Zanzibarze',opis:'Webinar z Cocco Lagoon: Anna Adamczak i Wojciech Lisiecki.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-cocco-25-11-grzegorz-bezplatny.jpg',link:'https://nieruchomoscispodlady.pl/cocco-lagoon/'},
   {typ:'webinar',start:'2026-11-18T10:00:00+01:00',dzien:'18',mies:'lis',kiedy:'18 listopada, online',tyt:'Strona jako źródło leadów',opis:'Webinar z warsztatem. Gość: Tomasz Tasiemski, SpeedFin.',img:'https://nieruchomoscispodlady.pl/wp-content/uploads/2026/11/nsl-webinar-18-11-bezplatny.jpg',link:'https://nieruchomoscispodlady.pl/tomasz-tasiemski/'},
@@ -875,7 +925,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  function icsData(d){return new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}
  function ics(id){
   var w=WYD.filter(function(x){return x.id===id})[0];if(!w)return;
-  var zd=id==='warsztaty'?[['2027-01-20T09:00:00+01:00','2027-01-20T11:00:00+01:00','Warsztaty AI, dzień 1 (online)','Online'],['2027-01-21T09:00:00+01:00','2027-01-21T15:00:00+01:00','Warsztaty AI, dzień 2 (stacjonarnie)','Stacjonarnie']]:[[w.start,w.koniec,w.tyt+' (webinar NSL)',w.miejsce]];
+  var zd=id==='warsztaty'?[['2027-01-20T09:00:00+01:00','2027-01-20T11:00:00+01:00','Warsztaty AI: start online (fundamenty)','Online'],['2027-01-21T09:00:00+01:00','2027-01-21T15:00:00+01:00','Warsztaty AI: dzień 1 stacjonarny (Twój AI Team)','Stacjonarnie'],['2027-01-22T09:00:00+01:00','2027-01-22T15:00:00+01:00','Warsztaty AI: dzień 2 stacjonarny (automatyzacje)','Stacjonarnie']]:[[w.start,w.koniec,w.tyt+' (webinar NSL)',w.miejsce]];
   var url=w.link.charAt(0)==='#'?'https://akademia-ai-nieruchomosci.pl/'+w.link:w.link;
   var t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Akademia AI NSL//PL','CALSCALE:GREGORIAN'];
   zd.forEach(function(z,i){t.push('BEGIN:VEVENT','UID:'+id+'-'+i+'@akademia-ai-nieruchomosci.pl','DTSTAMP:'+icsData(Date.now()),'DTSTART:'+icsData(z[0]),'DTEND:'+icsData(z[1]),'SUMMARY:'+z[2],'LOCATION:'+z[3],'URL:'+url,'END:VEVENT')});
