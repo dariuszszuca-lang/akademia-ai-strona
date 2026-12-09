@@ -233,6 +233,9 @@ input[type=range]::-moz-range-thumb{inline-size:var(--kciuk);block-size:var(--kc
 .wartosci span{font-size:14.5px;color:#4a4450;line-height:1.48}
 .wcenie{background:var(--panel2);border:1px solid var(--linia);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:14px;align-self:start}
 .wcenie h3{font-size:22px}
+.cena-box{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:var(--r-m);background:#fff;border:1px solid var(--linia)}
+.cena-box b{font:800 32px/1 var(--disp);color:var(--grafit);letter-spacing:-.02em}
+.cena-box span{font-size:13.5px;color:var(--szary)}
 .wcenie ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .wcenie li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .wcenie li svg{color:var(--ziel);margin-top:2px}
@@ -369,6 +372,7 @@ input[type=range]::-moz-range-thumb{inline-size:var(--kciuk);block-size:var(--kc
 .zapis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 .zapis .panel{padding:clamp(20px,2.6vw,32px)}
 .wybor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border:0;padding:0;margin:0 0 4px}
+.wybor.jedno{grid-template-columns:minmax(0,1fr)}
 .wybor label{border:1.5px solid var(--linia2);border-radius:var(--r-m);padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;position:relative;background:#fff}
 .wybor label:has(input:checked){border-color:var(--roz);background:var(--roz-j)}
 .wybor label:has(input:focus-visible){outline:3px solid var(--roz);outline-offset:2px}
@@ -524,9 +528,9 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
      <a class="btn j" href="#kalendarz"><svg class="i"><use href="#i-kal"/></svg>Zobacz kalendarz</a>
     </div>
     <div class="najblizej" data-najblizej>
-     <div class="t"><small data-n-kiedy>Najbliżej: 2 grudnia, 10:00, online</small><b data-n-tyt>Klienci nie ufają pośrednikom</b></div>
+     <div class="t"><small data-n-kiedy>Najbliżej: 20–22 stycznia 2027</small><b data-n-tyt>Warsztaty AI: asystent agenta</b></div>
      <div class="odl"><span><b data-d>0</b><em>dni</em></span><span><b data-h>0</b><em>godz.</em></span><span><b data-m>0</b><em>min</em></span></div>
-     <a data-n-link href="https://nieruchomoscispodlady.pl/izydor-lobacz/">Zapisz się</a>
+     <a data-n-link href="#warsztaty">Zobacz program</a>
     </div>
    </div>
    <div class="scena" aria-hidden="true">
@@ -676,6 +680,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
     </div>
     <aside class="wcenie" aria-label="Co dostajesz">
      <h3>Co dostajesz</h3>
+     <div class="cena-box"><b>899 zł</b><span>za całość (2 h online + 2 dni stacjonarne)</span></div>
      <ul>
       <li><svg class="i"><use href="#i-ok"/></svg>2 h online + 2 pełne dni warsztatów stacjonarnych (2 × 6 h z przerwą)</li>
       <li><svg class="i"><use href="#i-ok"/></svg>Konfigurację na Windows albo Mac, robioną razem na sali</li>
@@ -684,7 +689,8 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
       <li><svg class="i"><use href="#i-ok"/></svg>Małą grupę, więc jest czas na Twoje oferty i pytania</li>
       <li><svg class="i"><use href="#i-ok"/></svg>Fakturę VAT</li>
      </ul>
-     <a class="btn r" href="#zapis" data-cel="warsztaty">Zapisz się na warsztaty</a>
+     <a class="btn r" href="https://nieruchomoscispodlady.pl/produkt/warsztaty-ai-dla-agentow-nieruchomosci-20-do-22-stycznia-2027/">Kup miejsce w sklepie NSL</a>
+     <a class="btn j" href="#zapis" data-cel="warsztaty">Zapisz się na listę / zapytaj</a>
      <button class="btn j" type="button" data-ics="warsztaty"><svg class="i"><use href="#i-plus"/></svg>Dodaj terminy do kalendarza</button>
      <div class="prow"><img src="img/darek.jpg" alt="" width="46" height="46" loading="lazy"><div><b>Prowadzi Dariusz Szuca</b><small>AI-Team, asystenci i automatyzacje AI</small></div></div>
     </aside>
@@ -829,14 +835,13 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
  <!-- ZAPIS -->
  <section class="sek" id="zapis" aria-labelledby="h-zap">
   <div class="w">
-   <div class="glowka"><div><h2 id="h-zap">Zapisz się na warsztaty albo webinar</h2>
-    <p>Wybierz, na co się zapisujesz. Odezwiemy się mailem albo telefonem.</p></div></div>
+   <div class="glowka"><div><h2 id="h-zap">Zapisz się na warsztaty</h2>
+    <p>Zostaw dane, a odezwiemy się mailem albo telefonem z potwierdzeniem miejsca. Możesz też od razu <a href="https://nieruchomoscispodlady.pl/produkt/warsztaty-ai-dla-agentow-nieruchomosci-20-do-22-stycznia-2027/">kupić miejsce w sklepie NSL (899 zł)</a>.</p></div></div>
    <div class="zapis">
     <div class="panel">
      <form id="formZapis" novalidate>
-      <fieldset class="wybor"><legend class="vh">Na co się zapisujesz</legend>
-       <label><input type="radio" name="cel" value="warsztaty" checked><span class="tik"></span><b>Warsztaty</b><small>20.01 online + 21–22.01 stacjonarnie</small></label>
-       <label><input type="radio" name="cel" value="webinar"><span class="tik"></span><b>Webinar</b><small>02.12, 10:00, bezpłatnie</small></label>
+      <fieldset class="wybor jedno"><legend class="vh">Na co się zapisujesz</legend>
+       <label><input type="radio" name="cel" value="warsztaty" checked><span class="tik"></span><b>Warsztaty AI · 899 zł</b><small>20.01 online (2 h) + 21–22.01 stacjonarnie (2 × 6 h)</small></label>
       </fieldset>
       <div class="dwa">
        <label class="pole">Imię<input type="text" name="fields[name]" autocomplete="given-name" required></label>
@@ -1021,8 +1026,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
   ['Warsztaty AI: program','#warsztaty','i-warsz','stacjonarnie szkolenie styczeń'],['Twój webinar z NSL: zarezerwuj termin','#brief','i-brief','organizator brief termin rezerwacja landing'],
   ['Załóż brief webinaru','#formBrief','i-brief','nowy brief start termin'],['Wdrożenia AI w biurze','#wdrozenia','i-wdr','zespół firma rozmowa'],
   ['Narzędzia dla agentów','#narzedzia','i-narz','rejestr cen spacer 3d protokół księga'],['Opinie uczestników','#opinie','i-op','film sopot'],
-  ['Zapisz się na warsztaty','#zapis','i-zap','zapis rejestracja','warsztaty'],['Zapisz się na webinar 02.12','#zapis','i-zap','izydor bezpłatny','webinar'],
-  ['Dodaj webinar 02.12 do kalendarza','ics:izydor','i-plus','ics kalendarz izydor'],['Dodaj warsztaty do kalendarza','ics:warsztaty','i-plus','ics kalendarz styczeń'],
+  ['Zapisz się na warsztaty','#zapis','i-zap','zapis rejestracja 899','warsztaty'],['Dodaj warsztaty do kalendarza','ics:warsztaty','i-plus','ics kalendarz styczeń'],
   ['Częste pytania','#h-faq','i-op','faq pytania windows faktura'],['Umów rozmowę o wdrożeniu','mailto:darek@ai-team.pl?subject=Wdro%C5%BCenie%20AI%20w%20biurze%20nieruchomo%C5%9Bci','i-mail','kontakt mail'],
   ['Na górę strony','#start','i-start','start poczatek']
  ];
@@ -1057,7 +1061,7 @@ dialog.paleta::backdrop{background:rgba(31,27,36,.35);backdrop-filter:blur(3px);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el['fields[email]'].value.trim())){bl.textContent='Wpisz poprawny adres e-mail.';el['fields[email]'].focus();return}
   if(el['fields[phone]'].value.replace(/\D/g,'').length<9){bl.textContent='Wpisz numer telefonu (9 cyfr).';el['fields[phone]'].focus();return}
   if(!el['fields[zgoda_marketingowa]'].checked){bl.textContent='Zaznacz zgodę, żebyśmy mogli się odezwać.';return}
-  var cel=fz.querySelector('input[name=cel]:checked').value;
+  var cel=(fz.querySelector('input[name=cel]:checked')||{value:'warsztaty'}).value;
   var d=new URLSearchParams(new FormData(fz));d.delete('cel');d.append('ml-submit','1');d.append('anticsrf','true');
   var bt=fz.querySelector('button[type=submit]');bt.disabled=true;
   fetch('https://assets.mailerlite.com/jsonp/1031130/forms/'+FORMY[cel]+'/subscribe',{method:'POST',body:d}).then(function(r){return r.json()}).then(function(j){
