@@ -621,20 +621,6 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
   </div>
  </section>
 
- <!-- NARZĘDZIA -->
- <section class="sek" id="narzedzia" aria-labelledby="h-narz">
-  <div class="w">
-   <div class="glowka"><div><h2 id="h-narz">Narzędzia dla agentów do wypróbowania</h2>
-    <p>Zrobione dla agentów, na prawdziwych danych. Część działa bez logowania.</p></div></div>
-   <div class="apki">
-    <a class="apka" href="https://rejestr-cen-transakcyjnych.pl"><span class="logo-a" style="background:#15171c"><svg class="i"><use href="#i-rak"/></svg></span><b>Rejestr cen transakcyjnych</b><span>Ceny, za które naprawdę sprzedano mieszkania w okolicy.</span><em>Otwórz rejestr</em></a>
-    <a class="apka" href="spacer-3d/"><span class="logo-a" style="background:linear-gradient(135deg,#2340d6,#b8237a)"><svg class="i"><use href="#i-kostka"/></svg></span><b>Spacer 3D z rzutu</b><span>Z rzutu mieszkania robisz spacer, który klient obejrzy w telefonie.</span><em>Zobacz spacer</em></a>
-    <a class="apka" href="https://akademia-ai-platform.vercel.app/protokol"><span class="logo-a" style="background:#15171c"><svg class="i"><use href="#i-plik"/></svg></span><b>Protokół z telefonu</b><span>Protokół zdawczo-odbiorczy zrobiony w mieszkaniu, ze zdjęciami.</span><em>Zrób protokół</em></a>
-    <a class="apka" href="https://akademia-ai-platform.vercel.app/ksiega-wieczysta"><span class="logo-a" style="background:#2340d6"><svg class="i"><use href="#i-ksiega"/></svg></span><b>Księga wieczysta po ludzku</b><span>Najważniejsze wpisy z księgi zrozumiałe dla klienta.</span><em>Sprawdź księgę</em></a>
-   </div>
-  </div>
- </section>
-
  <!-- OPINIE -->
  <section class="sek bialy" id="opinie" aria-labelledby="h-op">
   <div class="w">
@@ -693,7 +679,7 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
   <div><a class="marka" href="#start"><i class="znak">AI</i><span><b>Akademia AI</b><small>dla nieruchomości</small></span></a>
    <p>Organizator: Nieruchomości Spod Lady. Prowadzący warsztaty: Dariusz Szuca.</p></div>
   <div><h4>Akademia</h4><ul><li><a href="#kalendarz">Kalendarz</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#brief">Twój webinar z NSL</a></li></ul></div>
-  <div><h4>Więcej</h4><ul><li><a href="#narzedzia">Narzędzia</a></li><li><a href="https://nieruchomoscispodlady.pl/wydarzenia/">Wydarzenia NSL</a></li><li><a href="privacy.html">Polityka prywatności</a></li></ul></div>
+  <div><h4>Więcej</h4><ul><li><a href="https://nieruchomoscispodlady.pl/wydarzenia/">Wydarzenia NSL</a></li><li><a href="privacy.html">Polityka prywatności</a></li></ul></div>
   <div class="dol"><span>Nieruchomości Spod Lady, Gdańsk</span><a href="#start">Do góry</a></div>
  </div>
 </footer>
@@ -881,14 +867,14 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
  // ===== aktywna sekcja w menu =====
  var linki=$$('.nav a');
  var spy=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;linki.forEach(function(a){a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+id))})})},{rootMargin:'-45% 0px -50% 0px'});
- ['start','sciezka','kalendarz','licznik','warsztaty','brief','narzedzia','opinie','zapis'].forEach(function(i){spy.observe(document.getElementById(i))});
+ ['start','sciezka','kalendarz','licznik','warsztaty','brief','opinie','zapis'].forEach(function(i){spy.observe(document.getElementById(i))});
 
  // ===== wyszukiwarka Ctrl K =====
  var POZ=[
   ['Kalendarz wydarzeń','#kalendarz','i-kal','webinar spotkanie terminy'],['Licznik czasu','#licznik','i-zeg','kalkulator godziny policz'],
   ['Warsztaty AI: program','#warsztaty','i-warsz','stacjonarnie szkolenie styczeń'],['Twój webinar z NSL: zarezerwuj termin','#brief','i-brief','organizator brief termin rezerwacja landing'],
   ['Załóż brief webinaru','#formBrief','i-brief','nowy brief start termin'],
-  ['Narzędzia dla agentów','#narzedzia','i-narz','rejestr cen spacer 3d protokół księga'],['Opinie uczestników','#opinie','i-op','film sopot'],
+  ['Opinie uczestników','#opinie','i-op','film sopot'],
   ['Zapisz się na warsztaty','#zapis','i-zap','zapis rejestracja 899','warsztaty'],['Dodaj warsztaty do kalendarza','ics:warsztaty','i-plus','ics kalendarz styczeń'],
   ['Częste pytania','#h-faq','i-op','faq pytania windows faktura'],
   ['Na górę strony','#start','i-start','start poczatek']
