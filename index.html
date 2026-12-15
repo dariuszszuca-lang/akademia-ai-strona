@@ -340,7 +340,6 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
    <a href="#kalendarz">Kalendarz</a>
    <a href="#warsztaty">Warsztaty</a>
    <a href="#brief">Twój webinar</a>
-   <a href="#wdrozenia">Wdrożenia</a>
    <a href="#opinie">Opinie</a>
   </nav>
   <div class="akc">
@@ -621,45 +620,6 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
   </div>
  </section>
 
- <!-- WDROŻENIA -->
- <section class="sek bialy" id="wdrozenia" aria-labelledby="h-wdr">
-  <div class="w">
-   <div class="glowka"><div><h2 id="h-wdr">Wdrożenie AI w Twoim biurze</h2>
-    <p>Robimy dla Twojego biura to samo, co działa u nas. Zaczynamy od rozmowy, cenę podajemy po niej.</p></div>
-    <a class="btn" href="mailto:darek@ai-team.pl?subject=Wdro%C5%BCenie%20AI%20w%20biurze%20nieruchomo%C5%9Bci"><svg class="i"><use href="#i-mail"/></svg>Umów rozmowę o wdrożeniu</a></div>
-   <div class="panel md" >
-    <div class="md-lista" role="tablist" aria-orientation="vertical" aria-label="Rodzaje wdrożeń">
-     <button type="button" role="tab" id="w1" aria-selected="true"><span class="ik"><svg class="i"><use href="#i-ludzie"/></svg></span><span><b>Asystenci dla całego zespołu</b><small>Każdy agent z asystentem, który zna biuro</small></span></button>
-     <button type="button" role="tab" id="w2" aria-selected="false" tabindex="-1"><span class="ik"><svg class="i"><use href="#i-rak"/></svg></span><span><b>Wydarzenia, które sprzedają się same</b><small>Brief, strona, zapisy, maile, raport</small></span></button>
-     <button type="button" role="tab" id="w3" aria-selected="false" tabindex="-1"><span class="ik"><svg class="i"><use href="#i-kam"/></svg></span><span><b>Własny pokój webinarowy</b><small>Na Twojej stronie, bez cudzych logo</small></span></button>
-     <button type="button" role="tab" id="w4" aria-selected="false" tabindex="-1"><span class="ik"><svg class="i"><use href="#i-tarcza"/></svg></span><span><b>Maile i strażnicy</b><small>Mail z błędem nie wyjdzie do ludzi</small></span></button>
-    </div>
-    <div class="md-szcz">
-     <div role="tabpanel" aria-labelledby="w1"><div>
-      <h3>Asystenci dla całego zespołu</h3>
-      <p>Każdy agent ma asystenta, który zna biuro, oferty i styl pisania. Wspólne zasady: czego nie wklejać i kiedy AI czeka na zgodę.</p>
-      <div class="dowod"><b>2 dni</b><span>Ten sam układ budujemy na warsztatach (2 h online + 2 dni stacjonarne), więc możesz go najpierw sprawdzić na sobie.</span></div>
-     </div></div>
-     <div role="tabpanel" aria-labelledby="w2" hidden="until-found"><div>
-      <h3>Wydarzenia, które sprzedają się same</h3>
-      <p>Brief, strona, zapisy, seria maili i codzienny raport sprzedaży biletów. Ty prowadzisz wydarzenie, reszta idzie automatem.</p>
-      <div class="dowod"><b>68</b><span>biletów na Wrocław Współpracuje, z codziennym raportem sprzedaży.</span></div>
-     </div></div>
-     <div role="tabpanel" aria-labelledby="w3" hidden="until-found"><div>
-      <h3>Własny pokój webinarowy</h3>
-      <p>Webinar na Twojej stronie, bez cudzych logo. Nagrywanie, czat i lista obecności dla całej sali.</p>
-      <div class="dowod"><b>150</b><span>osób naraz w teście pokoju, zero błędów.</span></div>
-     </div></div>
-     <div role="tabpanel" aria-labelledby="w4" hidden="until-found"><div>
-      <h3>Maile i strażnicy</h3>
-      <p>Seria maili przed i po wydarzeniu oraz strażnik, który zatrzyma maila z błędem, zanim wyjdzie do ludzi.</p>
-      <div class="dowod"><b>od 11.2026</b><span>Działa przy webinarach NSL.</span></div>
-     </div></div>
-    </div>
-   </div>
-  </div>
- </section>
-
  <!-- NARZĘDZIA -->
  <section class="sek" id="narzedzia" aria-labelledby="h-narz">
   <div class="w">
@@ -731,7 +691,7 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
  <div class="w">
   <div><a class="marka" href="#start"><i class="znak">AI</i><span><b>Akademia AI</b><small>dla nieruchomości</small></span></a>
    <p>Organizator: Nieruchomości Spod Lady. Prowadzący warsztaty: Dariusz Szuca.</p></div>
-  <div><h4>Akademia</h4><ul><li><a href="#kalendarz">Kalendarz</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#brief">Twój webinar z NSL</a></li><li><a href="#wdrozenia">Wdrożenia</a></li></ul></div>
+  <div><h4>Akademia</h4><ul><li><a href="#kalendarz">Kalendarz</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#brief">Twój webinar z NSL</a></li></ul></div>
   <div><h4>Więcej</h4><ul><li><a href="#narzedzia">Narzędzia</a></li><li><a href="https://nieruchomoscispodlady.pl/wydarzenia/">Wydarzenia NSL</a></li><li><a href="privacy.html">Polityka prywatności</a></li></ul></div>
   <div class="dol"><span>Nieruchomości Spod Lady, Gdańsk</span><a href="#start">Do góry</a></div>
  </div>
@@ -885,7 +845,7 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
    p[i].addEventListener('beforematch',function(){wybierz(i)});
   });
  }
- zakladki($('.zakl'),false);zakladki($('.md-lista'),true);
+ zakladki($('.zakl'),false);
 
  var MIES=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
 
@@ -920,16 +880,16 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
  // ===== aktywna sekcja w menu =====
  var linki=$$('.nav a');
  var spy=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;linki.forEach(function(a){a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+id))})})},{rootMargin:'-45% 0px -50% 0px'});
- ['start','sciezka','kalendarz','licznik','warsztaty','brief','wdrozenia','narzedzia','opinie','zapis'].forEach(function(i){spy.observe(document.getElementById(i))});
+ ['start','sciezka','kalendarz','licznik','warsztaty','brief','narzedzia','opinie','zapis'].forEach(function(i){spy.observe(document.getElementById(i))});
 
  // ===== wyszukiwarka Ctrl K =====
  var POZ=[
   ['Kalendarz wydarzeń','#kalendarz','i-kal','webinar spotkanie terminy'],['Licznik czasu','#licznik','i-zeg','kalkulator godziny policz'],
   ['Warsztaty AI: program','#warsztaty','i-warsz','stacjonarnie szkolenie styczeń'],['Twój webinar z NSL: zarezerwuj termin','#brief','i-brief','organizator brief termin rezerwacja landing'],
-  ['Załóż brief webinaru','#formBrief','i-brief','nowy brief start termin'],['Wdrożenia AI w biurze','#wdrozenia','i-wdr','zespół firma rozmowa'],
+  ['Załóż brief webinaru','#formBrief','i-brief','nowy brief start termin'],
   ['Narzędzia dla agentów','#narzedzia','i-narz','rejestr cen spacer 3d protokół księga'],['Opinie uczestników','#opinie','i-op','film sopot'],
   ['Zapisz się na warsztaty','#zapis','i-zap','zapis rejestracja 899','warsztaty'],['Dodaj warsztaty do kalendarza','ics:warsztaty','i-plus','ics kalendarz styczeń'],
-  ['Częste pytania','#h-faq','i-op','faq pytania windows faktura'],['Umów rozmowę o wdrożeniu','mailto:darek@ai-team.pl?subject=Wdro%C5%BCenie%20AI%20w%20biurze%20nieruchomo%C5%9Bci','i-mail','kontakt mail'],
+  ['Częste pytania','#h-faq','i-op','faq pytania windows faktura'],
   ['Na górę strony','#start','i-start','start poczatek']
  ];
  var dlg=$('#paleta'),pin=$('#pSzukaj'),pl=$('#pLista'),akt=0,wid=[];
