@@ -63,6 +63,12 @@ p{margin:0 0 14px}
 kbd{font:500 12px Onest,system-ui,sans-serif;border:1px solid var(--lin);border-radius:6px;padding:2px 6px;color:var(--mut)}
 @media(max-width:1020px){.nav{display:none}.gora .w{justify-content:space-between}}
 @media(max-width:520px){.szukaj .tx,.szukaj kbd{display:none}}
+.nsl{display:grid;place-items:center;flex:none;background:#fff;border:1px solid var(--lin);border-radius:10px;padding:4px 8px;height:48px}
+.nsl img{height:38px;width:auto}
+.org{display:flex;align-items:center;gap:12px;margin-top:18px}
+.org small{color:var(--mut);font-size:14px}
+.nsl.duze{height:84px;padding:8px 14px}.nsl.duze img{height:66px}
+@media(max-width:420px){.gora .nsl{display:none}}
 /* hero */
 .hero{padding-block:clamp(40px,7vw,96px) clamp(40px,6vw,80px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -194,6 +200,14 @@ input[type=range]{width:100%;accent-color:var(--ak);height:28px;margin:6px 0 0}
 .prow small{display:block;color:var(--mut);font-size:14px}
 @media(max-width:900px){.warsz,.wartosci{grid-template-columns:minmax(0,1fr)}.wcenie{position:static}}
 @media(max-width:600px){.zakl{grid-template-columns:minmax(0,1fr)}.os li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.bio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.bio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}
+.etyk{font-size:15px;font-weight:600;color:var(--ak);margin-bottom:8px}
+.bio-lead{font-size:20px}
+.bio p{color:var(--mut);max-width:62ch}.bio .bio-lead{color:var(--ink)}
+.bio-l{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px;color:var(--mut);font-size:15px}
+.bio-l b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;color:var(--ak);line-height:1.1}
+@media(max-width:760px){.bio{grid-template-columns:minmax(0,1fr)}.bio img{max-width:320px}}
 /* brief */
 .brief-kroki{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .brief-kroki li{background:var(--pan);border:1px solid var(--lin);border-radius:16px;padding:20px;color:var(--mut);font-size:16px}
@@ -336,10 +350,12 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
 <header class="gora" id="gora">
  <div class="w">
   <a class="marka" href="#start"><i class="znak">AI</i><span><b>Akademia AI</b><small>dla nieruchomości</small></span></a>
+  <a class="nsl" href="https://nieruchomoscispodlady.pl/" title="Organizator: Nieruchomości Spod Lady"><img src="img/nsl-logo.png" alt="Nieruchomości Spod Lady" width="447" height="327"></a>
   <nav class="nav" aria-label="Sekcje strony">
    <a href="#programy">Programy</a>
    <a href="#kalendarz">Kalendarz</a>
    <a href="#warsztaty">Warsztaty</a>
+   <a href="#prowadzacy">Prowadzący</a>
    <a href="#brief">Twój webinar</a>
    <a href="#opinie">Opinie</a>
   </nav>
@@ -558,6 +574,21 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
   </div>
  </section>
 
+ <!-- PROWADZĄCY -->
+ <section class="sek ciemny" id="prowadzacy" aria-labelledby="h-prow">
+  <div class="w bio">
+   <img src="img/darek.jpg" alt="Dariusz Szuca" width="460" height="460" loading="lazy">
+   <div>
+    <div class="etyk">Prowadzący warsztaty</div>
+    <h2 id="h-prow">Dariusz Szuca</h2>
+    <p class="bio-lead">Marketer i praktyk AI z Gdańska. Od 8 lat w marketingu, od 5 lat buduje strony, systemy i strategie dla firm z kilkunastu branż.</p>
+    <p>Na co dzień tworzy rozwiązania AI dla biznesu: systemy CRM, automatyzacje marketingu, strony i narzędzia. Prowadzi marketing ośrodka terapii MyWay: 8 stron, CRM, rezerwacje i treści.</p>
+    <p>Pracuje z Claude Code, Gemini i kilkunastoma innymi narzędziami AI. Nie uczy teorii. Pokazuje, jak sam pracuje, i buduje to samo z uczestnikami na warsztatach.</p>
+    <div class="bio-l"><div><b>8 lat</b>w marketingu</div><div><b>15+</b>branż</div><div><b>5 lat</b>budowy stron i systemów</div></div>
+   </div>
+  </div>
+ </section>
+
  <!-- BRIEF -->
  <section class="sek" id="brief" aria-labelledby="h-brief">
   <div class="w">
@@ -677,6 +708,7 @@ form .pole{display:grid;gap:6px;font-size:15px;font-weight:500;margin-bottom:12p
 <footer class="stopka">
  <div class="w">
   <div><a class="marka" href="#start"><i class="znak">AI</i><span><b>Akademia AI</b><small>dla nieruchomości</small></span></a>
+   <div class="org"><small>Organizator</small><a class="nsl duze" href="https://nieruchomoscispodlady.pl/"><img src="img/nsl-logo.png" alt="Nieruchomości Spod Lady" width="447" height="327" loading="lazy"></a></div>
    <p>Organizator: Nieruchomości Spod Lady. Prowadzący warsztaty: Dariusz Szuca.</p></div>
   <div><h4>Akademia</h4><ul><li><a href="#kalendarz">Kalendarz</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#brief">Twój webinar z NSL</a></li></ul></div>
   <div><h4>Więcej</h4><ul><li><a href="https://nieruchomoscispodlady.pl/wydarzenia/">Wydarzenia NSL</a></li><li><a href="privacy.html">Polityka prywatności</a></li></ul></div>
