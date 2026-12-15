@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akademia AI: Agent, Biuro, Autopilot</title>
+<meta name="claude:search" content="Strona Akademii AI dla pośredników i biur nieruchomości: trzy programy Agent, Biuro i Autopilot. Szczegółowy program warsztatów Akademia AI Agent 20 do 22 stycznia, program 13 systemów biura, cennik okienka styczniowego, formularz zamówienia warsztatów dla biura i pytania. Prosty, jasny układ w bieli, grafice i kobalcie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfa,#0f1115);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5b606b,#a3a8b3);
+--lin:light-dark(#e3e4e7,#262a33);--pan:light-dark(#ffffff,#161920);--ak:light-dark(#2340d6,#7d93ff);--akj:light-dark(#eef1fd,#1a2048);--na-ak:light-dark(#ffffff,#0f1115)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:600;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,72px);max-width:15ch;margin:12px 0 24px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:16px;max-width:22ch}
+h3{font-size:21px;margin-bottom:8px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:64ch}
+a{color:var(--ak)}
+.band{padding-block:clamp(40px,7vw,104px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin-inline:auto}
+.top{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:9px 16px}
+.pasek{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--lin);padding:10px max(4vw,16px)}
+.pasek .in{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px;letter-spacing:-.02em;flex:none}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ak);color:var(--na-ak);font-style:normal;font-size:14px;font-weight:700}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
+nav a:hover{background:var(--lin)}
+.lead{font-size:20px;color:var(--mut);max-width:54ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;margin:8px 10px 0 0;font-size:16px;border:0;font-family:inherit;cursor:pointer}
+.b1{background:var(--ak);color:var(--na-ak)}.b2{border:1.5px solid var(--ink);color:var(--ink);background:none}
+.pasek .btn{margin:0;min-height:44px;padding:10px 18px;flex:none}
+.btn:focus-visible,summary:focus-visible,nav a:focus-visible,.logo:focus-visible{outline:3px solid var(--ak);outline-offset:3px}
+.kroki{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.krok{background:var(--pan);border:1px solid var(--lin);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.krok.on{background:var(--ak);border-color:var(--ak);color:var(--na-ak)}
+.krok small{font-size:14px;font-weight:500;opacity:.75}
+.krok h3{margin-top:8px}
+.krok p{font-size:16px;opacity:.9;flex:1}
+.krok a{font-weight:600;color:inherit}
+.sek{border-top:1px solid var(--lin)}
+.glowa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start;margin-bottom:40px}
+.etyk{font-size:15px;font-weight:600;color:var(--ak);margin-bottom:8px}
+.fakty{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--lin);border:1px solid var(--lin);border-radius:16px;overflow:hidden}
+.fakty div{background:var(--pan);padding:18px 20px;font-size:15px;color:var(--mut)}
+.fakty b{display:block;font-size:22px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.dzien{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:32px 0;border-top:1px solid var(--lin)}
+.dzien .kiedy{font-weight:600}
+.dzien .kiedy span{display:block;color:var(--mut);font-weight:400;font-size:15px}
+.blok{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--lin)}
+.blok time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;padding-top:2px}
+.blok h3{font-size:18px;margin-bottom:4px}
+.blok p{font-size:16px;color:var(--mut);margin:0}
+.po{background:var(--akj);border-radius:12px;padding:16px 20px;margin-top:14px;font-size:16px;max-width:none}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;padding:0;margin:0;list-style:none}
+.lista li{padding:14px 0;border-top:1px solid var(--lin)}
+.lista b{display:block;font-weight:600}
+.lista span{color:var(--mut);font-size:16px}
+.cena{background:var(--pan);border:1px solid var(--lin);border-radius:16px;padding:28px}
+.cena .kw{font-size:48px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.cena ul{padding-left:20px;margin:16px 0}
+.spot{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.spot div{background:var(--pan);border:1px solid var(--lin);border-radius:16px;padding:20px}
+.spot small{color:var(--ak);font-weight:600;font-size:14px}
+.spot h3{font-size:18px;margin:6px 0}
+.spot p{font-size:15px;color:var(--mut);margin:0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--lin)}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td:nth-child(2){font-weight:600;color:var(--ak);font-size:20px}
+.tw{background:var(--pan);border:1px solid var(--lin);border-radius:16px;padding:8px 16px;overflow-x:auto}
+.zam{background:var(--ak);color:var(--na-ak)}
+.zam .etyk,.zam p{color:inherit}
+.zam .lead{color:inherit;opacity:.85}
+.zam ul{padding-left:20px;margin:0}.zam li{margin-bottom:8px}
+form{background:var(--pan);color:var(--ink);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+.pel{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--lin);border-radius:10px;padding:12px;min-height:48px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ak);outline-offset:1px;border-color:var(--ak)}
+textarea{min-height:96px;resize:vertical}
+.info{font-size:14px;color:var(--mut);margin:0}
+#wynik{font-weight:600;color:var(--ak)}
+details{border-top:1px solid var(--lin)}
+summary{cursor:pointer;font-weight:600;min-height:56px;display:flex;align-items:center;font-size:18px}
+details p{color:var(--mut)}
+footer{border-top:1px solid var(--lin);font-size:15px;color:var(--mut)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+@media(max-width:860px){.kroki,.glowa,.lista,.dzien,form{grid-template-columns:minmax(0,1fr)}.dzien{gap:8px}nav{display:none}.pasek .in{justify-content:space-between}}
+@media(max-width:520px){.blok{grid-template-columns:minmax(0,1fr);gap:2px}.fakty{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;font-weight:400;font-size:14px;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="pasek"><div class="in">
+<a class="logo" href="#start"><i>AI</i>Akademia AI</a>
+<nav aria-label="Menu"><a href="#agent">Agent</a><a href="#biuro">Biuro</a><a href="#autopilot">Autopilot</a><a href="#ceny">Ceny</a><a href="#pytania">Pytania</a></nav>
+<a class="btn b1" href="#zamow">Zamów warsztaty</a>
+</div></div>
+
+<header class="band" id="start"><div class="in">
+<div class="etyk">Akademia AI dla pośredników i biur nieruchomości</div>
+<h1>AI pracuje w Twoim biurze nieruchomości.</h1>
+<p class="lead">Trzy programy, w których budujesz u siebie asystentów i systemy do codziennej pracy z klientami. Do klienta nic nie wychodzi bez Twojej zgody.</p>
+<a class="btn b1" href="#agent">Warsztaty 20 do 22 stycznia</a><a class="btn b2" href="#zamow">Warsztaty dla Twojego biura</a>
+<div class="kroki">
+<div class="krok on"><small>Poziom 1. Start</small><h3>Akademia AI Agent</h3><p>Budujesz zespół asystentów, który pisze, odpowiada i porządkuje Twoją pracę Twoim stylem.</p><a href="#agent">Program warsztatów</a></div>
+<div class="krok"><small>Poziom 2. Biuro</small><h3>Akademia AI Biuro</h3><p>Budujesz 13 systemów biura: dokumenty, klienci, oferty, najem, AML i poranny raport.</p><a href="#biuro">Program spotkań</a></div>
+<div class="krok"><small>Poziom 3. Autopilot</small><h3>Akademia AI Autopilot</h3><p>Biuro wykonuje samo sprawdzone czynności, a Ty zatwierdzasz tylko to, co ważne.</p><a href="#autopilot">Program</a></div>
+</div>
+</div></header>
+
+<section class="band sek" id="agent"><div class="in">
+<div class="glowa">
+<div>
+<div class="etyk">Poziom 1 · Akademia AI Agent</div>
+<h2>Twój zespół asystentów AI w trzy dni.</h2>
+<p>Budujesz asystentów, którzy znają Ciebie, Twoje oferty i Twoich klientów. Piszą maile i odpowiedzi z portali Twoim stylem, przygotowują ogłoszenia ze zdjęć i porządkują skrzynkę. Pracujemy na Twoich ofertach, więc po warsztatach używasz tego od razu.</p>
+<p>Wszystko robimy razem na zajęciach, bez prac domowych.</p>
+</div>
+<div class="fakty">
+<div><b>20 do 22.01.2027</b>środa online, czwartek i piątek na sali</div>
+<div><b>Gdańsk</b>dni stacjonarne</div>
+<div><b>2 h + 2 × 6 h</b>z przerwą obiadową</div>
+<div><b>Mała grupa</b>czas na Twoje oferty i pytania</div>
+</div>
+</div>
+
+<div class="dzien">
+<div class="kiedy">Start online<span>środa 20.01<br>9:00 do 11:00</span></div>
+<div>
+<div class="blok"><time>9:00</time><div><h3>Profil agenta</h3><p>AI przeprowadza z Tobą wywiad jak nowy asystent pierwszego dnia pracy: jak pracujesz, z kim, na jakim rynku. Zapisuje to w Twoim profilu.</p></div></div>
+<div class="blok"><time>9:25</time><div><h3>Twoi klienci</h3><p>Opisujesz sprzedających i kupujących, których naprawdę spotykasz: ich obawy, pytania i powody, dla których wybierają Ciebie.</p></div></div>
+<div class="blok"><time>10:00</time><div><h3>Oferta i gotowi asystenci</h3><p>Spisujesz ofertę dla kupującego i sprzedającego. Pobierasz czterech asystentów: GHOST, COO, CAO i CNO.</p></div></div>
+<div class="blok"><time>10:35</time><div><h3>Instrukcja i test „kim jestem?”</h3><p>Asystent dostaje instrukcję pracy. Sprawdzasz, czy wie, kim jesteś i jak pracujesz.</p></div></div>
+<p class="po"><b>Po spotkaniu:</b> masz komplet plików i pobranych asystentów. W czwartek od pierwszej minuty budujesz.</p>
+</div>
+</div>
+
+<div class="dzien">
+<div class="kiedy">Dzień 1: Twój zespół<span>czwartek 21.01<br>9:00 do 15:00, Gdańsk</span></div>
+<div>
+<div class="blok"><time>9:00</time><div><h3>Konfiguracja projektu</h3><p>Sprawdzamy pliki ze środy i uruchamiamy projekt AI pod Twoje biuro.</p></div></div>
+<div class="blok"><time>9:45</time><div><h3>GHOST: Twój styl pisania</h3><p>Maile, SMS, odpowiedzi z portali i wiadomości, które brzmią jak Ty. Uczysz asystenta na swoich prawdziwych wiadomościach.</p></div></div>
+<div class="blok"><time>10:30</time><div><h3>Posty, wideo i rolki</h3><p>Scenariusze, posty i montaż rolek z pomocą AI, bez grafika i bez siedzenia wieczorami.</p></div></div>
+<div class="blok"><time>11:15</time><div><h3>Przerwa obiadowa</h3><p>45 minut.</p></div></div>
+<div class="blok"><time>12:00</time><div><h3>Twój zespół asystentów</h3><p>Dopasowujesz GHOST, COO, CAO i CNO do swojego rytmu pracy i dzielisz między nich zadania.</p></div></div>
+<div class="blok"><time>12:45</time><div><h3>Narzędzia w pracy agenta</h3><p>Ogłoszenie ze zdjęć w 5 minut, wycena i raport porównawczy, pozyskiwanie ofert, wizualizacje i procedury.</p></div></div>
+<div class="blok"><time>13:30</time><div><h3>Cały proces na Twojej ofercie</h3><p>Przechodzisz z asystentami całą drogę od zapytania klienta po wiadomość po spotkaniu, na przykładzie własnej oferty.</p></div></div>
+<p class="po"><b>Po dniu 1:</b> masz zespół asystentów ustawiony pod siebie, gotowy sposób na ogłoszenia, posty i rolki oraz plan wdrożenia w codzienną pracę.</p>
+</div>
+</div>
+
+<div class="dzien">
+<div class="kiedy">Dzień 2: Automatyzacje<span>piątek 22.01<br>9:00 do 15:00, Gdańsk</span></div>
+<div>
+<div class="blok"><time>9:00</time><div><h3>Z przeglądarki na komputer</h3><p>Instalujemy AI na Twoim laptopie, na Windowsie albo Macu, przenosimy pliki i robimy pierwsze kroki w terminalu.</p></div></div>
+<div class="blok"><time>9:45</time><div><h3>Asystenci na Twoim komputerze</h3><p>Praca z Claude Code, Codex albo Gemini CLI na własnych plikach, bez ciągłego kopiowania i wklejania.</p></div></div>
+<div class="blok"><time>10:30</time><div><h3>Skille, API i MCP</h3><p>Gotowe umiejętności dla asystenta: jak wybrać te, które przydadzą się w biurze, i jak je dodać.</p></div></div>
+<div class="blok"><time>11:15</time><div><h3>Przerwa obiadowa</h3><p>45 minut.</p></div></div>
+<div class="blok"><time>12:00</time><div><h3>Automatyzacje codziennych zadań</h3><p>Segregacja maili, podsumowania i szkice odpowiedzi, montaż rolek i inne powtarzalne zadania.</p></div></div>
+<div class="blok"><time>12:45</time><div><h3>Połączenie z Twoimi narzędziami</h3><p>Poczta, kalendarz, arkusze i CRM. Asystent przygotowuje, Ty akceptujesz przed wysyłką.</p></div></div>
+<div class="blok"><time>13:30</time><div><h3>Bezpieczeństwo i plan na 30 dni</h3><p>RODO i dane klientów, wyłapywanie błędów AI i lista kroków na pierwszy miesiąc.</p></div></div>
+<p class="po"><b>Po dniu 2:</b> masz AI zainstalowane na swoim komputerze, automatyzacje w poczcie i mediach oraz plan na kolejne 30 dni.</p>
+</div>
+</div>
+
+<div class="glowa" style="margin-top:48px;margin-bottom:0">
+<div>
+<h3>Co przygotować</h3>
+<ul class="lista">
+<li><b>Laptop</b><span>Windows albo Mac, z ładowarką.</span></li>
+<li><b>Jedna oferta</b><span>Zdjęcia i krótki opis mieszkania, na którym będziesz pracować.</span></li>
+<li><b>Dostęp do poczty i kalendarza</b><span>Na laptopie, żeby w piątek je podłączyć.</span></li>
+<li><b>Kilka swoich wiadomości</b><span>Maile i SMS do klientów, z których GHOST nauczy się Twojego stylu.</span></li>
+</ul>
+</div>
+<div class="cena">
+<div class="etyk">Akademia AI Agent</div>
+<div class="kw">899 zł</div>
+<p style="color:var(--mut);margin-top:6px">za całość: 2 h online i 2 dni na sali</p>
+<ul><li>Konfiguracja na Windowsie albo Macu na sali</li><li>Zespół asystentów GHOST, COO, CAO i CNO</li><li>Rok materiałów, aktualizacji i grupy uczestników</li><li>Faktura VAT</li></ul>
+<a class="btn b1" href="https://akademia-ai-nieruchomosci.pl/#zap">Zapisz się</a>
+</div>
+</div>
+</div></section>
+
+<section class="band sek" id="biuro"><div class="in">
+<div class="glowa">
+<div>
+<div class="etyk">Poziom 2 · Akademia AI Biuro</div>
+<h2>13 systemów, które biuro buduje u siebie.</h2>
+<p>Na każdym spotkaniu budujesz u siebie dwa systemy z gotowych instrukcji. Każdy przechodzi trzy testy, zanim wejdzie do pracy. Kolejny system ruszy dopiero wtedy, gdy poprzedni ma zaliczenie. Na zajęciach pracujemy na zmyślonych klientach. Prawdziwe dane wchodzą w Twoim biurze.</p>
+</div>
+<div class="fakty">
+<div><b>6 spotkań</b>online po 90 minut</div>
+<div><b>Środy 3.03 do 7.04</b>sesja techniczna 25.02</div>
+<div><b>4 do 6 biur</b>najwyżej 15 osób</div>
+<div><b>Claude, Codex, Antigravity</b>sprawdzone na Macu</div>
+</div>
+</div>
+<div class="spot">
+<div><small>25.02 · 45 min</small><h3>Sesja techniczna</h3><p>Konto w narzędziu AI, logowanie, pobranie pakietu i folder biura.</p></div>
+<div><small>Spotkanie 1 · 3.03</small><h3>Fundament</h3><p>Zasady biura i tabela samodzielności. Teczka dokumentów do transakcji. Notatka do karty klienta.</p></div>
+<div><small>Spotkanie 2 · 10.03</small><h3>Właściciel i klient po transakcji</h3><p>Przygotowanie do spotkania z właścicielem. Kontakt po transakcji za zgodą klienta.</p></div>
+<div><small>Spotkanie 3 · 17.03</small><h3>Zapytania i kupujący</h3><p>Szkic odpowiedzi na zapytanie z portalu. Kwalifikacja kupującego: budżet, finansowanie, termin.</p></div>
+<div><small>Spotkanie 4 · 24.03</small><h3>Oferty</h3><p>Opis oferty i posty. Dopasowanie nowej oferty do kupujących z bazy.</p></div>
+<div><small>Spotkanie 5 · 31.03</small><h3>Najem i obowiązki</h3><p>Protokół i umowa najmu. Dziennik AML i RODO jako pomoc w procedurze, bez zastępowania obowiązkowego szkolenia.</p></div>
+<div><small>Spotkanie 6 · 7.04</small><h3>Radar i poranny raport</h3><p>Nowe ogłoszenia w okolicy do telefonu doradcy. Raport na rano z listą spraw do zatwierdzenia.</p></div>
+<div><small>12.05</small><h3>Przegląd po 30 dniach</h3><p>Co biuro używa, ile czasu oszczędza i które czynności są gotowe na samodzielność.</p></div>
+</div>
+</div></section>
+
+<section class="band sek" id="autopilot"><div class="in">
+<div class="glowa">
+<div>
+<div class="etyk">Poziom 3 · Akademia AI Autopilot</div>
+<h2>Biuro wykonuje samo to, co sprawdzone.</h2>
+<p>Czynność przechodzi na samodzielną pracę, gdy zebrała 20 Twoich zgód z rzędu i Ty o tym zdecydujesz. Ceny, umowy, pieniądze, decyzje AML i pierwszy kontakt z nową osobą zawsze zostają u człowieka. Każdą samodzielność cofasz jednym zdaniem.</p>
+</div>
+<div class="fakty">
+<div><b>6 spotkań</b>online co 2 tygodnie</div>
+<div><b>Do 6 biur</b>w grupie</div>
+<div><b>Wejście</b>po Akademii AI Biuro</div>
+<div><b>Warunek</b>30 dni dziennika zgód</div>
+</div>
+</div>
+<div class="spot">
+<div><small>Spotkanie 1</small><h3>Mapa samodzielności</h3><p>Przegląd zgód z 30 dni i pierwsza czynność, która przechodzi na samodzielną pracę.</p></div>
+<div><small>Spotkanie 2</small><h3>Praca według harmonogramu</h3><p>Poranny raport i radar uruchamiają się same. Na telefon dostajesz: co zrobione, co czeka.</p></div>
+<div><small>Spotkanie 3</small><h3>Kontrola błędów</h3><p>Każdy błąd staje się zasadą z testem, który zatrzymuje wiadomość, zanim wyjdzie.</p></div>
+<div><small>Spotkanie 4</small><h3>Zespół agentów biura</h3><p>Podział ról: zapytania, oferty, klient po transakcji, zgodność. Przekazanie sprawy bez utraty historii.</p></div>
+<div><small>Spotkanie 5</small><h3>Raport właściciela</h3><p>Tygodniowe liczby: odzyskane godziny, zgody, odrzucenia, zapytania. Porównanie z poprzednim tygodniem.</p></div>
+<div><small>Spotkanie 6</small><h3>Tydzień zatwierdzania z telefonu</h3><p>Przez tydzień prowadzisz biuro tylko przez zatwierdzanie. Odbiór poziomu i plan na kwartał.</p></div>
+</div>
+</div></section>
+
+<section class="band sek" id="ceny"><div class="in">
+<div class="glowa" style="margin-bottom:0">
+<div>
+<div class="etyk">Ceny Akademii AI Biuro</div>
+<h2>Okienko styczniowe do 31.01.2027.</h2>
+<p>Między edycjami ceny są wyższe o 1 000 zł. Dołączyć można w każdej chwili: dostajesz pakiet i wchodzisz do najbliższych spotkań. Przed kolejną edycją otwieramy następne okienko.</p>
+</div>
+<div class="tw">
+<table class="stack"><thead><tr><th>Dla kogo</th><th>Do 31.01</th><th>Między edycjami</th></tr></thead><tbody>
+<tr><td>Osoba</td><td>1 490 zł</td><td>2 490 zł</td></tr>
+<tr><td>Biuro do 3 osób</td><td>2 990 zł</td><td>3 990 zł</td></tr>
+<tr><td>Biuro do 6 osób</td><td>4 490 zł</td><td>5 490 zł</td></tr>
+<tr><td>Absolwent Akademii AI Agent</td><td>990 zł</td><td>1 990 zł</td></tr>
+</tbody></table>
+<p class="info" style="margin:10px 0 6px">Kwoty netto.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band zam" id="zamow"><div class="in">
+<div class="glowa" style="margin-bottom:0">
+<div>
+<div class="etyk">Zamów warsztaty</div>
+<h2>Warsztaty dla Twojego biura.</h2>
+<p class="lead">Każdy poziom możemy poprowadzić dla jednego biura albo sieci, w Twoim terminie, online albo u Ciebie. Program dopasowujemy do Waszych ofert i narzędzi.</p>
+<ul>
+<li>Dla zespołu od 3 osób</li>
+<li>Termin i miejsce ustalamy razem</li>
+<li>Wycenę wysyłamy po krótkiej rozmowie o biurze</li>
+</ul>
+</div>
+<form id="f" novalidate>
+<label>Imię i nazwisko<input id="f-imie" name="imie" autocomplete="name" required></label>
+<label>Biuro<input id="f-biuro" name="biuro" autocomplete="organization" required></label>
+<label>E-mail<input id="f-mail" name="mail" type="email" autocomplete="email" required></label>
+<label>Telefon<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+<label>Miasto<input id="f-miasto" name="miasto" autocomplete="address-level2"></label>
+<label>Liczba osób<select id="f-osoby" name="osoby"><option>3 do 5</option><option>6 do 10</option><option>11 do 20</option><option>ponad 20</option></select></label>
+<label class="pel">Poziom<select id="f-poziom" name="poziom"><option>Akademia AI Agent</option><option>Akademia AI Biuro</option><option>Akademia AI Autopilot</option><option>Nie wiem, doradźcie</option></select></label>
+<label class="pel">Co chcecie usprawnić?<textarea id="f-opis" name="opis" placeholder="Na przykład: odpowiedzi na zapytania z portali zajmują nam za dużo czasu"></textarea></label>
+<div class="pel"><button class="btn b1" type="submit" style="margin:0">Wyślij zamówienie</button></div>
+<p class="info pel" id="wynik" role="status"></p>
+<p class="info pel">Po kliknięciu otworzy się wiadomość e-mail z Twoimi danymi, gotowa do wysłania.</p>
+</form>
+</div>
+</div></section>
+
+<section class="band" id="pytania"><div class="in">
+<h2>Pytania</h2>
+<details><summary>Czy to działa na Windowsie i na Macu?</summary><p>Na Macu pakiet sprawdziliśmy w Claude, Codexie i Antigravity. Windows sprawdzamy w styczniu. Na warsztatach Agent instalujemy AI na obu systemach.</p></details>
+<details><summary>Czy AI wyśle coś do klienta samo?</summary><p>Na poziomach Agent i Biuro nie. Wszystko czeka na Twoją zgodę. Na poziomie Autopilot samodzielnie działa tylko to, co zebrało 20 zgód z rzędu i Twoją decyzję.</p></details>
+<details><summary>Co z danymi moich klientów?</summary><p>Na zajęciach programów Biuro i Autopilot pracujemy na zmyślonych danych. Prawdziwe dane zostają na Twoim komputerze, według zasad RODO z pakietu.</p></details>
+<details><summary>Czy muszę zaczynać od poziomu Agent?</summary><p>Nie. Do Biura możesz wejść z własnymi asystentami. Do Autopilota wchodzisz po ukończeniu Biura.</p></details>
+<details><summary>Ile kosztuje narzędzie AI?</summary><p>Konto w narzędziu AI opłacasz osobno. Na sesji technicznej sprawdzamy, które konto wystarczy.</p></details>
+</div></section>
+
+<footer class="band"><div class="in">
+<a class="logo" href="#start"><i>AI</i>Akademia AI</a>
+<span>Agent · Biuro · Autopilot</span>
+<span>Kontakt: <a href="mailto:darek@ai-team.pl">darek@ai-team.pl</a></span>
+</div></footer>
+
+<script>{
+const f=document.getElementById('f'),w=document.getElementById('wynik');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const brak=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||!x.checkValidity());
+ if(brak.length){w.textContent='Uzupełnij: '+brak.map(x=>x.closest('label').firstChild.textContent.trim()).join(', ')+'.';brak[0].focus();return}
+ const v=id=>document.getElementById(id).value.trim();const b=['Imię i nazwisko: '+v('f-imie'),'Biuro: '+v('f-biuro'),'E-mail: '+v('f-mail'),'Telefon: '+v('f-tel'),'Miasto: '+v('f-miasto'),'Liczba osób: '+v('f-osoby'),'Poziom: '+v('f-poziom'),'Co usprawnić: '+v('f-opis')].join('\n');location.href='mailto:darek@ai-team.pl?subject='+encodeURIComponent('Zamówienie warsztatów: '+v('f-biuro'))+'&body='+encodeURIComponent(b);w.textContent='Otwieramy wiadomość e-mail. Jeśli się nie otworzyła, napisz na darek@ai-team.pl.'});
+}</script>
+</body>
+</html>
