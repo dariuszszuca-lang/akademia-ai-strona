@@ -1,5 +1,6 @@
 {
   "functions": {
-    "api/rzut.mjs": { "maxDuration": 300 }
+    "api/rzut.mjs": { "maxDuration": 300 },
+    "api/wydarzenia.mjs": { "maxDuration": 15 }
   }
 }
